@@ -1,30 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="482" viewBox="0 0 840 482" role="img" aria-labelledby="title desc">
-<title id="title">Hard-Constrained Machine Learning: paper categories</title>
-<desc id="desc">Prediction and generation paper categories, with applications as a cross-cutting index. Numbering matches the linked paper lists.</desc>
-<rect width="840" height="482" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" fill="#1f2328">
-<text x="420" y="32" text-anchor="middle" font-size="24" font-weight="700">Hard-Constrained Machine Learning</text>
-<path d="M420 48 V66 M210 66 H630 M210 66 V82 M630 66 V82" fill="none" stroke="#8c959f" stroke-width="2"/>
-<rect x="16" y="82" width="388" height="310" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
-<rect x="16" y="82" width="388" height="46" rx="6" fill="#0969da"/>
-<text x="34" y="113" font-size="23" font-weight="700" fill="white">2. Prediction</text>
-<text x="34" y="159" font-size="18">2.1 Training-Based Approaches</text>
-<text x="34" y="192" font-size="18">2.2 Structured NN Layers</text>
-<text x="34" y="225" font-size="18">2.3 Constraint Parameterization</text>
-<text x="34" y="258" font-size="18">2.4 Post-Processing Approaches</text>
-<text x="34" y="291" font-size="18">2.5 Hybrid Pipelines</text>
-<rect x="436" y="82" width="388" height="310" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
-<rect x="436" y="82" width="388" height="46" rx="6" fill="#1a7f37"/>
-<text x="454" y="113" font-size="23" font-weight="700" fill="white">3. Generation</text>
-<text x="454" y="159" font-size="18">3.1 Direct Generation</text>
-<text x="454" y="192" font-size="18">3.2 Autoregressive Generation</text>
-<text x="454" y="225" font-size="18">3.3 Diffusion and Flow-Based Generation</text>
-<text x="466" y="252" font-size="16" fill="#57606a">3.3.1 Training-Based Methods</text>
-<text x="466" y="276" font-size="16" fill="#57606a">3.3.2 Geometry-Aware Sampling</text>
-<text x="466" y="300" font-size="16" fill="#57606a">3.3.3 Constraint Parameterization</text>
-<text x="466" y="324" font-size="16" fill="#57606a">3.3.4 Guidance, Correction, and Search</text>
-<text x="466" y="348" font-size="16" fill="#57606a">3.3.5 Combining Mechanisms</text>
-<rect x="16" y="414" width="808" height="52" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
-<text x="34" y="447" font-size="20" font-weight="700">4. Applications</text>
-<text x="222" y="447" font-size="19">Optimization and control / Science / Evaluator-guided generation</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="288" viewBox="0 0 840 240" data-compact-viewbox="0 0 360 415" role="img" aria-labelledby="title desc">
+  <title id="title">Three feasible-set geometries</title>
+  <desc id="desc">The equality defines a saddle surface. Two radial inequalities define a flat ring with an excluded center. Three binary coordinates allow exactly the eight vertices of a cube; the dashed edges are only guides.</desc>
+  <style>
+    .sheet { fill: #fff; }
+    .panel-title { fill: #172d34; font: 500 23px Georgia, "Times New Roman", serif; }
+    .formula { fill: #465754; font: 18px Georgia, "Times New Roman", serif; }
+    .annotation { fill: #566563; font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .rule { fill: none; stroke: #d5dfdb; }
+    .grid { fill: none; stroke: #396e6d; stroke-opacity: .56; stroke-width: .73; }
+    .rim { fill: none; stroke: #336868; stroke-width: 1.45; }
+    .ring { fill: #dbe9de; stroke: #467c71; stroke-width: 1.65; }
+    .flat-grid { fill: none; stroke: #75968b; stroke-opacity: .5; stroke-width: .66; }
+    .wire { fill: none; stroke: #849895; stroke-width: 1.45; stroke-dasharray: 4.1 3.4; }
+    .rear { stroke: #b1bfbb; }
+    .allowed { fill: #f9fcfa; stroke: #467c71; stroke-width: 1.8; }
+    .compact .panel-title { font-size: 17px; }
+    .compact .formula { font-size: 15.5px; }
+    .compact .annotation { font-size: 14px; }
+    .compact .panel-label { text-anchor: start; }
+    .mobile-rules { display: none; }
+    .compact .mobile-rules { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      .sheet { fill: #0d1117; }
+      .panel-title { fill: #e7eeed; }
+      .formula, .annotation { fill: #b9cbc6; }
+      .rule { stroke: #344542; }
+      .ring { fill: #23483f; stroke: #92c6ad; }
+      .flat-grid { stroke: #82a79a; }
+      .rim { stroke: #98bfae; }
+      .wire { stroke: #92aaa2; }
+      .rear { stroke: #5b706a; }
+      .allowed { fill: #0d1117; stroke: #93c5ae; }
+    }
+</style>
+  <defs>
+    <clipPath id="ring-mask"><path clip-rule="evenodd" d="M-100 0a100 66 0 1 0 200 0a100 66 0 1 0 -200 0Z M-50 0a50 33 0 1 0 100 0a50 33 0 1 0 -100 0Z"/></clipPath>
+    <linearGradient id="saddle-front" x1="79%" y1="7%" x2="30%" y2="96%">
+      <stop stop-color="#e6edcf"/><stop offset=".48" stop-color="#aacaba"/><stop offset="1" stop-color="#6c9da0"/>
+    </linearGradient>
+<linearGradient id="saddle-reverse" x1="10%" y1="8%" x2="88%" y2="95%">
+      <stop stop-color="#59878c"/><stop offset="1" stop-color="#a0bca8"/>
+    </linearGradient>
+  </defs>
+  <rect class="sheet" width="100%" height="100%"/>
+
+  <g id="surface" transform="translate(12 8)" data-compact-transform="translate(150 7) scale(.78)"><!-- Local view: X=129+67u+43v, Y=81-24u+30v-42w. The back patch is drawn first. -->
+<path fill="url(#saddle-reverse)" d="M66.355 66.469 Q42.678 45.265 19 75 Q76.484 126.478 133.968 54.289 Q100.162 96.744 66.355 66.469Z"/>
+<path class="grid" d="M35.75 87.375 Q55.978 61.973 76.206 73.747 M29.75 64.125 Q74.185 103.917 118.62 69.816 M52.5 94.5 Q69.278 73.43 86.057 77.937 M40.5 58.5 Q71.885 86.606 103.271 77.848 M69.25 96.375 Q82.579 79.637 95.907 79.04 M51.25 58.125 Q69.586 74.545 87.922 78.383 M86 93 Q95.879 80.594 105.758 77.055 M62 63 Q67.287 67.734 72.573 71.423 M102.75 84.375 Q109.179 76.301 115.609 71.983 M119.5 70.5 Q122.48 66.758 125.459 63.823"/>
+<path class="rim" d="M66.355 66.469 Q42.678 45.265 19 75 Q76.484 126.478 133.968 54.289 Q100.162 96.744 66.355 66.469Z"/>
+<path fill="url(#saddle-front)" d="M66.355 66.469 Q100.162 96.744 133.968 54.289 Q143.484 42.339 153 27 Q196 -27 239 87 Q172 195 105 135 Q85.678 83.773 66.355 66.469Z"/>
+<path class="grid" d="M76.206 73.747 Q98.978 87.002 121.75 147.375 M118.62 69.816 Q141.185 52.499 163.75 16.125 M86.057 77.937 Q112.278 84.982 138.5 154.5 M103.271 77.848 Q138.885 67.909 174.5 10.5 M95.907 79.04 Q125.579 77.711 155.25 156.375 M87.922 78.383 Q136.586 88.569 185.25 10.125 M105.758 77.055 Q138.879 65.191 172 153 M72.573 71.423 Q134.287 114.478 196 15 M115.609 71.983 Q152.179 47.42 188.75 144.375 M72.75 73.125 Q139.75 133.125 206.75 25.125 M125.459 63.823 Q165.48 24.4 205.5 130.5 M83.5 88.5 Q150.5 148.5 217.5 40.5 M136.25 51.375 Q179.25 -2.625 222.25 111.375 M94.25 109.125 Q161.25 169.125 228.25 61.125"/>
+<path class="rim" d="M66.355 66.469 Q100.162 96.744 133.968 54.289 Q143.484 42.339 153 27 Q196 -27 239 87 Q172 195 105 135 Q85.678 83.773 66.355 66.469Z"/>
+  </g>
+  <g class="panel-label" text-anchor="middle" transform="translate(141 201)" data-compact-transform="translate(8 60)">
+    <text class="panel-title">Equality surface</text>
+    <text class="formula" y="27"><tspan font-style="italic">w</tspan> = <tspan font-style="italic">u</tspan>² − <tspan font-style="italic">v</tspan>²</text>
+  </g>
+  <g id="annulus" transform="translate(290 8)" data-compact-transform="translate(150 146) scale(.78)">
+    <g transform="translate(129 84) rotate(-10)">
+      <path class="ring" fill-rule="evenodd" d="M-100 0a100 66 0 1 0 200 0a100 66 0 1 0 -200 0Z M-50 0a50 33 0 1 0 100 0a50 33 0 1 0 -100 0Z"/>
+      <g clip-path="url(#ring-mask)"><path class="flat-grid" d="M-75 -67V67 M-101 -49.5H101 M-50 -67V67 M-101 -33H101 M-25 -67V67 M-101 -16.5H101 M0 -67V67 M-101 0H101 M25 -67V67 M-101 16.5H101 M50 -67V67 M-101 33H101 M75 -67V67 M-101 49.5H101"/></g>
+    </g>
+    <text class="annotation" x="129" y="88" text-anchor="middle">excluded</text>
+  </g>
+  <g class="panel-label" text-anchor="middle" transform="translate(419 201)" data-compact-transform="translate(8 199)">
+    <text class="panel-title">Nonconvex region</text>
+    <text class="formula" y="27">1 ≤ <tspan font-style="italic">u</tspan>² + <tspan font-style="italic">v</tspan>² ≤ 4</text>
+  </g>
+  <g id="vertices" transform="translate(568 8)" data-compact-transform="translate(150 285) scale(.78)"><!-- Binary vertex (u,v,w) maps to (34+124u+65v, 114+26u-38v-66w). -->
+<path class="wire rear" d="M34 114 L99 76"/>
+<path class="wire rear" d="M99 76 L223 102"/>
+<path class="wire rear" d="M99 76 L99 10"/>
+<path class="wire" d="M34 114 L158 140"/>
+<path class="wire" d="M34 114 L34 48"/>
+<path class="wire" d="M34 48 L158 74"/>
+<path class="wire" d="M34 48 L99 10"/>
+<path class="wire" d="M99 10 L223 36"/>
+<path class="wire" d="M158 140 L223 102"/>
+<path class="wire" d="M158 140 L158 74"/>
+<path class="wire" d="M158 74 L223 36"/>
+<path class="wire" d="M223 102 L223 36"/>
+<circle class="allowed" cx="34" cy="48" r="4.7"/>
+<circle class="allowed" cx="99" cy="76" r="4.7"/>
+<circle class="allowed" cx="99" cy="10" r="4.7"/>
+<circle class="allowed" cx="223" cy="102" r="4.7"/>
+<circle class="allowed" cx="34" cy="114" r="4.7"/>
+<circle class="allowed" cx="158" cy="74" r="4.7"/>
+<circle class="allowed" cx="223" cy="36" r="4.7"/>
+<circle class="allowed" cx="158" cy="140" r="4.7"/>
+<g class="annotation"><text x="30" y="133" text-anchor="middle">(0,0,0)</text><text x="225" y="23" text-anchor="middle">(1,1,1)</text></g>
+  </g>
+  <g class="panel-label" text-anchor="middle" transform="translate(697 201)" data-compact-transform="translate(8 338)">
+    <text class="panel-title">Discrete set</text>
+    <text class="formula" y="27"><tspan font-style="italic">y</tspan> ∈ {0, 1}³</text>
+  </g>
+  <g class="rule mobile-rules"><path d="M8 139H352M8 278H352"/></g>
+</svg>

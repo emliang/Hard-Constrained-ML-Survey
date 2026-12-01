@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="975" height="300" viewBox="0 0 780 240" data-compact-viewbox="0 0 370 291" role="img" aria-labelledby="title desc">
+  <title id="title">Prediction: one feasible decision in a two-dimensional output space</title>
+  <desc id="desc">For a given input, the model's final decision is marked by a diamond in the y1 and y2 plane. The shaded region satisfies both constraints: y1 squared plus y2 squared is at most five, and y1 plus y2 is at most one.</desc>
+  <style>
+    .paper { fill: #fff; }
+    text { fill: #25383c; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .label { font-size: 16px; }
+    .minor { fill: #536469; font-size: 14px; }
+    .ticks text { fill: #657375; font-size: 13px; }
+    .math, .formula { font-family: Georgia, "Times New Roman", serif; }
+    .math { font-style: italic; }
+    .symbol { font-size: 34px; }
+    .coordinate { font-size: 19px; }
+    .index { font-size: 68%; font-style: normal; }
+    .formula { font-size: 19px; }
+    .arrow, .axis, .guide, .leader { fill: none; stroke-linejoin: round; }
+    .arrow { stroke: #61777b; stroke-width: 1.55; }
+    .axis { stroke: #859593; stroke-width: 1.15; }
+    .guide { stroke: #83968e; stroke-width: 1.15; stroke-dasharray: 4 3; }
+    .hatch { stroke: #c3cec7; stroke-width: .95; }
+    .cap-label { fill: #586662; stroke: #fff; stroke-width: 3px; paint-order: stroke; font-size: 13.5px; }
+    .region { fill: #d1e6d9; stroke: #3b7562; stroke-width: 1.8; }
+    .leader { stroke: #9f5239; stroke-width: 1.2; }
+    .mark { fill: #a0462e; stroke: #fff; stroke-width: 1.7; }
+    .warm { fill: #8e402b; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0d1117; }
+      text { fill: #e4eceb; }
+      .minor, .ticks text { fill: #bac7c6; }
+      .axis, .arrow { stroke: #a5b7b2; }
+      .hatch { stroke: #42534d; }
+      .cap-label { fill: #becbc7; stroke: #0d1117; }
+      .guide { stroke: #8b9b93; }
+      .region { fill: #264b3e; stroke: #9ccbb1; }
+      .leader { stroke: #e5a084; }
+      .mark { fill: #ffab83; stroke: #192c24; }
+      .warm { fill: #ffb28f; }
+    }
+  </style>
+  <defs><pattern id="excluded-hatch" patternUnits="userSpaceOnUse" width="7" height="7"><path class="hatch" d="M-1 1 L1 -1 M0 7 L7 0 M6 8 L8 6"/></pattern></defs>
+  <rect class="paper" width="100%" height="100%"/>
+  <g transform="translate(28 64)" data-compact-transform="translate(77 -5) scale(.94)" text-anchor="middle">
+    <text class="label" x="116" y="24">Prediction model</text>
+    <path class="arrow" d="M48 49 H185 M178 45 L185 49 L178 53"/>
+    <text class="math symbol" x="19" y="60">x<tspan font-size="64%" font-style="normal" dy="5">0</tspan></text>
+    <text class="math symbol warm" x="215" y="60">y</text>
+    <text class="minor" x="19" y="87">Input</text>
+    <text class="minor" x="215" y="87">Decision</text>
+  </g>
+  <g id="decision-plane" transform="translate(311 4)" data-compact-transform="translate(2 92) scale(.86)"><!-- Origin (140,108); both coordinates use 36 SVG units per unit of output. -->
+    <g aria-hidden="true">
+      <path class="axis" d="M40 14 V205 H239 M36.5 20 L40 14 L43.5 20 M233 201.5 L239 205 L233 208.5 M68 205 v4 M140 205 v4 M212 205 v4 M36 36 h4 M36 108 h4 M36 180 h4"/>
+      <g class="ticks" text-anchor="middle"><text x="68" y="224">−2</text><text x="140" y="224">0</text><text x="212" y="224">2</text></g>
+      <g class="ticks" text-anchor="end"><text x="31" y="40">2</text><text x="31" y="112">0</text><text x="31" y="184">−2</text></g>
+      <text class="math coordinate" x="29" y="17" text-anchor="end">y<tspan class="index" dy="4">2</tspan></text>
+      <text class="math coordinate" x="247" y="210">y<tspan class="index" dy="4">1</tspan></text>
+    </g>
+    <path fill="url(#excluded-hatch)" d="M104 36 A80.498447 80.498447 0 0 1 212 144 Z"/>
+    <path class="guide" d="M104 36 A80.498447 80.498447 0 0 1 212 144 M83 15 L104 36 M212 144 L223 155"/>
+    <path id="feasible-intersection" class="region" d="M104 36 L212 144 A80.498447 80.498447 0 1 1 104 36 Z"/>
+    <text class="cap-label" x="169" y="66" text-anchor="middle">Excluded</text>
+    <rect class="region" x="252" y="42" width="13" height="13" rx="1"/>
+    <text class="label" x="273" y="54">Feasible region</text>
+    <text class="formula" x="273" y="83"><tspan font-style="italic">y</tspan><tspan font-size="66%" dy="4">1</tspan><tspan font-size="66%" dx="-6.4" dy="-12">2</tspan><tspan dy="8">&#x2005;+&#x2005;</tspan><tspan font-style="italic">y</tspan><tspan font-size="66%" dy="4">2</tspan><tspan font-size="66%" dx="-6.4" dy="-12">2</tspan><tspan dy="8">&#x2005;≤&#x2005;5</tspan></text>
+    <text class="formula" x="273" y="109"><tspan font-style="italic">y</tspan><tspan font-size="66%" dy="4">1</tspan><tspan dy="-4">&#x2005;+&#x2005;</tspan><tspan font-style="italic">y</tspan><tspan font-size="66%" dy="4">2</tspan><tspan dy="-4">&#x2005;≤&#x2005;1</tspan></text>
+    <path class="leader" d="M164.5 145.5 L197 160 H249"/>
+    <path id="returned-decision" class="mark" d="M158 137 L165 144 L158 151 L151 144 Z"/>
+    <text class="label warm" x="257" y="165">Final decision</text>
+  </g>
+</svg>
