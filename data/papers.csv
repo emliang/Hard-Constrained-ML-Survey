@@ -148,10 +148,10 @@ section,keywords,title,venue,year,url
 2.5 Hybrid Pipelines,learned fixed-point warm start and unrolled rollout,Learning to warm-start fixed-point optimization algorithms,JMLR,2024,https://jmlr.org/papers/v25/23-1174.html
 2.5 Hybrid Pipelines,ProbHardE2E DPPL,End-to-end probabilistic framework for learning with hard constraints,arXiv,2025,https://arxiv.org/pdf/2506.07003
 2.5 Hybrid Pipelines,Caratheodory-style feasible decomposition,Geometric Algorithms for Neural Combinatorial Optimization with Constraints,NeurIPS,2025,https://openreview.net/forum?id=EPDLFWyNnF
-3.1 Direct Generation,one-step consistency map; background,Consistency Models,ICML,2023,https://proceedings.mlr.press/v202/song23a.html
+3.1 Direct Generation,Background · one-step consistency map,Consistency Models,ICML,2023,https://proceedings.mlr.press/v202/song23a.html
 3.1 Direct Generation,FlowPG feasible-action normalizing flows,FlowPG: Action-Constrained Policy Gradient with Normalizing Flows,NeurIPS,2023,https://openreview.net/forum?id=p1gzxzJ4Y5
-3.1 Direct Generation,mean-flow one-step generator; background,Mean Flows for One-step Generative Modeling,NeurIPS,2025,https://openreview.net/forum?id=uWj4s7rMnR
-3.1 Direct Generation,shortcut one-step diffusion; background,One Step Diffusion via Shortcut Models,ICLR,2025,https://openreview.net/forum?id=OlzB6LnXcS
+3.1 Direct Generation,Background · mean-flow one-step generator,Mean Flows for One-step Generative Modeling,NeurIPS,2025,https://openreview.net/forum?id=uWj4s7rMnR
+3.1 Direct Generation,Background · shortcut one-step diffusion,One Step Diffusion via Shortcut Models,ICLR,2025,https://openreview.net/forum?id=OlzB6LnXcS
 3.1 Direct Generation,physics-informed diffusion distillation,Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation,ICML,2026,https://proceedings.mlr.press/v306/zhang26gl.html
 3.1 Direct Generation,PMosFM one-step feasible-coordinate transport,PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation,arXiv,2026,https://arxiv.org/abs/2609.40287
 3.1 Direct Generation,physics-informed generator distillation,Ultra Fast PDE Solving via Physics Guided Few-step Diffusion,arXiv,2026,https://arxiv.org/abs/2602.03627

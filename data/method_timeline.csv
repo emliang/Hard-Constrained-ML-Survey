@@ -88,7 +88,7 @@ section,keywords,title,venue,year,url
 2.2.1 Explicit Feasibility Layers,convex ray-and-scale feasibility layer,A new computationally simple approach for implementing neural networks with output hard constraints,Doklady Mathematics,2023,https://doi.org/10.1134/S1064562423701077
 3.3.5 Combining Mechanisms,optimization-path-aligned diffusion generation,Aligning Optimization Trajectories with Diffusion Models for Constrained Design Generation,arXiv,2023,https://arxiv.org/abs/2305.18470
 2.1.3 Verification-Guided Training,architecture-preserving repair,Architecture-preserving provable repair of deep neural networks,POPL,2023,https://dl.acm.org/doi/10.1145/3591238
-3.1 Direct Generation,one-step consistency map; background,Consistency Models,ICML,2023,https://proceedings.mlr.press/v202/song23a.html
+3.1 Direct Generation,Background · one-step consistency map,Consistency Models,ICML,2023,https://proceedings.mlr.press/v202/song23a.html
 2.1.2 Lagrangian-Based Training,nonconvex constrained learning,Constrained learning with non-convex losses,IEEE TIT,2023,https://doi.org/10.1109/TIT.2022.3187948
 2.2.2 Equality Completion Layers,bounded AC-OPF prediction; power-flow completion,DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems,IEEE Systems Journal,2023,https://doi.org/10.1109/JSYST.2022.3201041
 4.1.1 Optimal Power Flow,bounded AC-OPF prediction; power-flow completion,DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems,IEEE Systems Journal,2023,https://doi.org/10.1109/JSYST.2022.3201041
@@ -225,13 +225,13 @@ section,keywords,title,venue,year,url
 2.1.2 Lagrangian-Based Training,statistical equality constraints,Learning with Statistical Equality Constraints,arXiv,2025,https://arxiv.org/pdf/2511.14320
 3.3.4.2 Continuous Correction,CDIM constrained update,Linearly Constrained Diffusion Implicit Models,NeurIPS,2025,https://openreview.net/forum?id=TYGDG9zEML
 3.3.4.2 Continuous Correction,LoMAP local projection,Local Manifold Approximation and Projection for Manifold-Aware Diffusion Planning,ICML,2025,https://openreview.net/forum?id=EHG5Iv1mmb
-3.1 Direct Generation,mean-flow one-step generator; background,Mean Flows for One-step Generative Modeling,NeurIPS,2025,https://openreview.net/forum?id=uWj4s7rMnR
+3.1 Direct Generation,Background · mean-flow one-step generator,Mean Flows for One-step Generative Modeling,NeurIPS,2025,https://openreview.net/forum?id=uWj4s7rMnR
 3.3.3 Constraint Parameterization,heavy-tailed mirror flow,Mirror flow matching with heavy-tailed priors for generative modeling on convex domains,arXiv,2025,https://arxiv.org/pdf/2510.08929
 2.1.1 Soft-Penalty Training,worst-case AC-OPF guarantees,Neural Networks for AC Optimal Power Flow: Improving Worst-Case Guarantees during Training,arXiv,2025,https://arxiv.org/pdf/2510.23196
 3.3.4.2 Continuous Correction,Neural SHAKE manifold projection,Neural SHAKE: Geometric Constraints in Neural Differential Equations,Journal of Cheminformatics,2025,https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w
 4.2.2 Molecular and Material Design,Neural SHAKE manifold projection,Neural SHAKE: Geometric Constraints in Neural Differential Equations,Journal of Cheminformatics,2025,https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w
 "3.3.4.3 Discrete Guidance, Decoding, and Repair",Euclidean / KL neuro-symbolic correction,"Neuro-Symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation",NeuS,2025,https://proceedings.mlr.press/v288/christopher25a.html
-3.1 Direct Generation,shortcut one-step diffusion; background,One Step Diffusion via Shortcut Models,ICLR,2025,https://openreview.net/forum?id=OlzB6LnXcS
+3.1 Direct Generation,Background · shortcut one-step diffusion,One Step Diffusion via Shortcut Models,ICLR,2025,https://openreview.net/forum?id=OlzB6LnXcS
 4.1.1 Optimal Power Flow,OptNet-embedded OPF proxy,OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy,IEEE TIA,2025,http://hub.hku.hk/bitstream/10722/350203/1/content.pdf
 4.1.1 Optimal Power Flow,OPF state-of-the-art review,Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives,IEEE Access,2025,https://doi.org/10.1109/ACCESS.2025.3556168
 3.3.1 Training-Based Methods,physics-constrained flow fine-tuning,Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems,arXiv,2025,https://arxiv.org/pdf/2508.09156

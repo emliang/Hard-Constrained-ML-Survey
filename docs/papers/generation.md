@@ -2,7 +2,7 @@
 
 [Home](../../README.md#browse-papers) · [Related Surveys](surveys.md) · [Hard-Constrained Prediction](prediction.md) · [Applications and Evaluation](applications.md)
 
-Paper lists follow the companion survey. Papers may appear in multiple categories. General one-step model foundations are marked as background.
+Paper lists follow the companion survey. Papers may appear in multiple categories. In Direct Generation, **Background** marks general one-step models included for context.
 
 ## Contents
 
@@ -26,10 +26,10 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | one-step consistency map; background | <a href="https://proceedings.mlr.press/v202/song23a.html">Consistency Models</a> | ICML | 2023 |
+| 1 | Background · one-step consistency map | <a href="https://proceedings.mlr.press/v202/song23a.html">Consistency Models</a> | ICML | 2023 |
 | 2 | FlowPG feasible-action normalizing flows | <a href="https://openreview.net/forum?id=p1gzxzJ4Y5">FlowPG: Action-Constrained Policy Gradient with Normalizing Flows</a> | NeurIPS | 2023 |
-| 3 | mean-flow one-step generator; background | <a href="https://openreview.net/forum?id=uWj4s7rMnR">Mean Flows for One-step Generative Modeling</a> | NeurIPS | 2025 |
-| 4 | shortcut one-step diffusion; background | <a href="https://openreview.net/forum?id=OlzB6LnXcS">One Step Diffusion via Shortcut Models</a> | ICLR | 2025 |
+| 3 | Background · mean-flow one-step generator | <a href="https://openreview.net/forum?id=uWj4s7rMnR">Mean Flows for One-step Generative Modeling</a> | NeurIPS | 2025 |
+| 4 | Background · shortcut one-step diffusion | <a href="https://openreview.net/forum?id=OlzB6LnXcS">One Step Diffusion via Shortcut Models</a> | ICLR | 2025 |
 | 5 | physics-informed diffusion distillation | <a href="https://proceedings.mlr.press/v306/zhang26gl.html">Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation</a> | ICML | 2026 |
 | 6 | PMosFM one-step feasible-coordinate transport | <a href="https://arxiv.org/abs/2609.40287">PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation</a> | arXiv | 2026 |
 | 7 | physics-informed generator distillation | <a href="https://arxiv.org/abs/2602.03627">Ultra Fast PDE Solving via Physics Guided Few-step Diffusion</a> | arXiv | 2026 |
