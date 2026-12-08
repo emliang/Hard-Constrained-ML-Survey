@@ -54,6 +54,7 @@ Find papers on [optimal power flow](docs/papers/applications.md#411-optimal-powe
 
 - **Interactive**: [Visual guide (blog)](https://emliang.github.io/blog/hard-constrained-machine-learning/) · [Project portal & Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/)
 - **Data**: [Paper index (CSV)](data/papers.csv) · [Papers by year (CSV)](data/method_timeline.csv) · [Bibliography (BibTeX)](data/references.bib) · [Data notes](data/README.md) · [Figures](figures/README.md)
+- **Code**: [`hcml` minimal PyTorch package & 2D benchmarks](code/README.md)
 - **Reading guides**: [All documentation](docs/index.md) · [Start here](docs/start-here.md) · [Choosing a method family](docs/reader-guide/which-method-family.md) · [How to read a feasibility guarantee](docs/reader-guide/how-to-read-a-hard-constraint-claim.md)
 
 <a name="the-geometry-of-hard-constraints"></a>

@@ -611,6 +611,13 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   padding: 1px 5px;
   border-radius: 3px;
 }
+.prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
 
 /* Two-column Consider / Check structured decision blocks */
 .decision-pair {

@@ -1,0 +1,31 @@
+name: Test hcml Package
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["code/**", ".github/workflows/test-code.yml"]
+  pull_request:
+    branches: ["main"]
+    paths: ["code/**", ".github/workflows/test-code.yml"]
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch and hcml
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e "./code[dev]"
+
+      - name: Run contract tests
+        run: pytest code/tests -v

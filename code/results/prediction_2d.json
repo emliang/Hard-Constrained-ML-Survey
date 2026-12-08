@@ -1,0 +1,273 @@
+[
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Unconstrained MLP",
+    "spec": {
+      "name": "Unconstrained MLP",
+      "family": "baseline",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.5790131092071533,
+    "mean_violation": 0.03569615259766579,
+    "feasible_rate": 0.5199999809265137,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.010025267489254475,
+      "mae": 0.0707319900393486
+    },
+    "train_seconds": 0.08490241691470146,
+    "infer_ms_per_sample": 0.00016968726413324475,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Post-Hoc Projection (2.4.2)",
+    "spec": {
+      "name": "Post-Hoc Projection",
+      "family": "2.4.2",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Inference-only Euclidean projection onto ClippedDisk; predictor trained unconstrained."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1920928955078125e-07,
+    "mean_violation": 1.3411045607369942e-09,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.006195406429469585,
+      "mae": 0.05704062804579735
+    },
+    "train_seconds": 0.08490241691470146,
+    "infer_ms_per_sample": 0.00023900996893644333,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Radial Repair (2.4.3)",
+    "spec": {
+      "name": "Radial Gauge Repair",
+      "family": "2.4.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "interior_point",
+        "boundary_distance"
+      ],
+      "scope_assumptions": "Star-shaped / convex ClippedDisk with known interior point; non-orthogonal repair."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1920928955078125e-07,
+    "mean_violation": 4.693865740534875e-09,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.0067367409355938435,
+      "mae": 0.06158268824219704
+    },
+    "train_seconds": 0.08490241691470146,
+    "infer_ms_per_sample": 0.00023395870812237263,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Soft-Penalty Training (2.1.1)",
+    "spec": {
+      "name": "Soft-Penalty Training",
+      "family": "2.1.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Differentiable violation measure; no deployment-time feasibility guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1985325813293457,
+    "mean_violation": 0.003335911314934492,
+    "feasible_rate": 0.8899999856948853,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.014662235043942928,
+      "mae": 0.08723916858434677
+    },
+    "train_seconds": 0.08385516703128815,
+    "infer_ms_per_sample": 0.00024947861675173044,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Primal-Dual Lagrangian (2.1.2)",
+    "spec": {
+      "name": "Primal-Dual Lagrangian Training",
+      "family": "2.1.2",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Expectation-level dual update; finite training does not certify pointwise feasibility."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1781275272369385,
+    "mean_violation": 0.0024211211130023003,
+    "feasible_rate": 0.9537500143051147,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.01441130880266428,
+      "mae": 0.08730662614107132
+    },
+    "train_seconds": 0.0855557918548584,
+    "infer_ms_per_sample": 0.00019890634575858712,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Hybrid Primal-Dual + Proj (2.5)",
+    "spec": {
+      "name": "Hybrid Primal-Dual + Projection",
+      "family": "2.5",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Primal-dual constrained training paired with exact inference-time Euclidean projection."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.013426068238914013,
+      "mae": 0.08654557913541794
+    },
+    "train_seconds": 0.0855557918548584,
+    "infer_ms_per_sample": 0.00022124993847683072,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Unrolled Repair Layer (2.2.3)",
+    "spec": {
+      "name": "Unrolled Gradient Repair Layer",
+      "family": "2.2.3",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "unrolled",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Finite (12-step) unrolled residual descent; feasibility depends on convergence within budget."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1920928955078125e-07,
+    "mean_violation": 1.043081288010228e-09,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.003106693970039487,
+      "mae": 0.027758793905377388
+    },
+    "train_seconds": 0.34250108408741653,
+    "infer_ms_per_sample": 0.0009756762301549315,
+    "oracle_calls_per_sample": 12.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Diff. Projection Layer (2.2.1)",
+    "spec": {
+      "name": "Differentiable Projection (exact_autodiff)",
+      "family": "2.2.1",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Closed-form exact projection for ClippedDisk."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1920928955078125e-07,
+    "mean_violation": 2.4586916946844894e-09,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.003382207127287984,
+      "mae": 0.028100110590457916
+    },
+    "train_seconds": 0.0868720409926027,
+    "infer_ms_per_sample": 0.00021109386580064893,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Gauge Parameterization (2.3.3)",
+    "spec": {
+      "name": "Gauge Feasible-Set Parameterization",
+      "family": "2.3.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "interior_point",
+        "boundary_distance"
+      ],
+      "scope_assumptions": "Star-shaped / convex compact ClippedDisk with known interior point."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.010857227258384228,
+      "mae": 0.07217471301555634
+    },
+    "train_seconds": 0.09850666718557477,
+    "infer_ms_per_sample": 0.0002559373388066888,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  }
+]

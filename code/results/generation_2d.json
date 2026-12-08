@@ -1,0 +1,241 @@
+[
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Unconstrained Flow",
+    "spec": {
+      "name": "Unconstrained Flow Matching",
+      "family": "3.3",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline; no constraint enforcement."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.8448929786682129,
+    "mean_violation": 0.023969199508428574,
+    "feasible_rate": 0.8337500095367432,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.22502420842647552,
+      "angular_std": 1.4846675395965576
+    },
+    "train_seconds": 0.1383402079809457,
+    "infer_ms_per_sample": 0.00668833265081048,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Penalty Flow (3.3.1)",
+    "spec": {
+      "name": "Penalty-Regularized Flow Matching",
+      "family": "3.3.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Encourages feasible endpoints during training; no sample-wise deployment guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.227003812789917,
+    "mean_violation": 0.03273886814713478,
+    "feasible_rate": 0.8487499952316284,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.2470516711473465,
+      "angular_std": 1.3713593482971191
+    },
+    "train_seconds": 0.13873962499201298,
+    "infer_ms_per_sample": 0.0064233323791995645,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Reflected Flow (3.3.2.1)",
+    "spec": {
+      "name": "Reflected Flow Sampling",
+      "family": "3.3.2.1",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "reflect"
+      ],
+      "scope_assumptions": "Closed domain Annulus with exact reflection operator at each discrete step."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.09014841169118881,
+      "angular_std": 1.568055272102356
+    },
+    "train_seconds": 0.1257814581040293,
+    "infer_ms_per_sample": 0.007616718648932874,
+    "oracle_calls_per_sample": 36.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Polar Param. Flow (3.3.3)",
+    "spec": {
+      "name": "Parameterization Flow Sampling",
+      "family": "3.3.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "decode_map"
+      ],
+      "scope_assumptions": "Smooth polar-logit bijection onto 2D Annulus."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.278970330953598,
+      "angular_std": 1.472243309020996
+    },
+    "train_seconds": 0.11945654102601111,
+    "infer_ms_per_sample": 0.006714634946547449,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Guided Flow (3.3.4.1)",
+    "spec": {
+      "name": "Continuous Guidance Flow",
+      "family": "3.3.4.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Differentiable residual guidance; steers trajectories without guaranteeing exact feasibility."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.1573469638824463,
+    "mean_violation": 0.003494171192869544,
+    "feasible_rate": 0.9262499809265137,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.25099384784698486,
+      "angular_std": 1.4884861707687378
+    },
+    "train_seconds": 0.1383402079809457,
+    "infer_ms_per_sample": 0.022696041269227862,
+    "oracle_calls_per_sample": 35.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Projected Flow (3.3.4.2)",
+    "spec": {
+      "name": "Projected Flow Sampling",
+      "family": "3.3.4.2",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Exact projection onto Annulus applied during sampling and at termination."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.19028107821941376,
+      "angular_std": 1.581622838973999
+    },
+    "train_seconds": 0.1383402079809457,
+    "infer_ms_per_sample": 0.007250937633216381,
+    "oracle_calls_per_sample": 35.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "SMC Particle Search (3.3.4.4)",
+    "spec": {
+      "name": "SMC Particle Search Flow",
+      "family": "3.3.4.4",
+      "guarantee_basis": "probabilistic",
+      "backward_mode": null,
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Derivative-free SMC search (6 particles/sample); boosts feasibility without hard guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.5013597011566162,
+    "mean_violation": 0.007881245575845242,
+    "feasible_rate": 0.9237499833106995,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.11439303308725357,
+      "angular_std": 1.4902608394622803
+    },
+    "train_seconds": 0.1383402079809457,
+    "infer_ms_per_sample": 0.017292760021518916,
+    "oracle_calls_per_sample": 30.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Hybrid Penalty + Proj (3.4)",
+    "spec": {
+      "name": "Hybrid Penalty Flow + Final Projection",
+      "family": "3.4",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Combines constraint-aware flow training with one exact terminal projection onto Annulus."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 2.384185791015625e-07,
+    "mean_violation": 4.4703482582342247e-10,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.23611889779567719,
+      "angular_std": 1.3713593482971191
+    },
+    "train_seconds": 0.13873962499201298,
+    "infer_ms_per_sample": 0.006503229960799217,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {}
+  }
+]

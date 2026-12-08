@@ -1265,48 +1265,85 @@ def build_demos(last_updated: str) -> str:
     )
 
 
+def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label: str) -> str:
+    if not json_path.exists():
+        return '<p class="small muted">Benchmark JSON not yet generated.</p>'
+    records = json.loads(json_path.read_text(encoding="utf-8"))
+    rows_html = []
+    for r in records:
+        spec = r["spec"]
+        util = r["utility_metrics"].get(utility_key, 0.0)
+        ms_1k = r["infer_ms_per_sample"] * 1000.0
+        rows_html.append(
+            "<tr>"
+            f"<td>{esc(r['method'])}</td>"
+            f"<td><code>{esc(spec['guarantee_basis'])}</code></td>"
+            f"<td>{r['feasible_rate'] * 100:.1f}%</td>"
+            f"<td><code>{r['max_violation']:.2e}</code></td>"
+            f"<td>{util:.4f}</td>"
+            f"<td>{ms_1k:.2f}</td>"
+            "</tr>"
+        )
+    return (
+        '<div class="table-wrap"><table>'
+        f"<thead><tr><th>Method</th><th>Guarantee basis</th><th>Feasible @ 1e-6</th><th>Max viol.</th><th>{esc(utility_label)}</th><th>Infer (ms/1k)</th></tr></thead>"
+        f"<tbody>{''.join(rows_html)}</tbody>"
+        "</table></div>"
+    )
+
+
 def build_code(data: dict) -> str:
     last_updated = data["stats"]["last_updated"]
     gc = data["stats"]["group_counts"]
+    pred_table = _render_bench_table(ROOT / "code" / "results" / "prediction_2d.json", "mse", "Test MSE ↓")
+    gen_table = _render_bench_table(ROOT / "code" / "results" / "generation_2d.json", "sliced_w2", "Sliced W2 ↓")
+
     body = f"""
   <main class="wrap">
     <section class="page-head">
-      <h1>Minimal Implementations</h1>
-      <p class="small muted" style="margin:0">Planned reference benchmarks for side-by-side comparison · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
+      <h1>Minimal Implementations (<code>hcml</code>)</h1>
+      <p class="small muted" style="margin:0">Pure-PyTorch primitives, contract tests, and 2D reference benchmarks · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
     </section>
 
     <section class="section">
-      <div class="prose" style="max-width:74ch">
-        <p class="guide-lead">Rather than a heavy framework, this section will provide concise (50–120 line) PyTorch implementations on two shared toy benchmarks so every mechanism family can be compared directly on constraint residual, output utility, and inference latency.</p>
+      <div class="prose" style="max-width:86ch">
+        <p class="guide-lead"><code>hcml</code> provides concise, pure-PyTorch reference implementations organized as an installable package under <a href="{REPO_URL}/tree/main/code" target="_blank" rel="noopener noreferrer"><code>code/</code> ↗</a>. Constraint geometry, stateless functional math, enforcement modules, and 4-axis evaluation are decoupled so individual mechanisms can be reused directly or copied into external projects.</p>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Benchmark</th><th>Feasible set</th><th>Planned mechanism baselines</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>2D Budget Simplex<br><span class="small muted" style="font-weight:400">Prediction</span></td>
-                <td><code>y₁, y₂ ≥ 0</code>, <code>y₁ + y₂ ≤ 1</code></td>
-                <td>Soft penalty, primal-dual Lagrangian, differentiable QP/completion layer, simplex/gauge parameterization, post-hoc projection</td>
-                <td>Planned (Phase 3)</td>
-              </tr>
-              <tr>
-                <td>2D Annulus Ring<br><span class="small muted" style="font-weight:400">Generation</span></td>
-                <td><code>1 ≤ x₁² + x₂² ≤ 4</code></td>
-                <td>Penalty/dual fine-tuned flow matching, reflected &amp; manifold sampling, polar parameterization, step-wise guidance &amp; projection</td>
-                <td>Planned (Phase 3)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>Quickstart</h2>
+        <pre><code>git clone {REPO_URL}.git
+cd Hard-Constrained-ML-Survey/code
+pip install -e ".[dev]"
+pytest</code></pre>
 
-        <h2>Evaluation Contract</h2>
-        <p>Each script will be CI-tested with <code>pytest</code> and report four standardized quantities: maximum and mean constraint residual, task objective or sample fidelity, wall-clock runtime, and supported constraint scope.</p>
+        <h2>Benchmark 1: 2D Clipped Disk Prediction</h2>
+        <p>Matches Figure 1 (<code>||y||₂ ≤ 1</code> and <code>nᵀy ≤ 0.55</code>). All methods share the same 4→64→64→2 MLP backbone, training budget, and seed (<code>bench_prediction_2d.py</code>).</p>
+        <figure style="margin:18px 0 22px">
+          <div class="fig-canvas"><img src="../assets/benchmarks/prediction_2d_comparison.png?v={asset_ver(ROOT / 'code' / 'results' / 'prediction_2d_comparison.png')}" alt="2D Clipped Disk prediction comparison across nine hard-constrained ML methods."></div>
+          <figcaption><strong>Visual comparison (Prediction, 9 methods).</strong> Mineral green points satisfy the constraint within <code>1e-6</code>; terracotta crosses violate either the disk or halfspace bound. Reproduced in <a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb" target="_blank" rel="noopener noreferrer">hcml_2d_visual_comparison.ipynb ↗</a>.</figcaption>
+        </figure>
+        {pred_table}
+
+        <h2>Benchmark 2: 2D Annulus Ring Generation</h2>
+        <p>Matches Figure 2 (nonconvex ring <code>1 ≤ ||x||₂ ≤ 2</code> with a bimodal curved target). All methods share the same 2→64→64→2 Flow Matching velocity backbone and 35 Euler steps (<code>bench_generation_2d.py</code>).</p>
+        <figure style="margin:18px 0 22px">
+          <div class="fig-canvas"><img src="../assets/benchmarks/generation_2d_comparison.png?v={asset_ver(ROOT / 'code' / 'results' / 'generation_2d_comparison.png')}" alt="2D Annulus Ring generation comparison across eight constrained Flow Matching methods."></div>
+          <figcaption><strong>Visual comparison (Generation, 8 methods).</strong> Empirical methods and derivative-free SMC search trade off feasibility against distribution fidelity; Reflected, Polar Parameterization, Projected, and Hybrid flows preserve 100% feasibility.</figcaption>
+        </figure>
+        {gen_table}
+
+        <h2>Package Architecture &amp; Contract Tests</h2>
+        <ul>
+          <li><code>hcml.constraints</code> — batch-first <code>ConstraintSet</code> sets (<code>Box</code>, <code>Ball</code>, <code>Simplex</code>, <code>Halfspace</code>, <code>AffineEquality</code>, <code>BudgetSimplex</code>, <code>ClippedDisk</code>, <code>Annulus</code>) with optional oracle protocols (<code>project</code>, <code>reflect</code>, <code>boundary_distance</code>).</li>
+          <li><code>hcml.functional</code> — stateless single-file PyTorch operators (projection, Dykstra, NaN-safe radial gauge maps, linear equality completion).</li>
+          <li><code>hcml.prediction</code> &amp; <code>hcml.generation</code> — thin <code>nn.Module</code> / sampler wrappers carrying explicit <code>GuaranteeSpec</code> and <code>backward_mode</code> declarations.</li>
+          <li><code>tests/</code> — 34 <code>pytest</code> contract checks covering out-of-distribution feasibility, finite gradients at boundary and origin points, unrolled repair, SMC search, and non-backpropagating post-hoc repair.</li>
+        </ul>
+
         <div class="guide-related">
+          <a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb" target="_blank" rel="noopener noreferrer">Open visual comparison notebook ↗</a> &nbsp;·&nbsp;
+          <a href="{REPO_URL}/tree/main/code" target="_blank" rel="noopener noreferrer">Browse <code>code/</code> on GitHub ↗</a> &nbsp;·&nbsp;
           <a href="../papers/?group=prediction">Browse {gc.get('prediction', 0)} prediction papers →</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=generation">Browse {gc.get('generation', 0)} generation papers →</a> &nbsp;·&nbsp;
-          <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute code ↗</a>
+          <a href="../papers/?group=generation">Browse {gc.get('generation', 0)} generation papers →</a>
         </div>
       </div>
     </section>
@@ -1314,7 +1351,7 @@ def build_code(data: dict) -> str:
 """
     return page_shell(
         title="Code",
-        description="Planned minimal PyTorch reference benchmarks for hard-constrained machine learning.",
+        description="hcml: minimal pure-PyTorch primitives, contract tests, and 2D reference benchmarks for hard-constrained machine learning.",
         active="code",
         depth=1,
         last_updated=last_updated,
@@ -1345,6 +1382,13 @@ def main() -> None:
     FIGURES_DST.mkdir(parents=True, exist_ok=True)
     for svg in FIGURES_SRC.glob("*.svg"):
         shutil.copy2(svg, FIGURES_DST / svg.name)
+
+    bench_src = ROOT / "code" / "results"
+    bench_dst = ASSETS_DST / "benchmarks"
+    if bench_src.exists():
+        bench_dst.mkdir(parents=True, exist_ok=True)
+        for png in bench_src.glob("*.png"):
+            shutil.copy2(png, bench_dst / png.name)
 
     pages: dict[pathlib.Path, str] = {
         SITE_DIR / "index.html": build_home(data),

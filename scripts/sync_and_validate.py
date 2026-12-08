@@ -470,7 +470,7 @@ def validate_repo_links_and_counts(rows: list[dict], taxonomy: dict) -> list[str
 
     # Check orphaned docs or figures
     for f in sorted(ROOT.rglob("*")):
-        if ".git" in f.parts or "site" in f.parts or "scripts" in f.parts or ".github" in f.parts or "web" in f.parts:
+        if ".git" in f.parts or "site" in f.parts or "scripts" in f.parts or ".github" in f.parts or "web" in f.parts or "code" in f.parts:
             continue
         if f.is_dir():
             continue

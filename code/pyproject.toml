@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcml"
+version = "0.1.0"
+description = "Minimal PyTorch primitives and standardized benchmarks for hard-constrained machine learning (prediction and generation)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Enming Liang" },
+  { name = "Minghua Chen" },
+]
+keywords = ["hard-constrained", "machine-learning", "feasibility", "projection", "flow-matching", "pytorch"]
+dependencies = [
+  "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+solvers = [
+  "scipy>=1.11",
+]
+viz = [
+  "matplotlib>=3.8",
+  "jupyter>=1.0",
+]
+
+[project.urls]
+Homepage = "https://emliang.github.io/Hard-Constrained-ML-Survey/"
+Repository = "https://github.com/emliang/Hard-Constrained-ML-Survey"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
