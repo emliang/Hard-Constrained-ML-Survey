@@ -17,7 +17,7 @@
     .sub-warm { fill: #a0462e; }
     .sub-slate { fill: #4a5e63; }
     .rule { stroke: #d5dfdb; stroke-width: 1; }
-    .item { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #25383c; }
+    .item { font: 400 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #25383c; }
     .dot { fill: #61777b; }
     @media (prefers-color-scheme: dark) {
       .paper { fill: #0d1117; }
@@ -48,7 +48,7 @@
     <text class="heading" x="48" y="32">Constraint satisfaction</text>
     <text class="sub" x="18" y="54">What supports feasibility?</text>
     <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
-    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Guarantee basis (by construction, solver, certified, empirical)</text>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Guarantee basis (construction, certified, solver, empirical)</text>
     <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Maximum and mean violation residuals &amp; tolerances</text>
   </g>
 

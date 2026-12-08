@@ -13,14 +13,20 @@ This repository is a reader guide and living literature index. Contributions sho
 
 General model foundations should be identified as `Background`. Low measured violations, solver convergence, and by-construction feasibility support different claims.
 
-## Single Source of Truth
+## Single Source of Truth & Preprint Sync
 
-Edit `data/papers.csv` and `data/references.bib` directly, then run:
+Edit `data/papers.csv`, `data/references.bib`, or `data/site_meta.json` directly, then run:
 
 ```sh
 python3 scripts/sync_and_validate.py
 ```
 
-This script regenerates `docs/papers/*.md` (using standard Markdown `[Title](url)` links in chronological order), `data/method_timeline.csv`, and `site/data/papers.json`, and checks `README.md` counts, internal links, and anchors.
+This script automatically regenerates `docs/papers/*.md` (using standard Markdown `[Title](url)` links in chronological order), `data/method_timeline.csv`, `site/data/papers.json`, and updates `README.md` counts, preprint status, and citation blocks. Pushing to `main` automatically rebuilds and deploys the portal via GitHub Actions.
+
+To compare the companion repository against a local LaTeX preprint directory:
+
+```sh
+python3 scripts/check_preprint_sync.py
+```
 
 Issues are welcome when a proposed classification needs discussion. Other useful contributions include clearer comparisons, formulas, minimal implementations, and corrections to publication metadata.

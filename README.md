@@ -2,7 +2,7 @@
 
 Browse **308 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) **Survey preprint available soon.** Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) <!-- AUTO:PREPRINT_STATUS -->**Survey preprint available soon.**<!-- /AUTO:PREPRINT_STATUS --> Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
 
 ## Browse Papers
 
@@ -95,6 +95,7 @@ Missing a paper or found a correction? Open an [issue](https://github.com/emlian
 
 ## Citation
 
+<!-- AUTO:CITATION -->
 The survey citation will be added when the preprint is available.
 
 <details>
@@ -111,3 +112,4 @@ The survey citation will be added when the preprint is available.
 ```
 
 </details>
+<!-- /AUTO:CITATION -->

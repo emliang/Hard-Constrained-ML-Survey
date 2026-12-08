@@ -25,6 +25,7 @@ import datetime
 import json
 import pathlib
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 
@@ -59,6 +60,82 @@ def md_escape_link_text(text: str) -> str:
 
 def load_taxonomy() -> dict:
     return json.loads((DATA_DIR / "taxonomy.json").read_text(encoding="utf-8"))
+
+
+def load_site_meta() -> dict:
+    return json.loads((DATA_DIR / "site_meta.json").read_text(encoding="utf-8"))
+
+
+def get_last_updated() -> str:
+    """Use latest git commit date (YYYY-MM-DD) so workflow reruns don't churn the timestamp."""
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%cs"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", out):
+            return out
+    except Exception:
+        pass
+    return datetime.date.today().isoformat()
+
+
+def sync_readme(rows: list[dict], taxonomy: dict, meta: dict) -> None:
+    """Update auto-managed counts, preprint status, and citation blocks in README.md."""
+    readme_path = ROOT / "README.md"
+    txt = readme_path.read_text(encoding="utf-8")
+
+    unique_total = len({norm_title(r["title"]) for r in rows})
+    by_group: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        gid = r["section"].split(".")[0].strip()
+        by_group[gid].add(norm_title(r["title"]))
+
+    # Update total unique papers phrase
+    txt = re.sub(r"\*\*\d+ papers on hard-constrained machine learning\*\*", f"**{unique_total} papers on hard-constrained machine learning**", txt)
+
+    # Update each section count in Browse Papers table
+    for grp in taxonomy["groups"]:
+        cnt = len(by_group[grp["id"]])
+        pattern = re.escape(f"**[{grp['title']}]({grp['file']})** · ") + r"\d+ papers"
+        replacement = f"**[{grp['title']}]({grp['file']})** · {cnt} papers"
+        txt = re.sub(pattern, replacement, txt)
+
+    # Update auto-managed preprint status line if marker present
+    pre = meta.get("preprint", {})
+    status_text = (pre.get("status") or "Survey preprint available soon").strip().rstrip(".")
+    if pre.get("url"):
+        status_md = f"**[Survey preprint]({pre['url'].strip()})** ({status_text})." if status_text else f"**[Survey preprint]({pre['url'].strip()})** is available."
+    else:
+        status_md = f"**{status_text}.**"
+    txt = re.sub(
+        r"(<!-- AUTO:PREPRINT_STATUS -->).*?(<!-- /AUTO:PREPRINT_STATUS -->)",
+        lambda m: f"{m.group(1)}{status_md}{m.group(2)}",
+        txt,
+        flags=re.S,
+    )
+
+    # Update auto-managed citation section if marker present
+    if pre.get("paper_bibtex"):
+        cite_md = (
+            f"If you use this survey or literature index, please cite:\n\n"
+            f"```bibtex\n{pre['paper_bibtex'].strip()}\n```"
+        )
+    else:
+        cite_md = (
+            "The survey citation will be added when the preprint is available.\n\n"
+            "<details>\n<summary>Repository BibTeX</summary>\n\n"
+            f"```bibtex\n{meta.get('repo_bibtex', '').strip()}\n```\n\n</details>"
+        )
+    txt = re.sub(
+        r"(<!-- AUTO:CITATION -->).*?(<!-- /AUTO:CITATION -->)",
+        lambda m: f"{m.group(1)}\n{cite_md}\n{m.group(2)}",
+        txt,
+        flags=re.S,
+    )
+
+    readme_path.write_text(txt, encoding="utf-8")
 
 
 def iter_leaves(nodes: list[dict], group_id: str, parents: list[str] | None = None):
@@ -233,7 +310,7 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
         target.write_text("\n".join(out), encoding="utf-8")
 
 
-def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[str, dict]) -> list[str]:
+def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[str, dict], site_meta: dict) -> list[str]:
     warnings: list[str] = []
     leaf_meta: dict[str, dict] = {}
     for grp in taxonomy["groups"]:
@@ -251,7 +328,7 @@ def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
     for r in rows:
         nt = norm_title(r["title"])
         sec = r["section"].strip()
-        meta = leaf_meta[sec]
+        lmeta = leaf_meta[sec]
         if nt not in grouped:
             bib = bib_by_norm.get(nt)
             if not bib:
@@ -264,18 +341,18 @@ def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
                 "url": r["url"].strip(),
                 "keywords": [r["keywords"].strip()],
                 "sections": [sec],
-                "section_codes": [meta["code"]],
-                "groups": [meta["group_slug"]],
+                "section_codes": [lmeta["code"]],
+                "groups": [lmeta["group_slug"]],
                 "bibtex": bib["raw"] if bib else "",
             }
         else:
             item = grouped[nt]
             if sec not in item["sections"]:
                 item["sections"].append(sec)
-            if meta["code"] not in item["section_codes"]:
-                item["section_codes"].append(meta["code"])
-            if meta["group_slug"] not in item["groups"]:
-                item["groups"].append(meta["group_slug"])
+            if lmeta["code"] not in item["section_codes"]:
+                item["section_codes"].append(lmeta["code"])
+            if lmeta["group_slug"] not in item["groups"]:
+                item["groups"].append(lmeta["group_slug"])
             kw = r["keywords"].strip()
             if kw not in item["keywords"]:
                 item["keywords"].append(kw)
@@ -290,10 +367,11 @@ def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
         gslug = grp["slug"]
         group_counts[gslug] = sum(1 for p in papers_list if gslug in p["groups"])
 
-    last_updated = datetime.date.today().isoformat()
+    last_updated = get_last_updated()
 
     payload = {
-        "generated_from": "data/papers.csv + data/references.bib + data/taxonomy.json",
+        "generated_from": "data/papers.csv + data/references.bib + data/taxonomy.json + data/site_meta.json",
+        "meta": site_meta,
         "stats": {
             "last_updated": last_updated,
             "unique_papers": len(papers_list),
@@ -393,7 +471,7 @@ def validate_repo_links_and_counts(rows: list[dict], taxonomy: dict) -> list[str
             continue
         if f.is_dir():
             continue
-        if f.name in ("README.md", "LICENSE", "CITATION.cff", ".gitignore", ".DS_Store", "taxonomy.json"):
+        if f.name in ("README.md", "LICENSE", "CITATION.cff", ".gitignore", ".DS_Store", "taxonomy.json", "site_meta.json"):
             continue
         if f.resolve() not in referenced:
             errors.append(f"Unreferenced file: {f.relative_to(ROOT)}")
@@ -407,13 +485,15 @@ def main() -> int:
     args = parser.parse_args()
 
     taxonomy = load_taxonomy()
+    meta = load_site_meta()
     rows, errors = load_and_validate_csv(taxonomy)
     bib_by_norm, _ = parse_bibtex(DATA_DIR / "references.bib")
 
     if not args.check and not errors:
         write_method_timeline(rows, taxonomy)
         write_paper_markdowns(rows, taxonomy)
-        bib_warnings = write_site_papers_json(rows, taxonomy, bib_by_norm)
+        sync_readme(rows, taxonomy, meta)
+        bib_warnings = write_site_papers_json(rows, taxonomy, bib_by_norm, meta)
         for w in bib_warnings:
             print(f"[WARN] {w}")
 

@@ -318,6 +318,8 @@ def render_year_nav_svg(papers: list[dict]) -> str:
 
 def build_home(data: dict) -> str:
     s = data["stats"]
+    meta = data.get("meta", {})
+    pre = meta.get("preprint", {})
     gc = s["group_counts"]
     sc = s["section_counts"]
     last_updated = s["last_updated"]
@@ -325,13 +327,22 @@ def build_home(data: dict) -> str:
     groups_by_id = {g["id"]: g for g in data["taxonomy"]}
     g1, g2, g3, g4 = groups_by_id["1"], groups_by_id["2"], groups_by_id["3"], groups_by_id["4"]
 
-    bibtex = """@misc{HardConstrainedMLSurveyRepo,
-  title = {Awesome Hard-Constrained Machine Learning},
-  author = {Liang, Enming and Chen, Minghua},
-  year = {2026},
-  howpublished = {GitHub repository},
-  url = {https://github.com/emliang/Hard-Constrained-ML-Survey}
-}"""
+    preprint_url = (pre.get("url") or "").strip()
+    preprint_status = pre.get("status", "Survey preprint available soon")
+    if preprint_url:
+        preprint_byline = f'<a href="{esc(preprint_url)}" target="_blank" rel="noopener noreferrer">{esc(preprint_status)} ↗</a>'
+        preprint_link_html = f'<a href="{esc(preprint_url)}" target="_blank" rel="noopener noreferrer">Preprint ↗</a>'
+    else:
+        preprint_byline = esc(preprint_status)
+        preprint_link_html = ""
+
+    paper_bib = (pre.get("paper_bibtex") or "").strip()
+    if paper_bib:
+        cite_lead = "If you use this survey or literature index, please cite:"
+        bibtex = paper_bib
+    else:
+        cite_lead = "The full survey paper citation will be added when the preprint is available. To reference this companion index:"
+        bibtex = meta.get("repo_bibtex", "").strip()
 
     body = f"""
   <main class="wrap">
@@ -340,7 +351,7 @@ def build_home(data: dict) -> str:
         <h1>Hard-Constrained Machine Learning</h1>
         <p class="frontispiece-sub">From Constrained Prediction to Constrained Generation</p>
         <p class="byline">
-          <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · Survey preprint available soon</span>
+          <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · {preprint_byline}</span>
           <span class="byline-row">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) · <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
         </p>
         <p class="abstract">
@@ -348,6 +359,7 @@ def build_home(data: dict) -> str:
         </p>
         <div class="front-links">
           <a href="papers/">Browse {s['unique_papers']} papers →</a>
+          {preprint_link_html}
           <a href="guide/">Reading guide</a>
           <a href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">Visual essay ↗</a>
           <a href="code/">Code</a>
@@ -513,12 +525,40 @@ def build_home(data: dict) -> str:
             </svg>
           </span>
           <div>
-            <span class="guide-entry-num">04 · GUARANTEES &amp; PITFALLS</span>
-            <h3>Guarantee Terminology &amp; Failure Modes</h3>
-            <p>Why by-construction, solver-tolerance, certified, probabilistic, and empirical claims are not interchangeable.</p>
-            <span class="guide-entry-meta">6 guarantee levels · 6 failure modes →</span>
+            <span class="guide-entry-num">04 · GUARANTEE SPECTRUM</span>
+            <h3>Guarantee Terminology</h3>
+            <p>Why by-construction, certified, solver-tolerance, asymptotic, probabilistic, and empirical claims are not interchangeable.</p>
+            <span class="guide-entry-meta">6 guarantee levels →</span>
           </div>
         </a>
+      </div>
+
+      <div class="guide-subindex" aria-label="Additional reading guide chapters">
+        <div class="guide-subindex-col">
+          <h4>Evaluation &amp; Pitfalls</h4>
+          <div class="guide-subindex-links">
+            <a href="guide/method-selection-checklist/">Selection Checklist</a>
+            <a href="guide/reporting-dimensions/">Reporting Dimensions</a>
+            <a href="guide/common-failure-modes/">Common Failure Modes</a>
+          </div>
+        </div>
+        <div class="guide-subindex-col">
+          <h4>Taxonomy Notes</h4>
+          <div class="guide-subindex-links">
+            <a href="guide/taxonomy-overview/">Overview</a>
+            <a href="guide/constraints/">Constraint Families</a>
+            <a href="guide/predictive-models/">Predictive Models</a>
+            <a href="guide/generative-models/">Generative Models</a>
+          </div>
+        </div>
+        <div class="guide-subindex-col">
+          <h4>Domain Guides</h4>
+          <div class="guide-subindex-links">
+            <a href="guide/optimization/">Optimization</a>
+            <a href="guide/science/">Science</a>
+            <a href="guide/constrained-synthesis/">Constrained Synthesis</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -527,7 +567,7 @@ def build_home(data: dict) -> str:
         <h2>Citation</h2>
         <button type="button" class="text-btn small" id="copy-home-bib">Copy BibTeX</button>
       </div>
-      <p class="small muted">The full survey paper citation will be added when the preprint is available. To reference this companion index:</p>
+      <p class="small muted">{esc(cite_lead)}</p>
       <pre><code id="home-bib-code">{esc(bibtex)}</code></pre>
     </section>
   </main>
@@ -555,8 +595,370 @@ def build_home(data: dict) -> str:
     )
 
 
-def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
+def _count_papers_for_prefix(papers: list[dict], code_prefix: str) -> int:
+    return sum(
+        1
+        for p in papers
+        if any(c == code_prefix or c.startswith(code_prefix + ".") for c in p["section_codes"])
+    )
+
+
+def _find_subtree_by_prefix(taxonomy: list[dict], prefix_code: str) -> list[dict]:
+    found: list[dict] = []
+
+    def walk(nodes: list[dict]) -> None:
+        for n in nodes:
+            code = n.get("code", "")
+            if code == prefix_code:
+                if n.get("leaf"):
+                    found.append(n)
+                elif n.get("children"):
+                    found.extend(n["children"])
+                return
+            if n.get("children"):
+                walk(n["children"])
+
+    for grp in taxonomy:
+        if grp["id"] == prefix_code:
+            return grp["sections"]
+        walk(grp["sections"])
+    return found
+
+
+def _render_guide_toc_entries(nodes: list[dict], sec_counts: dict[str, int], site_prefix: str) -> str:
+    parts: list[str] = []
+    for n in nodes:
+        label = n["name"].split(" ", 1)[1] if " " in n["name"] else n["name"]
+        if n.get("leaf"):
+            cnt = sec_counts.get(n["name"], 0)
+            parts.append(
+                f'<a class="toc-entry" href="{site_prefix}papers/?section={esc(n["code"])}">'
+                f'<span class="toc-code">{esc(n["code"])}</span>'
+                f'<span class="toc-title">{esc(label)}</span>'
+                f'<span class="toc-leader" aria-hidden="true"></span>'
+                f'<span class="toc-count">{cnt}</span>'
+                f'</a>'
+            )
+        else:
+            parts.append(f'<div class="toc-group-label">{esc(n["name"])}</div>')
+            if n.get("children"):
+                parts.append(_render_guide_toc_entries(n["children"], sec_counts, site_prefix))
+    return "\n".join(parts)
+
+
+def _select_representative_papers(papers: list[dict], prefix_code: str, limit: int = 5) -> list[dict]:
+    matches = [
+        p
+        for p in papers
+        if any(c == prefix_code or c.startswith(prefix_code + ".") for c in p["section_codes"])
+    ]
+    if not matches:
+        return []
+    # Prefer peer-reviewed venues and span different subsections for breadth
+    def score(p: dict) -> tuple[int, int, str]:
+        is_preprint = 1 if p["venue"].lower() in ("arxiv", "preprint") else 0
+        return (is_preprint, -p["year"], p["title"].lower())
+
+    ordered = sorted(matches, key=score)
+    picked: list[dict] = []
+    seen_sec: set[str] = set()
+    for p in ordered:
+        primary_sec = next(
+            (c for c in p["section_codes"] if c == prefix_code or c.startswith(prefix_code + ".")),
+            p["section_codes"][0],
+        )
+        if primary_sec not in seen_sec:
+            picked.append(p)
+            seen_sec.add(primary_sec)
+            if len(picked) >= limit:
+                return picked
+    for p in ordered:
+        if p not in picked:
+            picked.append(p)
+            if len(picked) >= limit:
+                break
+    return picked
+
+
+def _render_coverage_block(slug: str, data: dict, site_prefix: str) -> str:
+    papers = data["papers"]
+    taxonomy = data["taxonomy"]
+    sec_counts = data["stats"]["section_counts"]
+    group_counts = data["stats"]["group_counts"]
+
+    if slug == "taxonomy-overview":
+        rows = []
+        for grp in taxonomy:
+            cnt = group_counts.get(grp["slug"], 0)
+            rows.append(
+                f'<a class="toc-entry" href="{site_prefix}papers/?group={esc(grp["slug"])}">'
+                f'<span class="toc-code">Sec {esc(grp["id"])}</span>'
+                f'<span class="toc-title">{esc(grp["short_title"])}</span>'
+                f'<span class="toc-leader" aria-hidden="true"></span>'
+                f'<span class="toc-count">{cnt}</span>'
+                f'</a>'
+            )
+        return (
+            '<section class="guide-coverage">'
+            '<div class="guide-coverage-head">'
+            '<h2>Indexed Coverage by Branch</h2>'
+            f'<a class="small" href="{site_prefix}papers/">Open full {data["stats"]["unique_papers"]}-paper index →</a>'
+            '</div>'
+            + "\n".join(rows)
+            + "</section>"
+        )
+
+    spec_map = {
+        "predictive-models": ("2", "papers/?group=prediction", "Prediction Subsections in the Index", 5),
+        "generative-models": ("3", "papers/?group=generation", "Generation Subsections in the Index", 5),
+        "optimization": ("4.1", "papers/?section=4.1", "Optimization & Control Subsections", 5),
+        "science": ("4.2", "papers/?section=4.2", "Scientific Computing Subsections", 5),
+        "constrained-synthesis": ("4.3", "papers/?section=4.3", "Structured & Evaluator-Guided Papers", 5),
+    }
+    if slug not in spec_map:
+        return ""
+
+    prefix_code, filter_href, heading, rep_limit = spec_map[slug]
+    total = _count_papers_for_prefix(papers, prefix_code)
+    nodes = _find_subtree_by_prefix(taxonomy, prefix_code)
+    toc_html = _render_guide_toc_entries(nodes, sec_counts, site_prefix) if nodes else ""
+
+    reps = _select_representative_papers(papers, prefix_code, limit=rep_limit)
+    rep_items = []
+    for p in reps:
+        kw_line = " · ".join(p["keywords"])
+        rep_items.append(
+            '<div class="guide-rep-item">'
+            '<div class="guide-rep-top">'
+            f'<a class="guide-rep-title" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer">{esc(p["title"])} ↗</a>'
+            f'<span class="guide-rep-meta">{esc(p["venue"])}, {p["year"]}</span>'
+            '</div>'
+            f'<div class="guide-rep-kw">{esc(kw_line)}</div>'
+            '</div>'
+        )
+    rep_block = (
+        '<div class="guide-rep-list">'
+        '<div class="reading-paths-label" style="margin-top:14px">Representative Curated Papers</div>'
+        + "".join(rep_items)
+        + "</div>"
+    ) if rep_items else ""
+
+    return (
+        '<section class="guide-coverage">'
+        '<div class="guide-coverage-head">'
+        f'<h2>{esc(heading)}</h2>'
+        f'<a class="small" href="{site_prefix}{filter_href}">View all {total} papers →</a>'
+        '</div>'
+        f'{toc_html}'
+        f'{rep_block}'
+        '</section>'
+    )
+
+
+def _enhance_guide_article(slug: str, article_html: str, data: dict, site_prefix: str) -> tuple[str, str]:
+    """Apply chapter-specific editorial structure and optional lightweight interactivity."""
+    papers = data["papers"]
+    extra_script = ""
+
+    if slug == "start-here":
+        paths_html = (
+            '<div class="reading-paths">'
+            '<div class="reading-paths-label">Choose a Reading Path</div>'
+            '<div class="reading-paths-grid">'
+            '<div class="reading-path">'
+            '<div class="reading-path-title">New to hard-constrained ML</div>'
+            '<div class="reading-path-desc">Build intuition for constraint geometry and the mechanism-first split.</div>'
+            f'<div class="reading-path-links"><a href="{site_prefix}guide/taxonomy-overview/">Taxonomy Overview</a> · '
+            f'<a href="{site_prefix}guide/constraints/">Constraint Families</a> · '
+            f'<a href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">Visual Essay ↗</a></div>'
+            '</div>'
+            '<div class="reading-path">'
+            '<div class="reading-path-title">Choosing a method for a task</div>'
+            '<div class="reading-path-desc">Filter candidate families by geometry, solver budget, and certification needs.</div>'
+            f'<div class="reading-path-links"><a href="{site_prefix}guide/which-method-family/">Which Method Family?</a> · '
+            f'<a href="{site_prefix}guide/method-selection-checklist/">Selection Checklist</a></div>'
+            '</div>'
+            '<div class="reading-path">'
+            '<div class="reading-path-title">Reviewing or auditing a paper</div>'
+            '<div class="reading-path-desc">Separate guarantee basis from empirical validity and spot common pitfalls.</div>'
+            f'<div class="reading-path-links"><a href="{site_prefix}guide/how-to-read-a-hard-constraint-claim/">Claim Contract</a> · '
+            f'<a href="{site_prefix}guide/guarantee-terminology/">Guarantee Ladder</a> · '
+            f'<a href="{site_prefix}guide/common-failure-modes/">Failure Modes</a></div>'
+            '</div>'
+            '<div class="reading-path">'
+            '<div class="reading-path-title">Exploring domain benchmarks</div>'
+            '<div class="reading-path-desc">Inspect domain-specific reporting metrics across optimization, science, and synthesis.</div>'
+            f'<div class="reading-path-links"><a href="{site_prefix}guide/optimization/">Optimization</a> · '
+            f'<a href="{site_prefix}guide/science/">Science</a> · '
+            f'<a href="{site_prefix}guide/constrained-synthesis/">Constrained Synthesis</a></div>'
+            '</div>'
+            '</div>'
+            '</div>'
+        )
+        article_html = re.sub(r"(<p class=\"guide-lead\">.*?</p>)", r"\1\n" + paths_html, article_html, count=1, flags=re.S)
+
+    elif slug == "which-method-family":
+        regime_defs = [
+            (
+                "simple",
+                "Simple continuous set",
+                [("2.2.1", "Explicit Layers"), ("2.2.2", "Equality Completion"), ("2.3", "Constraint Parameterization"), ("3.3.3", "Gen. Parameterization")],
+            ),
+            (
+                "solver",
+                "Inference-time solver",
+                [("2.2.3", "Optimization Layers"), ("2.4", "Post-Processing"), ("3.3.4.2", "Continuous Correction")],
+            ),
+            (
+                "input-dep",
+                "Input-dependent",
+                [("2.2.2", "Equality Completion"), ("2.3.3", "Global Feasible-Set Maps"), ("3.3.2", "Geometry-Aware Sampling"), ("3.3.4", "Guidance & Correction")],
+            ),
+            (
+                "discrete",
+                "Discrete / symbolic",
+                [("3.2", "Autoregressive Decoding"), ("3.3.4.3", "Discrete Diffusion Decoding"), ("4.3", "Structured Generation")],
+            ),
+            (
+                "certified",
+                "Strict certification",
+                [("2.1.3", "Verification-Guided"), ("2.1.2", "Lagrangian Training"), ("2.5", "Hybrid Pipelines")],
+            ),
+        ]
+        triage_buttons = ['<button type="button" class="triage-btn" data-regime-filter="all" aria-pressed="true">All regimes (5)</button>']
+        for rkey, rlabel, _ in regime_defs:
+            triage_buttons.append(f'<button type="button" class="triage-btn" data-regime-filter="{rkey}" aria-pressed="false">{esc(rlabel)}</button>')
+        triage_html = (
+            '<div class="triage-bar">'
+            '<div class="triage-label">Filter by your constraint regime</div>'
+            f'<div class="triage-tabs" role="group" aria-label="Filter decision regimes">{"".join(triage_buttons)}</div>'
+            '</div>'
+        )
+
+        # Split article at each <h2> and wrap each regime with its live survey links
+        parts = re.split(r"(?=<h2>)", article_html)
+        head = parts[0]
+        regimes_html = []
+        for idx_r, block in enumerate(parts[1:]):
+            if idx_r < len(regime_defs):
+                rkey, _, sec_links = regime_defs[idx_r]
+                links_html = []
+                for scode, slabel in sec_links:
+                    cnt = _count_papers_for_prefix(papers, scode)
+                    links_html.append(
+                        f'<a class="regime-sec-link" href="{site_prefix}papers/?section={esc(scode)}">'
+                        f'{esc(scode)} {esc(slabel)} <span class="regime-sec-count">({cnt})</span></a>'
+                    )
+                sec_strip = (
+                    '<div class="regime-sections">'
+                    '<span class="regime-sections-label">Survey sections</span>'
+                    + "".join(links_html)
+                    + '</div>'
+                )
+                regimes_html.append(f'<div class="regime-block" data-regime="{rkey}">{block}{sec_strip}</div>')
+            else:
+                regimes_html.append(block)
+        article_html = head + triage_html + "\n".join(regimes_html)
+        extra_script = """<script>
+(() => {
+  const btns = Array.from(document.querySelectorAll("[data-regime-filter]"));
+  const blocks = Array.from(document.querySelectorAll(".regime-block"));
+  if (!btns.length || !blocks.length) return;
+  function apply(target) {
+    for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.regimeFilter === target));
+    for (const blk of blocks) blk.hidden = target !== "all" && blk.dataset.regime !== target;
+  }
+  for (const b of btns) b.addEventListener("click", () => apply(b.dataset.regimeFilter));
+})();
+</script>"""
+
+    elif slug == "how-to-read-a-hard-constraint-claim":
+        steps = [
+            ("01", "Mechanism"),
+            ("02", "Guarantee basis"),
+            ("03", "Output utility"),
+            ("04", "Enforcement cost"),
+            ("05", "Scope"),
+        ]
+        ribbon_items = [
+            f'<a class="contract-step" href="#step-{i + 1}"><span class="contract-step-num">{num}</span><span class="contract-step-name">{lbl}</span></a>'
+            for i, (num, lbl) in enumerate(steps)
+        ]
+        ribbon_html = f'<nav class="contract-ribbon" aria-label="Five-step claim contract">{"".join(ribbon_items)}</nav>'
+        article_html = re.sub(r"(<p class=\"guide-lead\">.*?</p>)", r"\1\n" + ribbon_html, article_html, count=1, flags=re.S)
+        step_counter = [0]
+
+        def add_step_id(m: re.Match) -> str:
+            step_counter[0] += 1
+            return f'<h2 id="step-{step_counter[0]}">{m.group(1)}</h2>'
+
+        article_html = re.sub(r"<h2>(.*?)</h2>", add_step_id, article_html)
+        # Compact the first <ul> (9 mechanisms) into 2 tidy columns
+        article_html = re.sub(r"<ul>", '<ul class="compact-cols">', article_html, count=1)
+
+    elif slug == "guarantee-terminology":
+        # Upgrade the 6-row terminology table into a ranked archival Guarantee Strength Ladder
+        row_matches = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", article_html, flags=re.S)
+        if row_matches:
+            spec_by_key = [
+                ("by construction", 1, "01 · Structural", 100, False),
+                ("certified", 2, "02 · Domain-verified", 86, False),
+                ("solver tolerance", 3, "03 · Numerical tolerance", 74, False),
+                ("convergence", 4, "04 · Algorithmic limit", 56, False),
+                ("probabilistic", 5, "05 · Distributional", 38, True),
+                ("empirical", 6, "06 · Observed only", 22, True),
+            ]
+            ladder_items = []
+            for idx_g, (g_name, g_desc) in enumerate(row_matches):
+                clean_name = re.sub(r"</?strong>", "", g_name).strip()
+                lname = clean_name.lower()
+                order, rk, w, is_weak = 99, f"{idx_g + 1:02d}", 40, False
+                for key, ord_num, label_rk, bar_w, weak_flag in spec_by_key:
+                    if key in lname:
+                        order, rk, w, is_weak = ord_num, label_rk, bar_w, weak_flag
+                        break
+                weak_cls = " is-weak" if is_weak else ""
+                row_html = (
+                    f'<div class="guarantee-row{weak_cls}">'
+                    f'<div><span class="guarantee-rank">{rk}</span><div class="guarantee-name">{clean_name}</div>'
+                    f'<div class="guarantee-bar" aria-hidden="true"><span style="width:{w}%"></span></div></div>'
+                    f'<div class="guarantee-desc">{g_desc}</div>'
+                    '</div>'
+                )
+                ladder_items.append((order, idx_g, row_html))
+            ladder_items.sort(key=lambda t: (t[0], t[1]))
+            ladder_html = f'<div class="guarantee-ladder" aria-label="Guarantee strength hierarchy">{"".join(t[2] for t in ladder_items)}</div>'
+            article_html = re.sub(r'<div class="table-wrap">.*?</div>', ladder_html, article_html, count=1, flags=re.S)
+
+    elif slug == "generative-models":
+        # Replace static markdown Numbered Sections list with the live count-backed coverage block
+        article_html = re.sub(r"<h2>Numbered Sections</h2>.*$", "", article_html, flags=re.S).strip()
+
+    elif slug in ("common-failure-modes", "reporting-dimensions"):
+        parts = re.split(r"(?=<h2>)", article_html)
+        if len(parts) > 1:
+            head = parts[0]
+            cls = "is-warn" if slug == "common-failure-modes" else "is-axis"
+            prefix_tag = "PITFALL" if slug == "common-failure-modes" else "AXIS"
+            cards = []
+            for idx_c, block in enumerate(parts[1:], start=1):
+                clean_blk = re.sub(r"<h2>\d+\.\s*", "<h2>", block, count=1)
+                cards.append(
+                    f'<div class="editorial-card {cls}">'
+                    f'<span class="editorial-num">{idx_c:02d} · {prefix_tag}</span>'
+                    f'{clean_blk}'
+                    '</div>'
+                )
+            article_html = head + f'<div class="editorial-grid">{"".join(cards)}</div>'
+
+    return article_html, extra_script
+
+
+def build_guide_pages(data: dict) -> dict[pathlib.Path, str]:
     pages: dict[pathlib.Path, str] = {}
+    last_updated = data["stats"]["last_updated"]
+    gc = data["stats"]["group_counts"]
+    total_chapters = len(GUIDE_PAGES)
 
     for idx, (group, slug, label, src_rel) in enumerate(GUIDE_PAGES):
         is_index = slug == "start-here"
@@ -567,18 +969,22 @@ def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
 
         sidebar: list[str] = []
         last_group = None
-        for g, s, lbl, _ in GUIDE_PAGES:
+        for ch_idx, (g, s, lbl, _) in enumerate(GUIDE_PAGES, start=1):
             if g != last_group:
                 sidebar.append(f'<div class="guide-toc-group">{esc(g)}</div>')
                 last_group = g
             href = f"{prefix}guide/" if s == "start-here" else f"{prefix}guide/{s}/"
             cur = ' aria-current="page"' if s == slug else ""
-            sidebar.append(f'<a href="{href}"{cur}>{esc(lbl)}</a>')
+            sidebar.append(f'<a href="{href}"{cur}><span class="guide-toc-num">{ch_idx:02d}</span><span>{esc(lbl)}</span></a>')
+        sidebar_html = "".join(sidebar)
 
         article_html = render_markdown_doc(ROOT / src_rel, src_rel, prefix)
+        article_html, extra_script = _enhance_guide_article(slug, article_html, data, prefix)
+        coverage_html = _render_coverage_block(slug, data, prefix)
 
         fig_map = {
             "start-here": ("evaluation-dimensions", "Figure. Four core dimensions for reading any hard-constrained machine learning paper."),
+            "taxonomy-overview": ("applications", "Figure. Five recurring application domains organized by shared constraint-handling mechanisms."),
             "constraints": ("classification-overview", "Figure. Representative feasible-set geometries: equality manifolds, nonconvex domains, and discrete cube vertices."),
             "predictive-models": ("prediction-map", "Figure. Hard-constrained prediction returns one feasible decision inside the admissible region."),
             "generative-models": ("generation-law", "Figure. Hard-constrained generation produces samples supported strictly within the feasible set."),
@@ -600,45 +1006,61 @@ def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
             </figure>"""
 
         related_map = {
-            "predictive-models": ("Explore all 125 prediction papers in the Paper Index →", f"{prefix}papers/?group=prediction"),
-            "generative-models": ("Explore all 141 generation papers in the Paper Index →", f"{prefix}papers/?group=generation"),
-            "optimization": ("Filter optimization & control papers (OPF & Trajectory) →", f"{prefix}papers/?section=4.1"),
-            "science": ("Filter scientific computing papers (Physics & Molecules) →", f"{prefix}papers/?section=4.2"),
-            "constrained-synthesis": ("Filter structured & evaluator-guided generation papers →", f"{prefix}papers/?section=4.3"),
-            "which-method-family": ("See the compact Method-Selection Checklist →", f"{prefix}guide/method-selection-checklist/"),
+            "start-here": ("Next: narrow candidate methods in Which Method Family? →", f"{prefix}guide/which-method-family/"),
+            "which-method-family": ("See the compact one-page Method-Selection Checklist →", f"{prefix}guide/method-selection-checklist/"),
+            "method-selection-checklist": ("Learn how to audit a paper's claim contract →", f"{prefix}guide/how-to-read-a-hard-constraint-claim/"),
+            "how-to-read-a-hard-constraint-claim": ("Compare the six Guarantee Terminology levels →", f"{prefix}guide/guarantee-terminology/"),
             "guarantee-terminology": ("Check the six Common Failure Modes when reading claims →", f"{prefix}guide/common-failure-modes/"),
+            "common-failure-modes": ("Review the four Reporting Dimensions →", f"{prefix}guide/reporting-dimensions/"),
+            "predictive-models": (f"Explore all {gc.get('prediction', 0)} prediction papers in the Paper Index →", f"{prefix}papers/?group=prediction"),
+            "generative-models": (f"Explore all {gc.get('generation', 0)} generation papers in the Paper Index →", f"{prefix}papers/?group=generation"),
         }
         related_html = ""
         if slug in related_map:
             rtxt, rhref = related_map[slug]
             related_html = f'<div class="guide-related"><a href="{rhref}">{esc(rtxt)}</a></div>'
 
-        prev_link = ""
+        prev_slot = '<div class="guide-pager-slot"></div>'
         if idx > 0:
             _, ps, plbl, _ = GUIDE_PAGES[idx - 1]
             phref = f"{prefix}guide/" if ps == "start-here" else f"{prefix}guide/{ps}/"
-            prev_link = f'<a href="{phref}">← {esc(plbl)}</a>'
-        next_link = ""
-        if idx + 1 < len(GUIDE_PAGES):
+            prev_slot = (
+                '<div class="guide-pager-slot">'
+                '<span class="guide-pager-dir">Previous chapter</span>'
+                f'<a href="{phref}">← {esc(plbl)}</a>'
+                '</div>'
+            )
+        next_slot = '<div class="guide-pager-slot is-next"></div>'
+        if idx + 1 < total_chapters:
             _, ns, nlbl, _ = GUIDE_PAGES[idx + 1]
             nhref = f"{prefix}guide/" if ns == "start-here" else f"{prefix}guide/{ns}/"
-            next_link = f'<a href="{nhref}">{esc(nlbl)} →</a>'
+            next_slot = (
+                '<div class="guide-pager-slot is-next">'
+                '<span class="guide-pager-dir">Next chapter</span>'
+                f'<a href="{nhref}">{esc(nlbl)} →</a>'
+                '</div>'
+            )
 
         body = f"""
   <main class="wrap">
     <div class="guide-layout">
-      <nav class="guide-toc" aria-label="Reading guide sections">
-        {''.join(sidebar)}
+      <details class="guide-toc-mobile">
+        <summary>{idx + 1:02d} · {esc(label)}</summary>
+        <div class="guide-toc-list">{sidebar_html}</div>
+      </details>
+      <nav class="guide-toc" aria-label="Reading guide chapters">
+        {sidebar_html}
       </nav>
       <article class="prose">
-        <div class="guide-kicker">Reading Guide · {esc(group)}</div>
+        <div class="guide-kicker">Reading Guide · {idx + 1:02d} / {total_chapters:02d} · {esc(group)}</div>
         {article_html}
         {fig_html}
+        {coverage_html}
         {related_html}
-        <div class="guide-pager">
-          <span>{prev_link}</span>
-          <span>{next_link}</span>
-        </div>
+        <nav class="guide-pager" aria-label="Chapter navigation">
+          {prev_slot}
+          {next_slot}
+        </nav>
         <p class="small muted" style="margin-top:16px">Source: <a href="{REPO_URL}/blob/main/{esc(src_rel)}" target="_blank" rel="noopener noreferrer">{esc(src_rel)} ↗</a></p>
       </article>
     </div>
@@ -652,6 +1074,7 @@ def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
             last_updated=last_updated,
             canonical_path=canonical,
             body=body,
+            extra_scripts=extra_script,
         )
     return pages
 
@@ -769,7 +1192,9 @@ def build_demos(last_updated: str) -> str:
     )
 
 
-def build_code(last_updated: str) -> str:
+def build_code(data: dict) -> str:
+    last_updated = data["stats"]["last_updated"]
+    gc = data["stats"]["group_counts"]
     body = f"""
   <main class="wrap">
     <section class="page-head">
@@ -806,8 +1231,8 @@ def build_code(last_updated: str) -> str:
         <h2>Evaluation Contract</h2>
         <p>Each script will be CI-tested with <code>pytest</code> and report four standardized quantities: maximum and mean constraint residual, task objective or sample fidelity, wall-clock runtime, and supported constraint scope.</p>
         <div class="guide-related">
-          <a href="../papers/?group=prediction">Browse 125 prediction papers →</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=generation">Browse 141 generation papers →</a> &nbsp;·&nbsp;
+          <a href="../papers/?group=prediction">Browse {gc.get('prediction', 0)} prediction papers →</a> &nbsp;·&nbsp;
+          <a href="../papers/?group=generation">Browse {gc.get('generation', 0)} generation papers →</a> &nbsp;·&nbsp;
           <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute code ↗</a>
         </div>
       </div>
@@ -852,12 +1277,12 @@ def main() -> None:
         SITE_DIR / "index.html": build_home(data),
         SITE_DIR / "papers" / "index.html": build_papers(data),
         SITE_DIR / "demos" / "index.html": build_demos(last_updated),
-        SITE_DIR / "code" / "index.html": build_code(last_updated),
+        SITE_DIR / "code" / "index.html": build_code(data),
         SITE_DIR / "taxonomy" / "index.html": redirect_page("../guide/taxonomy-overview/"),
         SITE_DIR / "blogs" / "index.html": redirect_page("../demos/"),
         SITE_DIR / "implementations" / "index.html": redirect_page("../code/"),
     }
-    pages.update(build_guide_pages(last_updated))
+    pages.update(build_guide_pages(data))
 
     for path, content in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)
