@@ -31,8 +31,10 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 9 | OPF state-of-the-art review | [Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives](https://doi.org/10.1109/ACCESS.2025.3556168) | IEEE Access | 2025 |
 | 10 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](http://hub.hku.hk/bitstream/10722/350203/1/content.pdf) | IEEE TIA | 2025 |
 | 11 | bisection-based projection | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
-| 12 | LUMINA cross-topology OPF benchmark | [LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning](https://arxiv.org/abs/2605.02133) | arXiv | 2026 |
-| 13 | projection-aware differentiable layer | [MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF](https://doi.org/10.1109/PESIM67009.2026.11438430) | IEEE PES IM | 2026 |
+| 12 | hard-constrained AC-OPF restoration from DC-OPF | [A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF](https://arxiv.org/abs/2602.06255) | arXiv | 2026 |
+| 13 | AC-OPF grid foundation model feasibility benchmark | [Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids](https://arxiv.org/abs/2611.22181) | arXiv | 2026 |
+| 14 | LUMINA cross-topology OPF benchmark | [LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning](https://arxiv.org/abs/2605.02133) | arXiv | 2026 |
+| 15 | projection-aware differentiable layer | [MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF](https://doi.org/10.1109/PESIM67009.2026.11438430) | IEEE PES IM | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -42,7 +44,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 |---:|---|---|---|---:|
 | 1 | training-accounted invariant-set projection | [Approximating Explicit Model Predictive Control Using Constrained Neural Networks](https://erl.ucsd.edu/ref/Chen_DeepMPC_ACC18.pdf) | ACC | 2018 |
 | 2 | adaptive CBF-QP safety filter | [Adaptive Safety with Control Barrier Functions](https://arxiv.org/pdf/1910.00555) | ACC | 2020 |
-| 3 | differentiable CBF-QP safety layer | [BarrierNet: A Safety-Guaranteed Layer for Neural Networks](https://arxiv.org/abs/2111.11277) | arXiv | 2021 |
+| 3 | differentiable CBF-QP safety layer | [BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control](https://doi.org/10.1109/TRO.2023.3249564) | IEEE T-RO | 2023 |
 | 4 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
@@ -61,6 +63,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 6 | hard-constrained neural fields | [Neural Fields with Hard Constraints of Arbitrary Differential Order](https://openreview.net/forum?id=oO1IreC6Sd) | NeurIPS | 2023 |
 | 7 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
 | 8 | flux-divergence conservation architecture | [Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs](https://arxiv.org/abs/2608.18148) | arXiv | 2026 |
+| 9 | autoregressive neural operators on solver manifolds | [Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds](https://arxiv.org/abs/2611.19753) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

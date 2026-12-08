@@ -1,6 +1,6 @@
 # Awesome Hard-Constrained Machine Learning
 
-Browse **308 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
+Browse **394 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) <!-- AUTO:PREPRINT_STATUS -->**Survey preprint available soon.**<!-- /AUTO:PREPRINT_STATUS --> Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
 
@@ -8,10 +8,10 @@ Browse **308 papers on hard-constrained machine learning**, where predictions an
 
 | What are you looking for? | Paper list |
 | --- | --- |
-| Surveys on constrained optimization and physics-informed learning | **[1. Related Surveys](docs/papers/surveys.md)** · 16 papers |
-| Find a feasible decision for a given input | **[2. Hard-Constrained Prediction](docs/papers/prediction.md)** · 125 papers |
-| Generate samples that satisfy constraints | **[3. Hard-Constrained Generation](docs/papers/generation.md)** · 141 papers |
-| Explore optimization, control, and scientific discovery | **[4. Applications and Evaluation](docs/papers/applications.md)** · 43 papers |
+| Surveys on constrained optimization and physics-informed learning | **[1. Related Surveys](docs/papers/surveys.md)** · 21 papers |
+| Find a feasible decision for a given input | **[2. Hard-Constrained Prediction](docs/papers/prediction.md)** · 158 papers |
+| Generate samples that satisfy constraints | **[3. Hard-Constrained Generation](docs/papers/generation.md)** · 186 papers |
+| Explore optimization, control, and scientific discovery | **[4. Applications and Evaluation](docs/papers/applications.md)** · 46 papers |
 
 Papers can appear in more than one list.
 

@@ -15,12 +15,17 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 7 | RL for combinatorial optimization | [Reinforcement learning for combinatorial optimization: A survey](https://doi.org/10.1016/j.cor.2021.105400) | COR | 2021 |
 | 8 | PIML problems / methods / applications | [Physics-informed machine learning: A survey on problems, methods and applications](https://arxiv.org/pdf/2211.08064) | arXiv | 2022 |
 | 9 | amortized continuous optimization | [Tutorial on amortized optimization](https://arxiv.org/abs/2202.00665) | arXiv | 2022 |
-| 10 | controllable text generation survey | [Controllable text generation for large language models: A survey](https://arxiv.org/pdf/2408.12599) | arXiv | 2024 |
-| 11 | decision-focused learning survey | [Decision-focused learning: Foundations, state of the art, benchmark and future opportunities](https://doi.org/10.1613/jair.1.15320) | JAIR | 2024 |
-| 12 | physics-informed computer vision | [Physics-informed computer vision: A review and perspectives](https://dl.acm.org/doi/10.1145/3689037) | ACM CSUR | 2024 |
-| 13 | PINN techniques and trends | [Understanding physics-informed neural networks: techniques, applications, trends, and challenges](https://doi.org/10.3390/ai5030074) | AI | 2024 |
-| 14 | contextual optimization survey | [A survey of contextual optimization methods for decision-making under uncertainty](https://doi.org/10.1016/j.ejor.2024.03.020) | EJOR | 2025 |
-| 15 | trustworthy optimization learning | [Trustworthy Optimization Learning: A Brief Overview](https://doi.org/10.1515/9783111376776-009) | Math. Optimization for ML | 2025 |
-| 16 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
+| 10 | informed ML prior-knowledge taxonomy | [Informed Machine Learning: A Taxonomy and Survey of Integrating Prior Knowledge into Learning Systems](https://doi.org/10.1109/TKDE.2021.3079836) | IEEE TKDE | 2023 |
+| 11 | controllable text generation survey | [Controllable text generation for large language models: A survey](https://arxiv.org/pdf/2408.12599) | arXiv | 2024 |
+| 12 | decision-focused learning survey | [Decision-focused learning: Foundations, state of the art, benchmark and future opportunities](https://doi.org/10.1613/jair.1.15320) | JAIR | 2024 |
+| 13 | physics-informed computer vision | [Physics-informed computer vision: A review and perspectives](https://dl.acm.org/doi/10.1145/3689037) | ACM CSUR | 2024 |
+| 14 | PINN techniques and trends | [Understanding physics-informed neural networks: techniques, applications, trends, and challenges](https://doi.org/10.3390/ai5030074) | AI | 2024 |
+| 15 | requirements-driven verification vs a priori design | [A Posteriori Verification or a Priori Design? Navigating Requirements-Driven Deep Learning](https://doi.org/10.3233/FAIA250782) | ECAI | 2025 |
+| 16 | contextual optimization survey | [A survey of contextual optimization methods for decision-making under uncertainty](https://doi.org/10.1016/j.ejor.2024.03.020) | EJOR | 2025 |
+| 17 | conditional diffusion sampling survey | [Conditional Sampling within Generative Diffusion Models](https://doi.org/10.1098/rsta.2024.0329) | Phil. Trans. R. Soc. A | 2025 |
+| 18 | optimization learning overview | [Optimization learning](https://arxiv.org/abs/2501.03443) | arXiv | 2025 |
+| 19 | trustworthy optimization learning | [Trustworthy Optimization Learning: A Brief Overview](https://doi.org/10.1515/9783111376776-009) | Math. Optimization for ML | 2025 |
+| 20 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
+| 21 | constraint programming generative survey | [Constraining Generative Models: A Survey from the Constraint Programming Perspective](https://ijcai.org/proceedings/2026/864) | IJCAI | 2026 |
 
 [Back to top](#1-related-surveys) · [All categories](../../README.md#browse-papers)

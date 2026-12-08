@@ -27,6 +27,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -36,7 +37,9 @@ SITE_DATA_DIR = ROOT / "site" / "data"
 
 
 def norm_title(text: str) -> str:
+    text = re.sub(r"\\[\"'\`^~=.](?:\{([A-Za-z])\}|([A-Za-z]))", lambda m: m.group(1) or m.group(2), text)
     text = re.sub(r"[{}]", "", text)
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     text = re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
     return text
 
