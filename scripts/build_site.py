@@ -24,8 +24,10 @@ HOMEO_BLOG_URL = "https://emliang.github.io/blog/homeomorphism-methods/"
 FAVICON_DATA = (
     "data:image/svg+xml,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-    "%3Crect width='32' height='32' rx='4' fill='%23151515'/%3E"
-    "%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23fcfbf9'%3EK%3C/text%3E"
+    "%3Crect x='0.75' y='0.75' width='30.5' height='30.5' rx='7' fill='%23fcfbf9' stroke='%23d4d1c8' stroke-width='1.5'/%3E"
+    "%3Cpath d='M15 7 A10 10 0 0 1 25 17' fill='none' stroke='%239fb0aa' stroke-width='1.5' stroke-dasharray='2.6 2'/%3E"
+    "%3Cpath d='M15 7 A10 10 0 1 0 25 17 Z' fill='%23d8eae2' stroke='%231f5c57' stroke-width='2' stroke-linejoin='round'/%3E"
+    "%3Cpolygon points='14,14.5 17.5,18 14,21.5 10.5,18' fill='%231f5c57'/%3E"
     "%3C/svg%3E"
 )
 
@@ -657,7 +659,7 @@ def build_home(data: dict) -> str:
     </script>"""
     return page_shell(
         title="Overview",
-        description="Living survey companion for hard-constrained machine learning: contents, reading guide, and 308-paper bibliography.",
+        description=f"Living survey companion for hard-constrained machine learning: contents, reading guide, and {s['unique_papers']}-paper bibliography.",
         active="home",
         depth=0,
         last_updated=last_updated,
@@ -1198,7 +1200,7 @@ def build_papers(data: dict) -> str:
 """
     return page_shell(
         title="Paper Index",
-        description="Searchable bibliography of 308 hard-constrained machine learning papers with BibTeX export.",
+        description=f"Searchable bibliography of {s['unique_papers']} hard-constrained machine learning papers with BibTeX export.",
         active="papers",
         depth=1,
         last_updated=last_updated,
