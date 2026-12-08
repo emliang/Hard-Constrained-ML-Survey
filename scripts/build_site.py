@@ -86,10 +86,11 @@ def page_shell(
         ("demos", "Visual Essays", f"{prefix}demos/"),
         ("code", "Code", f"{prefix}code/"),
     ]
-    nav_html = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a>'
-        for key, label, href in nav_items
-    )
+    nav_parts = []
+    for key, label, href in nav_items:
+        cur = ' aria-current="page"' if key == active else ""
+        nav_parts.append(f'<a href="{href}"{cur}>{label}</a>')
+    nav_html = "".join(nav_parts)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -220,7 +221,8 @@ def render_markdown_doc(md_path: pathlib.Path, source_rel: str, site_prefix: str
         if re.match(r"^[-*]\s+", stripped):
             items = []
             while i < len(lines) and re.match(r"^\s*[-*]\s+", lines[i]):
-                items.append(f"<li>{render_inline_md(re.sub(r'^\s*[-*]\s+', '', lines[i]).strip(), source_rel, site_prefix)}</li>")
+                item_txt = re.sub(r"^\s*[-*]\s+", "", lines[i]).strip()
+                items.append(f"<li>{render_inline_md(item_txt, source_rel, site_prefix)}</li>")
                 i += 1
             out.append(f"<ul>{''.join(items)}</ul>")
             continue
@@ -228,7 +230,8 @@ def render_markdown_doc(md_path: pathlib.Path, source_rel: str, site_prefix: str
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < len(lines) and re.match(r"^\s*\d+\.\s+", lines[i]):
-                items.append(f"<li>{render_inline_md(re.sub(r'^\s*\d+\.\s+', '', lines[i]).strip(), source_rel, site_prefix)}</li>")
+                item_txt = re.sub(r"^\s*\d+\.\s+", "", lines[i]).strip()
+                items.append(f"<li>{render_inline_md(item_txt, source_rel, site_prefix)}</li>")
                 i += 1
             out.append(f"<ol>{''.join(items)}</ol>")
             continue

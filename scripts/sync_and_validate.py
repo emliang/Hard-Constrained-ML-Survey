@@ -145,7 +145,7 @@ def write_method_timeline(rows: list[dict], taxonomy: dict) -> None:
     )
     fieldnames = ["section", "keywords", "title", "venue", "year", "url"]
     with (DATA_DIR / "method_timeline.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for r in ordered:
             writer.writerow({k: r[k].strip() for k in fieldnames})
