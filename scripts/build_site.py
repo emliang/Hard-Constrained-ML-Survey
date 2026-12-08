@@ -80,7 +80,7 @@ def page_shell(
 ) -> str:
     prefix = "../" * depth
     nav_items = [
-        ("home", "Overview", f"{prefix}index.html" if depth else "./"),
+        ("home", "Overview", prefix if depth else "./"),
         ("guide", "Guide", f"{prefix}guide/"),
         ("papers", "Papers", f"{prefix}papers/"),
         ("demos", "Visual Essays", f"{prefix}demos/"),
@@ -593,7 +593,7 @@ def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
                   <img src="{prefix}assets/figures/{fname}.svg?v={v_desk}" alt="{esc(fcap)}">
                 </picture>
               </div>
-              <figcaption>{esc(fcap)}</figcaption>
+              <figcaption><strong>Figure.</strong> {esc(fcap.removeprefix('Figure. '))}</figcaption>
             </figure>"""
 
         related_map = {
@@ -642,7 +642,7 @@ def build_guide_pages(last_updated: str) -> dict[pathlib.Path, str]:
   </main>
 """
         pages[out_path] = page_shell(
-            title=f"{label} — Guide",
+            title=f"{label} · Guide",
             description=f"{label} — in-site reading guide for Hard-Constrained Machine Learning.",
             active="guide",
             depth=depth,
@@ -714,19 +714,43 @@ def build_demos(last_updated: str) -> str:
   <main class="wrap">
     <section class="page-head">
       <h1>Visual Essays</h1>
-      <p class="small muted" style="margin:0">Interactive 2D walkthroughs accompanying the survey · Updated {esc(last_updated)}</p>
+      <p class="small muted" style="margin:0">Interactive 2D walkthroughs accompanying the survey · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
     </section>
 
     <section class="section">
-      <div class="index-grid">
-        <div class="index-item">
-          <h3><a href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">Hard-Constrained Machine Learning: From Prediction to Generation ↗</a></h3>
-          <p>Interactive 2D budget-triangle prediction demo comparing penalties, differentiable layers, feasible coordinates, and post-processing repair, followed by diffusion and flow sampling under constraints.</p>
-        </div>
-        <div class="index-item">
-          <h3><a href="{HOMEO_BLOG_URL}" target="_blank" rel="noopener noreferrer">Homeomorphism Methods: One Change of Coordinates, Three Uses ↗</a></h3>
-          <p>Explore gauge and homeomorphic mappings from a simple ball onto a feasible set for prediction recovery, projection-free optimization, and constrained sampling.</p>
-        </div>
+      <div class="guide-index-grid">
+        <a class="guide-entry" href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">
+          <span class="guide-entry-glyph" aria-hidden="true">
+            <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4">
+              <polygon points="4,22 22,22 4,4"/>
+              <circle cx="18" cy="8" r="2.2" stroke="#9c4a35"/>
+              <line x1="16.4" y1="9.6" x2="13.5" y2="12.5" stroke="#9c4a35" stroke-dasharray="2 2"/>
+              <circle cx="13" cy="13" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <div>
+            <span class="guide-entry-num">01 · MAIN VISUAL ESSAY · 15 MIN</span>
+            <h3>Hard-Constrained Machine Learning ↗</h3>
+            <p>Interactive 2D budget-triangle prediction demo comparing penalties, differentiable layers, feasible coordinates, and post-processing repair, followed by diffusion and flow sampling under constraints.</p>
+            <span class="guide-entry-meta">3 interactive figures · emliang.github.io →</span>
+          </div>
+        </a>
+
+        <a class="guide-entry" href="{HOMEO_BLOG_URL}" target="_blank" rel="noopener noreferrer">
+          <span class="guide-entry-glyph" aria-hidden="true">
+            <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="13" cy="13" r="8.5" stroke-dasharray="2.5 2" stroke-opacity="0.55"/>
+              <path d="M13 3.5 C19 4, 22 9, 20.5 15 C19 20.5, 13.5 22.5, 8 20.5 C3.5 18.8, 3.5 11, 6.5 7 C8.5 4.4, 10.5 3.3, 13 3.5 Z"/>
+              <circle cx="13" cy="13" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <div>
+            <span class="guide-entry-num">02 · COMPANION ESSAY · 10 MIN</span>
+            <h3>Homeomorphism Methods ↗</h3>
+            <p>One change of coordinates, three uses: move from a simple ball onto a feasible set via gauge maps for prediction recovery, projection-free optimization, and constrained sampling.</p>
+            <span class="guide-entry-meta">Interactive coordinate explorer · emliang.github.io →</span>
+          </div>
+        </a>
       </div>
     </section>
   </main>
@@ -747,21 +771,42 @@ def build_code(last_updated: str) -> str:
   <main class="wrap">
     <section class="page-head">
       <h1>Minimal Implementations</h1>
-      <p class="small muted" style="margin:0">Planned reference benchmarks for side-by-side comparison · Updated {esc(last_updated)}</p>
+      <p class="small muted" style="margin:0">Planned reference benchmarks for side-by-side comparison · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
     </section>
 
     <section class="section">
-      <div class="prose">
-        <p>Rather than a heavy framework, this section will provide concise (50–120 line) PyTorch implementations on two shared toy problems so every mechanism family can be compared directly on constraint residual, output utility, and inference latency.</p>
+      <div class="prose" style="max-width:74ch">
+        <p class="guide-lead">Rather than a heavy framework, this section will provide concise (50–120 line) PyTorch implementations on two shared toy benchmarks so every mechanism family can be compared directly on constraint residual, output utility, and inference latency.</p>
 
-        <h2>1. 2D Budget Simplex Allocation (Prediction)</h2>
-        <p>Nonnegative allocations with sum at most 1. Compares soft penalties, primal-dual Lagrangian training, differentiable QP/completion layers, simplex/gauge parameterization, and post-hoc projection. <a href="../papers/?group=prediction">Related papers →</a></p>
-
-        <h2>2. 2D Annulus Constrained Sampling (Generation)</h2>
-        <p>Nonconvex ring with an excluded center. Compares penalty/primal-dual fine-tuned flow matching, reflected &amp; manifold sampling, feasible-coordinate parameterization, and step-wise guidance/projection. <a href="../papers/?group=generation">Related papers →</a></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Benchmark</th><th>Feasible set</th><th>Planned mechanism baselines</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2D Budget Simplex<br><span class="small muted" style="font-weight:400">Prediction</span></td>
+                <td><code>y₁, y₂ ≥ 0</code>, <code>y₁ + y₂ ≤ 1</code></td>
+                <td>Soft penalty, primal-dual Lagrangian, differentiable QP/completion layer, simplex/gauge parameterization, post-hoc projection</td>
+                <td>Planned (Phase 3)</td>
+              </tr>
+              <tr>
+                <td>2D Annulus Ring<br><span class="small muted" style="font-weight:400">Generation</span></td>
+                <td><code>1 ≤ x₁² + x₂² ≤ 4</code></td>
+                <td>Penalty/dual fine-tuned flow matching, reflected &amp; manifold sampling, polar parameterization, step-wise guidance &amp; projection</td>
+                <td>Planned (Phase 3)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>Evaluation Contract</h2>
-        <p>Each script will be CI-tested with <code>pytest</code> and report maximum/mean constraint residual, task utility or sample fidelity, wall-clock runtime, and supported constraint scope. <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute ↗</a></p>
+        <p>Each script will be CI-tested with <code>pytest</code> and report four standardized quantities: maximum and mean constraint residual, task objective or sample fidelity, wall-clock runtime, and supported constraint scope.</p>
+        <div class="guide-related">
+          <a href="../papers/?group=prediction">Browse 125 prediction papers →</a> &nbsp;·&nbsp;
+          <a href="../papers/?group=generation">Browse 141 generation papers →</a> &nbsp;·&nbsp;
+          <a href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute code ↗</a>
+        </div>
       </div>
     </section>
   </main>
