@@ -1,0 +1,350 @@
+{
+  "version": "2026-12",
+  "title": "Awesome Hard-Constrained Machine Learning",
+  "repository": "https://github.com/emliang/Hard-Constrained-ML-Survey",
+  "visual_guide_url": "https://emliang.github.io/blog/hard-constrained-machine-learning/",
+  "groups": [
+    {
+      "id": "1",
+      "slug": "surveys",
+      "title": "1. Related Surveys",
+      "short_title": "Related Surveys",
+      "file": "docs/papers/surveys.md",
+      "description": "Surveys on constrained optimization, physics-informed learning, and controlled generation.",
+      "intro": "Paper lists follow the companion survey. Papers may appear in multiple categories.",
+      "sections": [
+        {
+          "code": "1",
+          "name": "1. Related Surveys",
+          "level": 1,
+          "leaf": true,
+          "summary": "Foundational surveys spanning constrained optimization learning, geometric deep learning, physics-informed ML, and controllable generation."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "slug": "prediction",
+      "title": "2. Hard-Constrained Prediction",
+      "short_title": "Hard-Constrained Prediction",
+      "file": "docs/papers/prediction.md",
+      "description": "Find a feasible decision for a given input via training objectives, structured layers, parameterizations, post-processing, or hybrid pipelines.",
+      "intro": "Paper lists follow the companion survey. Papers may appear in multiple categories.",
+      "sections": [
+        {
+          "code": "2.1",
+          "name": "2.1 Training-Based Approaches",
+          "level": 2,
+          "leaf": false,
+          "summary": "Incorporate constraint violations, dual multipliers, or formal verification feedback into model training and parameter editing.",
+          "children": [
+            {
+              "code": "2.1.1",
+              "name": "2.1.1 Soft-Penalty Training",
+              "level": 3,
+              "leaf": true,
+              "summary": "Add differentiable violation penalties or worst-case loss terms to the training objective."
+            },
+            {
+              "code": "2.1.2",
+              "name": "2.1.2 Lagrangian-Based Training",
+              "level": 3,
+              "leaf": true,
+              "summary": "Optimize primal model parameters jointly with dual multipliers or augmented Lagrangian terms."
+            },
+            {
+              "code": "2.1.3",
+              "name": "2.1.3 Verification-Guided Training",
+              "level": 3,
+              "leaf": true,
+              "summary": "Combine formal verification, bound propagation, or counterexample synthesis with training and provable parameter repair."
+            }
+          ]
+        },
+        {
+          "code": "2.2",
+          "name": "2.2 Structured NN Layers",
+          "level": 2,
+          "leaf": false,
+          "summary": "Embed explicit feasibility operations, equality completion, or differentiable optimization layers inside the network forward pass.",
+          "children": [
+            {
+              "code": "2.2.1",
+              "name": "2.2.1 Explicit Feasibility Layers",
+              "level": 3,
+              "leaf": true,
+              "summary": "Closed-form activations, clipping, ray/bisection maps, or neuro-symbolic layers acting on predicted quantities."
+            },
+            {
+              "code": "2.2.2",
+              "name": "2.2.2 Equality Completion Layers",
+              "level": 3,
+              "leaf": true,
+              "summary": "Predict a reduced set of independent variables and solve equality constraints for the remaining variables."
+            },
+            {
+              "code": "2.2.3",
+              "name": "2.2.3 Optimization-Based Layers",
+              "level": 3,
+              "leaf": true,
+              "summary": "Embed convex, conic, quadratic, or iterative optimization solvers as differentiable network layers."
+            }
+          ]
+        },
+        {
+          "code": "2.3",
+          "name": "2.3 Constraint Parameterization",
+          "level": 2,
+          "leaf": false,
+          "summary": "Represent outputs directly in feasible coordinates via combinations of generators, constrained distributions, or global feasible-set maps.",
+          "children": [
+            {
+              "code": "2.3.1",
+              "name": "2.3.1 Feasible Combinations",
+              "level": 3,
+              "leaf": true,
+              "summary": "Predict convex or conic combinations of known feasible vertices, rays, or basis solutions."
+            },
+            {
+              "code": "2.3.2",
+              "name": "2.3.2 Feasible Distributions",
+              "level": 3,
+              "leaf": true,
+              "summary": "Parameterize probability distributions supported directly on the feasible domain."
+            },
+            {
+              "code": "2.3.3",
+              "name": "2.3.3 Global Feasible-Set Maps",
+              "level": 3,
+              "leaf": true,
+              "summary": "Construct bijective or gauge/homeomorphic maps from a simple reference domain onto the feasible set."
+            }
+          ]
+        },
+        {
+          "code": "2.4",
+          "name": "2.4 Post-Processing Approaches",
+          "level": 2,
+          "leaf": false,
+          "summary": "Recover feasibility after an unconstrained or approximate prediction via solver warm-starts, projection, or fast repair.",
+          "children": [
+            {
+              "code": "2.4.1",
+              "name": "2.4.1 Warm-Start Methods",
+              "level": 3,
+              "leaf": true,
+              "summary": "Initialize exact optimization or combinatorial solvers with learned predictions."
+            },
+            {
+              "code": "2.4.2",
+              "name": "2.4.2 Projection-Based Correction",
+              "level": 3,
+              "leaf": true,
+              "summary": "Project predicted outputs onto the feasible set under Euclidean or task-weighted metrics."
+            },
+            {
+              "code": "2.4.3",
+              "name": "2.4.3 Projection-Analogous Correction",
+              "level": 3,
+              "leaf": true,
+              "summary": "Use fast non-orthogonal repair, gauge scaling, or iterative feasibility-restoration updates."
+            }
+          ]
+        },
+        {
+          "code": "2.5",
+          "name": "2.5 Hybrid Pipelines",
+          "level": 2,
+          "leaf": true,
+          "summary": "Combine training-time enforcement, structured layers, parameterization, and post-processing repair in end-to-end pipelines."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "slug": "generation",
+      "title": "3. Hard-Constrained Generation",
+      "short_title": "Hard-Constrained Generation",
+      "file": "docs/papers/generation.md",
+      "description": "Generate samples that satisfy physical, geometric, or symbolic constraints across direct, autoregressive, diffusion/flow, and hybrid pipelines.",
+      "intro": "Paper lists follow the companion survey. Papers may appear in multiple categories. In Direct Generation, **Background** marks general one-step models included for context.",
+      "sections": [
+        {
+          "code": "3.1",
+          "name": "3.1 Direct Generation",
+          "level": 2,
+          "leaf": true,
+          "summary": "Produce a complete candidate in one or few steps using feasible sample maps, flows, or physics-informed distillation."
+        },
+        {
+          "code": "3.2",
+          "name": "3.2 Autoregressive Generation",
+          "level": 2,
+          "leaf": true,
+          "summary": "Construct discrete or structured sequences step-by-step using grammar masks, logical circuits, rejection sampling, or completion-aware decoding."
+        },
+        {
+          "code": "3.3",
+          "name": "3.3 Diffusion and Flow-Based Generation",
+          "level": 2,
+          "leaf": false,
+          "summary": "Enforce constraints within iterative continuous or discrete diffusion and flow-matching samplers.",
+          "children": [
+            {
+              "code": "3.3.1",
+              "name": "3.3.1 Training-Based Methods",
+              "level": 3,
+              "leaf": true,
+              "summary": "Train or fine-tune score/velocity networks with constraint penalties, primal-dual updates, or optimal-control objectives."
+            },
+            {
+              "code": "3.3.2",
+              "name": "3.3.2 Geometry-Aware Sampling",
+              "level": 3,
+              "leaf": false,
+              "summary": "Define the generative dynamics directly on bounded domains or Riemannian manifolds.",
+              "children": [
+                {
+                  "code": "3.3.2.1",
+                  "name": "3.3.2.1 Reflected Sampling",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Reflect stochastic or flow trajectories at domain boundaries to preserve support inside bounded sets."
+                },
+                {
+                  "code": "3.3.2.2",
+                  "name": "3.3.2.2 Manifold Sampling",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Evolve score-based or flow-matching trajectories along Riemannian or equality-constrained manifolds."
+                }
+              ]
+            },
+            {
+              "code": "3.3.3",
+              "name": "3.3.3 Constraint Parameterization",
+              "level": 3,
+              "leaf": true,
+              "summary": "Sample in unconstrained or simple reference coordinates and map outputs onto the feasible set."
+            },
+            {
+              "code": "3.3.4",
+              "name": "3.3.4 Guidance, Correction, and Search",
+              "level": 3,
+              "leaf": false,
+              "summary": "Steer, project, decode, bridge, or search sampling trajectories at inference time.",
+              "children": [
+                {
+                  "code": "3.3.4.1",
+                  "name": "3.3.4.1 Continuous Guidance",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Modify drift or score updates with constraint gradients, barriers, or dual multipliers."
+                },
+                {
+                  "code": "3.3.4.2",
+                  "name": "3.3.4.2 Continuous Correction",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Interleave projection, proximal/ADMM, or feasibility-restoration steps during or after sampling."
+                },
+                {
+                  "code": "3.3.4.3",
+                  "name": "3.3.4.3 Discrete Guidance, Decoding, and Repair",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Enforce grammar, logic, or graph constraints during discrete diffusion unmasking and repair."
+                },
+                {
+                  "code": "3.3.4.4",
+                  "name": "3.3.4.4 Candidate and Path Search",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Use derivative-free tree search, value-weighted decoding, or candidate selection over sampling paths."
+                },
+                {
+                  "code": "3.3.4.5",
+                  "name": "3.3.4.5 Bridge-Based Sampling",
+                  "level": 4,
+                  "leaf": true,
+                  "summary": "Condition diffusion bridges or first-hitting processes to terminate within the feasible set."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.4",
+          "name": "3.4 Hybrid Generation Pipelines",
+          "level": 2,
+          "leaf": true,
+          "summary": "Combine constrained training, guided or parameterized sampling, and downstream solver or filter stages."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "slug": "applications",
+      "title": "4. Applications and Evaluation",
+      "short_title": "Applications and Evaluation",
+      "file": "docs/papers/applications.md",
+      "description": "Explore representative benchmarks and domain studies across optimization, control, scientific discovery, and structured synthesis.",
+      "intro": "Paper lists follow the companion survey. Papers may appear in multiple categories.",
+      "sections": [
+        {
+          "code": "4.1",
+          "name": "4.1 AI for Optimization and Control",
+          "level": 2,
+          "leaf": false,
+          "summary": "High-stakes operational decisions where constraint violations invalidate deployment.",
+          "children": [
+            {
+              "code": "4.1.1",
+              "name": "4.1.1 Optimal Power Flow",
+              "level": 3,
+              "leaf": true,
+              "summary": "AC and DC power-flow proxies respecting network equations, thermal limits, and voltage bounds."
+            },
+            {
+              "code": "4.1.2",
+              "name": "4.1.2 Trajectory Optimization",
+              "level": 3,
+              "leaf": true,
+              "summary": "Control barrier functions, MPC approximations, and dynamically admissible robot trajectories."
+            }
+          ]
+        },
+        {
+          "code": "4.2",
+          "name": "4.2 Scientific Computing and Discovery",
+          "level": 2,
+          "leaf": false,
+          "summary": "Physical laws, conservation constraints, and geometric validity in scientific surrogates and design.",
+          "children": [
+            {
+              "code": "4.2.1",
+              "name": "4.2.1 Physics-Informed Learning",
+              "level": 3,
+              "leaf": true,
+              "summary": "Exact boundary conditions, conservation laws, and PDE-constrained neural operators."
+            },
+            {
+              "code": "4.2.2",
+              "name": "4.2.2 Molecular and Material Design",
+              "level": 3,
+              "leaf": true,
+              "summary": "Riemannian, symmetry-aware, and structurally constrained generation for molecules, proteins, and crystals."
+            }
+          ]
+        },
+        {
+          "code": "4.3",
+          "name": "4.3 Structured and Evaluator-Guided Generation",
+          "level": 2,
+          "leaf": true,
+          "summary": "Fine-tuning, control, and calibration of generative models under external evaluators and structural constraints."
+        }
+      ]
+    }
+  ]
+}

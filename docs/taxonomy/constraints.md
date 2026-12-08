@@ -1,6 +1,8 @@
 
 # Constraint Families
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Taxonomy Overview](overview.md)
+
 The repository tracks constraints at a level useful for comparing methods rather than deriving every mathematical detail.
 
 ## Continuous constraints

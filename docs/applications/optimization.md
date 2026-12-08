@@ -1,6 +1,8 @@
 
 # Optimization Applications
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Applications Paper List](../papers/applications.md)
+
 Representative settings include optimal power flow, economic dispatch, model predictive control, and combinatorial optimization.
 
 Common reporting dimensions:

@@ -1,6 +1,8 @@
 
 # Hard-Constrained Predictive Models
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Prediction Paper List](../papers/prediction.md)
+
 Predictive methods return decisions, labels, trajectories, controls, or optimization variables subject to constraints.
 
 ## Families

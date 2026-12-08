@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="975" height="336" viewBox="0 0 840 290" role="img" aria-labelledby="title desc">
+  <title id="title">Four evaluation dimensions for hard-constrained machine learning</title>
+  <desc id="desc">Four axes for evaluating hard-constrained methods: Constraint satisfaction, Output utility, Training and inference cost, and Scope and assumptions.</desc>
+  <style>
+    .paper { fill: #fff; }
+    .card { fill: #f8faf9; stroke: #d5dfdb; stroke-width: 1.25; }
+    .card-blue { fill: #f5f9fb; stroke: #c9dce2; stroke-width: 1.25; }
+    .card-warm { fill: #fbf7f5; stroke: #e3cec7; stroke-width: 1.25; }
+    .badge { fill: #3b7562; }
+    .badge-blue { fill: #245878; }
+    .badge-warm { fill: #a0462e; }
+    .badge-slate { fill: #4a5e63; }
+    .badge-text { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #fff; text-anchor: middle; }
+    .heading { font: 500 17px Georgia, "Times New Roman", serif; fill: #172d34; }
+    .sub { font: italic 13px Georgia, "Times New Roman", serif; fill: #3b7562; }
+    .sub-blue { fill: #245878; }
+    .sub-warm { fill: #a0462e; }
+    .sub-slate { fill: #4a5e63; }
+    .rule { stroke: #d5dfdb; stroke-width: 1; }
+    .item { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #25383c; }
+    .dot { fill: #61777b; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0d1117; }
+      .card { fill: #121b1e; stroke: #2b3c39; }
+      .card-blue { fill: #111b21; stroke: #2a404c; }
+      .card-warm { fill: #1d1514; stroke: #4b312b; }
+      .badge { fill: #3f7e69; }
+      .badge-blue { fill: #316c8f; }
+      .badge-warm { fill: #b3593e; }
+      .badge-slate { fill: #5e747a; }
+      .heading { fill: #e7eeed; }
+      .sub { fill: #92c6ad; }
+      .sub-blue { fill: #86b6c3; }
+      .sub-warm { fill: #e5a084; }
+      .sub-slate { fill: #b5c4c2; }
+      .rule { stroke: #2c3b38; }
+      .item { fill: #dce6e5; }
+      .dot { fill: #92aaa2; }
+    }
+  </style>
+  <rect class="paper" width="100%" height="100%"/>
+
+  <!-- 1. Constraint satisfaction -->
+  <g transform="translate(14 14)">
+    <rect class="card" width="398" height="124" rx="8"/>
+    <circle class="badge" cx="28" cy="27" r="11"/>
+    <text class="badge-text" x="28" y="31">1</text>
+    <text class="heading" x="48" y="32">Constraint satisfaction</text>
+    <text class="sub" x="18" y="54">What supports feasibility?</text>
+    <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Guarantee basis (by construction, solver, certified, empirical)</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Maximum and mean violation residuals &amp; tolerances</text>
+  </g>
+
+  <!-- 2. Output utility -->
+  <g transform="translate(428 14)">
+    <rect class="card-blue" width="398" height="124" rx="8"/>
+    <circle class="badge-blue" cx="28" cy="27" r="11"/>
+    <text class="badge-text" x="28" y="31">2</text>
+    <text class="heading" x="48" y="32">Output utility</text>
+    <text class="sub sub-blue" x="18" y="54">Does the feasible output still solve the task?</text>
+    <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Task accuracy, objective gap, or control performance</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Sample fidelity, diversity, coverage, and downstream utility</text>
+  </g>
+
+  <!-- 3. Training and inference cost -->
+  <g transform="translate(14 152)">
+    <rect class="card-warm" width="398" height="124" rx="8"/>
+    <circle class="badge-warm" cx="28" cy="27" r="11"/>
+    <text class="badge-text" x="28" y="31">3</text>
+    <text class="heading" x="48" y="32">Training and inference cost</text>
+    <text class="sub sub-warm" x="18" y="54">What is paid for enforcement?</text>
+    <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Training overhead, dual updates, or verification loops</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Inference latency, solver/sampler calls, and memory use</text>
+  </g>
+
+  <!-- 4. Scope and assumptions -->
+  <g transform="translate(428 152)">
+    <rect class="card" width="398" height="124" rx="8"/>
+    <circle class="badge-slate" cx="28" cy="27" r="11"/>
+    <text class="badge-text" x="28" y="31">4</text>
+    <text class="heading" x="48" y="32">Scope and assumptions</text>
+    <text class="sub sub-slate" x="18" y="54">Where does the claim remain valid?</text>
+    <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Constraint class, input/sample domain, and regularity</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Solver, oracle, map validity, and discretization limits</text>
+  </g>
+</svg>

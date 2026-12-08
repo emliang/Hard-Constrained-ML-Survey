@@ -284,14 +284,14 @@ section,keywords,title,venue,year,url
 3.3.4.5 Bridge-Based Sampling,first-hitting feasible-set absorption,"First Hitting Diffusion Models for Generating Manifold, Graph and Categorical Data",NeurIPS,2022,https://proceedings.neurips.cc/paper_files/paper/2022/file/ae87d80f5a0f3ee5c5643448f9599d1b-Paper-Conference.pdf
 3.3.4.5 Bridge-Based Sampling,constrained diffusion bridge,Learning Diffusion Bridges on Constrained Domains,ICLR,2023,https://openreview.net/forum?id=WH1yCa0TbB
 3.3.4.5 Bridge-Based Sampling,manually bridged diffusion,Constrained generative modeling with manually bridged diffusion models,AAAI,2025,https://ojs.aaai.org/index.php/AAAI/article/view/34159
-3.3.5 Combining Mechanisms,optimization-path-aligned diffusion generation,Aligning Optimization Trajectories with Diffusion Models for Constrained Design Generation,arXiv,2023,https://arxiv.org/abs/2305.18470
-3.3.5 Combining Mechanisms,constrained diffusion solver warm start,Efficient and Guaranteed-Safe Non-Convex Trajectory Optimization with Constrained Diffusion Model,arXiv,2024,https://arxiv.org/pdf/2403.05571
-3.3.5 Combining Mechanisms,Constrained Diffusers,Constrained diffusers for safe planning and control,arXiv,2025,https://arxiv.org/pdf/2506.12544
-3.3.5 Combining Mechanisms,coupled projection for joint diffusion generation,Projected Coupled Diffusion for Test-Time Constrained Joint Generation,arXiv,2025,https://arxiv.org/pdf/2508.10531
-3.3.5 Combining Mechanisms,endpoint-conditioned GP source; guided flow targets,ConFlow: Constraints-Guided Learning with Flow Matching for Motion Generation,arXiv,2026,https://arxiv.org/abs/2607.14424
-3.3.5 Combining Mechanisms,decision-aligned flow training,Constraint-Aware Flow Matching: Decision Aligned End-to-End Training for Constrained Sampling,arXiv,2026,https://arxiv.org/pdf/2605.12754
-3.3.5 Combining Mechanisms,valence generation; charge filter; crystal diffusion,Enhancing materials discovery with valence-constrained design in generative modeling,Nat. Comput. Sci.,2026,https://www.nature.com/articles/s43588-026-01037-2
-3.3.5 Combining Mechanisms,retrieval-guided diffusion noise optimization,Towards Highly-Constrained Human Motion Generation with Retrieval-Guided Diffusion Noise Optimization,CVPR,2026,https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Towards_Highly-Constrained_Human_Motion_Generation_with_Retrieval-Guided_Diffusion_Noise_Optimization_CVPR_2026_paper.html
+3.4 Hybrid Generation Pipelines,optimization-path-aligned diffusion generation,Aligning Optimization Trajectories with Diffusion Models for Constrained Design Generation,arXiv,2023,https://arxiv.org/abs/2305.18470
+3.4 Hybrid Generation Pipelines,constrained diffusion solver warm start,Efficient and Guaranteed-Safe Non-Convex Trajectory Optimization with Constrained Diffusion Model,arXiv,2024,https://arxiv.org/pdf/2403.05571
+3.4 Hybrid Generation Pipelines,Constrained Diffusers,Constrained diffusers for safe planning and control,arXiv,2025,https://arxiv.org/pdf/2506.12544
+3.4 Hybrid Generation Pipelines,coupled projection for joint diffusion generation,Projected Coupled Diffusion for Test-Time Constrained Joint Generation,arXiv,2025,https://arxiv.org/pdf/2508.10531
+3.4 Hybrid Generation Pipelines,endpoint-conditioned GP source; guided flow targets,ConFlow: Constraints-Guided Learning with Flow Matching for Motion Generation,arXiv,2026,https://arxiv.org/abs/2607.14424
+3.4 Hybrid Generation Pipelines,decision-aligned flow training,Constraint-Aware Flow Matching: Decision Aligned End-to-End Training for Constrained Sampling,arXiv,2026,https://arxiv.org/pdf/2605.12754
+3.4 Hybrid Generation Pipelines,valence generation; charge filter; crystal diffusion,Enhancing materials discovery with valence-constrained design in generative modeling,Nat. Comput. Sci.,2026,https://www.nature.com/articles/s43588-026-01037-2
+3.4 Hybrid Generation Pipelines,retrieval-guided diffusion noise optimization,Towards Highly-Constrained Human Motion Generation with Retrieval-Guided Diffusion Noise Optimization,CVPR,2026,https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Towards_Highly-Constrained_Human_Motion_Generation_with_Retrieval-Guided_Diffusion_Noise_Optimization_CVPR_2026_paper.html
 4.1.1 Optimal Power Flow,ML-for-OPF survey,A survey on applications of machine learning for optimal power flow,TPEC,2020,https://doi.org/10.1109/TPEC48276.2020.9042547
 4.1.1 Optimal Power Flow,fast AC-OPF penalty learning,Learning optimal solutions for extremely fast AC optimal power flow,SmartGridComm,2020,https://doi.org/10.1109/SmartGridComm47815.2020.9303008
 4.1.1 Optimal Power Flow,ML for optimal power flows,Machine learning for optimal power flows,INFORMS Tutorials,2021,https://doi.org/10.1287/educ.2021.0234
@@ -331,7 +331,7 @@ section,keywords,title,venue,year,url
 4.2.2 Molecular and Material Design,Neural SHAKE manifold projection,Neural SHAKE: Geometric Constraints in Neural Differential Equations,Journal of Cheminformatics,2025,https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w
 4.2.2 Molecular and Material Design,stochastic proximal constrained diffusion with consensus ADMM,Constrained Diffusion for Protein Design with Hard Structural Constraints,ICLR,2026,https://openreview.net/forum?id=kkvqVRu2Zy
 4.2.2 Molecular and Material Design,Gauss-Seidel biomolecular projection,Physically Valid Biomolecular Interaction Modeling with Gauss-Seidel Projection,ICLR,2026,https://openreview.net/forum?id=sJABnBEYeh
-4.3 Evaluator-Guided Generation,shortcut DDPM fine-tuning,Optimizing ddpm sampling with shortcut fine-tuning,arXiv,2023,https://arxiv.org/pdf/2301.13362
-4.3 Evaluator-Guided Generation,adjoint-matching fine-tuning,Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control,arXiv,2024,https://arxiv.org/pdf/2409.08861
-4.3 Evaluator-Guided Generation,entropy-regularized diffusion control,Fine-tuning of continuous-time diffusion models as entropy-regularized control,arXiv,2024,https://arxiv.org/pdf/2402.15194
-4.3 Evaluator-Guided Generation,generative calibration,Calibrating Generative Models,arXiv,2025,https://arxiv.org/pdf/2510.10020
+4.3 Structured and Evaluator-Guided Generation,shortcut DDPM fine-tuning,Optimizing ddpm sampling with shortcut fine-tuning,arXiv,2023,https://arxiv.org/pdf/2301.13362
+4.3 Structured and Evaluator-Guided Generation,adjoint-matching fine-tuning,Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control,arXiv,2024,https://arxiv.org/pdf/2409.08861
+4.3 Structured and Evaluator-Guided Generation,entropy-regularized diffusion control,Fine-tuning of continuous-time diffusion models as entropy-regularized control,arXiv,2024,https://arxiv.org/pdf/2402.15194
+4.3 Structured and Evaluator-Guided Generation,generative calibration,Calibrating Generative Models,arXiv,2025,https://arxiv.org/pdf/2510.10020

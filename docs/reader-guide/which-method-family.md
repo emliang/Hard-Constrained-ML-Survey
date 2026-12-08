@@ -1,6 +1,8 @@
 
 # Which Method Family?
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Prediction](../papers/prediction.md) · [Generation](../papers/generation.md)
+
 Use this page as a first-pass decision guide. It does not rank methods; it narrows the families worth reading.
 
 ## If the feasible set has a simple structure

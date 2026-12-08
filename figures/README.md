@@ -1,11 +1,11 @@
-
 # Figures
 
-Reusable figures from the survey companion materials.
+[Home](../README.md) · [Docs Index](../docs/index.md)
 
-- [Hard-constrained prediction](prediction-map.svg): the final decision in the shaded region, where both constraints hold.
-- [Hard-constrained generation](generation-law.svg): samples generated under the same condition, all within the allowed ring.
-- [Feasible-set geometries](classification-overview.svg): an equality surface, a nonconvex ring, and eight discrete vertices.
-- `applications.png`: application domains covered by hard-constrained machine learning.
-- `evaluation.png`: four evaluation angles for hard-constrained ML.
-- `metric.png`: four comparison dimensions, shown in the optional reading aids.
+Reusable light/dark-mode SVG figures from the survey companion materials (each paired with a `-mobile.svg` layout for narrow screens):
+
+- [Hard-constrained prediction](prediction-map.svg) ([mobile](prediction-map-mobile.svg)): the final decision in the shaded region, where both constraints hold.
+- [Hard-constrained generation](generation-law.svg) ([mobile](generation-law-mobile.svg)): samples generated under the same condition, all within the allowed ring.
+- [Feasible-set geometries](classification-overview.svg) ([mobile](classification-overview-mobile.svg)): an equality surface, a nonconvex ring, and eight discrete vertices.
+- [Application domains](applications.svg) ([mobile](applications-mobile.svg)): five application areas aligned with Section 4 of the survey.
+- [Evaluation dimensions](evaluation-dimensions.svg) ([mobile](evaluation-dimensions-mobile.svg)): constraint satisfaction, output utility, cost, and scope.

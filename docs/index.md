@@ -1,6 +1,6 @@
-# Paper Lists and Resources
+# Documentation and Reading Guides
 
-[Home](../README.md#browse-papers)
+[Home](../README.md) · [Interactive Visual Guide](https://emliang.github.io/blog/hard-constrained-machine-learning/) · [Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/papers/)
 
 ## Paper Lists
 
@@ -9,11 +9,25 @@
 - [3. Hard-Constrained Generation](papers/generation.md)
 - [4. Applications and Evaluation](papers/applications.md)
 
-## Optional Reading Aids
+## Start Here and Reader Guides
 
-- [Constraint families](taxonomy/constraints.md)
+- [Start here](start-here.md)
 - [Which method family?](reader-guide/which-method-family.md)
 - [How to read a hard-constraint claim](reader-guide/how-to-read-a-hard-constraint-claim.md)
-- [Guarantee terminology](evaluation/guarantee-terminology.md)
 - [Common failure modes](reader-guide/common-failure-modes.md)
+
+## Taxonomy Notes
+
+- [Taxonomy overview](taxonomy/overview.md)
+- [Constraint families](taxonomy/constraints.md)
+- [Hard-constrained predictive models](taxonomy/predictive-models.md)
+- [Hard-constrained generative models](taxonomy/generative-models.md)
+
+## Applications and Evaluation
+
+- [Optimization applications](applications/optimization.md)
+- [Science applications](applications/science.md)
+- [Constrained synthesis](applications/constrained-synthesis.md)
+- [Guarantee terminology](evaluation/guarantee-terminology.md)
 - [Reporting dimensions](evaluation/reporting-dimensions.md)
+- [Method-selection checklist](evaluation/method-selection-checklist.md)

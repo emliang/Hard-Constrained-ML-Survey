@@ -1,6 +1,8 @@
 
 # Taxonomy Overview
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Prediction](predictive-models.md) · [Generation](generative-models.md)
+
 Prediction is organized by the role of the constraint-handling mechanism in the deployed computation. Generation is organized by the sample-generation procedure, with its constraint mechanisms discussed within that procedure.
 
 ## Main branches

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="440" viewBox="0 0 380 440" role="img" aria-labelledby="title desc">
+  <title id="title">Application domains of hard-constrained machine learning</title>
+  <desc id="desc">Five representative application areas organized in Section 4: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.</desc>
+  <style>
+    .paper { fill: #fff; }
+    .card { fill: #f8faf9; stroke: #d5dfdb; stroke-width: 1.2; }
+    .card-blue { fill: #f5f9fb; stroke: #c9dce2; stroke-width: 1.2; }
+    .card-warm { fill: #fbf7f5; stroke: #e3cec7; stroke-width: 1.2; }
+    .kicker { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: .04em; fill: #3b7562; }
+    .kicker-blue { fill: #245878; }
+    .kicker-warm { fill: #a0462e; }
+    .heading { font: 500 16px Georgia, "Times New Roman", serif; fill: #172d34; }
+    .body { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #536469; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0d1117; }
+      .card { fill: #121b1e; stroke: #2b3c39; }
+      .card-blue { fill: #111b21; stroke: #2a404c; }
+      .card-warm { fill: #1d1514; stroke: #4b312b; }
+      .kicker { fill: #92c6ad; }
+      .kicker-blue { fill: #86b6c3; }
+      .kicker-warm { fill: #e5a084; }
+      .heading { fill: #e7eeed; }
+      .body { fill: #b5c4c2; }
+    }
+  </style>
+  <rect class="paper" width="100%" height="100%"/>
+  <g transform="translate(14 14)">
+    <rect class="card" width="352" height="74" rx="8"/>
+    <text class="kicker" x="16" y="23">4.1.1 · OPTIMIZATION</text>
+    <text class="heading" x="16" y="44">Optimal Power Flow</text>
+    <text class="body" x="16" y="62">AC/DC grid balance, voltage &amp; thermal limits</text>
+  </g>
+  <g transform="translate(14 98)">
+    <rect class="card" width="352" height="74" rx="8"/>
+    <text class="kicker" x="16" y="23">4.1.2 · CONTROL</text>
+    <text class="heading" x="16" y="44">Trajectory Optimization</text>
+    <text class="body" x="16" y="62">Safety barriers, MPC, dynamically admissible paths</text>
+  </g>
+  <g transform="translate(14 182)">
+    <rect class="card-blue" width="352" height="74" rx="8"/>
+    <text class="kicker kicker-blue" x="16" y="23">4.2.1 · SCIENCE</text>
+    <text class="heading" x="16" y="44">Physics-Informed Learning</text>
+    <text class="body" x="16" y="62">Conservation laws &amp; exact PDE boundary conditions</text>
+  </g>
+  <g transform="translate(14 266)">
+    <rect class="card-blue" width="352" height="74" rx="8"/>
+    <text class="kicker kicker-blue" x="16" y="23">4.2.2 · DISCOVERY</text>
+    <text class="heading" x="16" y="44">Molecular &amp; Material Design</text>
+    <text class="body" x="16" y="62">Valency, SE(3) symmetry, manifold crystal graphs</text>
+  </g>
+  <g transform="translate(14 350)">
+    <rect class="card-warm" width="352" height="74" rx="8"/>
+    <text class="kicker kicker-warm" x="16" y="23">4.3 · SYNTHESIS</text>
+    <text class="heading" x="16" y="44">Structured &amp; Evaluator-Guided</text>
+    <text class="body" x="16" y="62">Grammars, logic rules, calibrated fine-tuning</text>
+  </g>
+</svg>

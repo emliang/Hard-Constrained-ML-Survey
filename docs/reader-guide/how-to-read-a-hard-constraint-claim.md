@@ -1,6 +1,8 @@
 
 # How to Read a Hard-Constraint Claim
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Guarantee Terminology](../evaluation/guarantee-terminology.md)
+
 When a paper says that a method satisfies hard constraints, read the claim as a contract. The contract has a mechanism, evidence, cost, and scope.
 
 ## 1. Identify the enforcement mechanism

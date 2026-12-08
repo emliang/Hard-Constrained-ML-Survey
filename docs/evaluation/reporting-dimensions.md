@@ -1,6 +1,8 @@
 
 # Reporting Dimensions
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Guarantee Terminology](guarantee-terminology.md)
+
 Hard-constraint claims should be reported along four axes.
 
 ## 1. Constraint satisfaction

@@ -1,6 +1,8 @@
 
 # Start Here
 
+[Home](../README.md) · [Docs Index](index.md) · [Interactive Visual Guide](https://emliang.github.io/blog/hard-constrained-machine-learning/)
+
 Hard-constrained machine learning studies models whose outputs must satisfy constraints before they are usable.
 
 Examples include:

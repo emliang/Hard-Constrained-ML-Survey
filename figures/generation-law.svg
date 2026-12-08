@@ -20,11 +20,14 @@
     .region { fill: #dfedf1; stroke: #557e8c; stroke-width: 1.6; }
     .draw { fill: #215978; }
     .leader { stroke: #527d91; stroke-width: 1.2; }
-    .hole-label { fill: #617275; font-size: 13.5px; }
+    .hatch { stroke: #c3cec7; stroke-width: .95; }
+    .hole-label { fill: #586662; stroke: #fff; stroke-width: 3px; paint-order: stroke; font-size: 13.5px; }
     @media (prefers-color-scheme: dark) {
       .paper { fill: #0d1117; }
       text { fill: #e4eceb; }
-      .minor, .ticks text, .hole-label { fill: #b7c6ca; }
+      .minor, .ticks text { fill: #b7c6ca; }
+      .hatch { stroke: #42534d; }
+      .hole-label { fill: #becbc7; stroke: #0d1117; }
       .axis, .arrow { stroke: #a5b7b2; }
       .region { fill: #243e49; stroke: #86b6c3; }
       .draw { fill: #abdaef; }
@@ -32,6 +35,7 @@
       .leader { stroke: #81b4c7; }
     }
   </style>
+  <defs><pattern id="excluded-hatch" patternUnits="userSpaceOnUse" width="7" height="7"><path class="hatch" d="M-1 1 L1 -1 M0 7 L7 0 M6 8 L8 6"/></pattern></defs>
   <rect class="paper" width="100%" height="100%"/>
   <g transform="translate(38 49)" data-compact-transform="translate(70 0) scale(.94)" text-anchor="middle">
     <text class="minor" x="116" y="19">Optional condition <tspan class="math">c</tspan></text>
@@ -52,6 +56,7 @@
       <text class="math coordinate" x="29" y="17" text-anchor="end">x<tspan class="index" dy="4">2</tspan></text>
       <text class="math coordinate" x="247" y="210">x<tspan class="index" dy="4">1</tspan></text>
     </g>
+    <circle cx="140" cy="108" r="36" fill="url(#excluded-hatch)"/>
     <path id="feasible-annulus" class="region" fill-rule="evenodd" d="M212 108 a72 72 0 1 0 -144 0 a72 72 0 1 0 144 0 Z M176 108 a36 36 0 1 0 -72 0 a36 36 0 1 0 72 0 Z"/>
     <g id="returned-samples" class="draw">
       <circle cx="200" cy="128" r="2.8"/>

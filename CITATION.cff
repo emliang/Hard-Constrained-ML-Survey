@@ -1,9 +1,14 @@
-
 cff-version: 1.2.0
 title: Awesome Hard-Constrained Machine Learning
 message: If you use this repository, please cite the companion survey paper and this repository.
 type: dataset
 authors:
-  - name: Lem
+  - family-names: Liang
+    given-names: Enming
+    orcid: "https://orcid.org/0000-0003-0283-0676"
+  - family-names: Chen
+    given-names: Minghua
+    orcid: "https://orcid.org/0000-0003-4763-0037"
 repository-code: https://github.com/emliang/Hard-Constrained-ML-Survey
+url: https://emliang.github.io/Hard-Constrained-ML-Survey/
 license: MIT

@@ -1,6 +1,8 @@
 
 # Common Failure Modes
 
+[Home](../../README.md) · [Docs Index](../index.md) · [Reporting Dimensions](../evaluation/reporting-dimensions.md)
+
 Hard-constrained ML papers are easiest to compare when their claims separate feasibility, utility, cost, and scope. The following failure modes make comparison difficult.
 
 ## Treating penalties as guarantees
