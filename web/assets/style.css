@@ -891,28 +891,46 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .formula-figure .fig-canvas {
   padding: 12px 10px;
 }
+.formula-figure-stacked {
+  display: none;
+}
 .formula-table {
   font-size: 0.9rem;
 }
-.formula-table th:nth-child(1),
-.formula-table td.f-name {
+.formula-table thead th:nth-child(1),
+.formula-table .f-name {
   width: 20%;
 }
-.formula-table th:nth-child(2),
-.formula-table td.f-eq {
+.formula-table thead th:nth-child(2),
+.formula-table .f-eq {
   width: 45%;
   line-height: 1.82;
 }
-.formula-table th:nth-child(3),
-.formula-table td.f-note {
+.formula-table thead th:nth-child(3),
+.formula-table .f-note {
   width: 35%;
   color: var(--body);
+}
+.formula-table .f-name {
+  border-top: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  font-size: inherit;
+}
+.formula-table tbody tr:last-child .f-name {
+  border-bottom: 1.5px solid var(--ink);
 }
 .f-name-txt {
   display: block;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.38;
+}
+.f-ref-locator {
+  color: var(--muted);
+  font-size: 0.86em;
+  font-weight: 400;
+  white-space: nowrap;
 }
 .f-sec {
   display: inline-block;
@@ -947,6 +965,63 @@ td:first-child { font-weight: 600; color: var(--ink); }
   background: var(--paper-alt);
   padding: 1px 4px;
 }
+@media (max-width: 760px) {
+  .formula-figure-wide {
+    display: none;
+  }
+  .formula-figure-stacked {
+    display: grid;
+    gap: 10px;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .formula-table,
+  .formula-table tbody,
+  .formula-table .formula-group,
+  .formula-table .formula-group td {
+    display: block;
+  }
+  .formula-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .formula-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "method" "scope" "equation";
+    gap: 6px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .formula-table .formula-entry:last-child {
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .formula-table .formula-entry > * {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .formula-table .formula-entry:last-child .f-name {
+    border-bottom: 0;
+  }
+  .formula-entry .f-name { grid-area: method; }
+  .formula-entry .f-note { grid-area: scope; overflow-wrap: anywhere; }
+  .formula-entry .f-eq {
+    grid-area: equation;
+    padding-bottom: 2px;
+    overflow-x: auto;
+  }
+  .formulas-main .katex {
+    white-space: normal;
+  }
+  .formulas-main .katex-display .katex {
+    white-space: nowrap;
+  }
+}
 .formula-notes-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -978,6 +1053,9 @@ td:first-child { font-weight: 600; color: var(--ink); }
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 0;
+}
+.formula-note .katex-display > .katex {
+  min-width: max-content;
 }
 
 /* BibTeX block */

@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" role="img" aria-labelledby="title desc">
   <title id="title">Continuous-state generation: four constraint-handling pathways</title>
   <desc id="desc">Four-panel geometric schematic comparing boundary reflection along the inward unit normal, feasible coordinate parameterization and convex PolyFlow steps, soft gradient guidance versus hard state projection, and ECI terminal correction with interpolation from the initial noise.</desc>
+  <view id="mobile-1" viewBox="0 0 410 264"/>
+  <view id="mobile-2" viewBox="410 0 410 264"/>
   <style>
     .paper { fill: #ffffff; }
     .panel-bg { fill: #fcfbf9; stroke: #e3e1da; stroke-width: 1; }

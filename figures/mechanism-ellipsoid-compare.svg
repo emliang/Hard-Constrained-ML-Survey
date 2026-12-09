@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="title desc">
   <title id="title">Same constraint, different outputs: ellipsoid and affine-equality comparison</title>
   <desc id="desc">Left panel shows the ellipsoid s1^2 + 4s2^2 &lt;= 1 with candidate u = (1, 1) and origin s0 = (0, 0), comparing RAYEN and SOC-Net at (0.447, 0.447), Euclidean projection at (0.693, 0.361), one-step DFWLayer at (0.894, 0.224), and one-step Polynomial safety layer at (0.111, 0.111). Right panel shows the affine equality y1 + y2 = 1 with candidate u = (0.8, 0.8), comparing KKT-hPINN at (0.5, 0.5) and DC3 completion at (0.8, 0.2).</desc>
+  <view id="mobile-1" viewBox="0 0 518 370"/>
+  <view id="mobile-2" viewBox="519 0 301 330"/>
   <style>
     .paper { fill: #ffffff; }
     text { fill: #25383c; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", Arial, sans-serif; }
