@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" role="img" aria-labelledby="title desc">
+  <title id="title">Continuous-state generation: four constraint-handling pathways</title>
+  <desc id="desc">Four-panel geometric schematic comparing boundary reflection along the inward unit normal, feasible coordinate parameterization and convex PolyFlow steps, soft gradient guidance versus hard state projection, and ECI terminal correction with interpolation from the initial noise.</desc>
+  <style>
+    .paper { fill: #ffffff; }
+    .panel-bg { fill: #fcfbf9; stroke: #e3e1da; stroke-width: 1; }
+    text { fill: #25383c; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", Arial, sans-serif; }
+    .head { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-weight: 600; fill: #151515; }
+    .sub { font-size: 11px; fill: #61615c; }
+    .tag { font-size: 11px; font-weight: 600; fill: #1f5c57; }
+    .tag-warm { font-size: 11px; font-weight: 600; fill: #8c3a2b; }
+    .tag-blue { font-size: 11px; font-weight: 600; fill: #1c4c7c; }
+    .math { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 12px; fill: #151515; }
+    .region { fill: #d1e6d9; stroke: #3b7562; stroke-width: 1.6; }
+    .latent { fill: #f1f3f5; stroke: #859593; stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .path-teal { fill: none; stroke: #1f5c57; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .path-blue { fill: none; stroke: #1c4c7c; stroke-width: 1.6; stroke-linecap: round; }
+    .path-warm { fill: none; stroke: #a0462e; stroke-width: 1.6; stroke-dasharray: 4 2.5; stroke-linecap: round; }
+    .path-muted { fill: none; stroke: #7b8a89; stroke-width: 1.3; stroke-dasharray: 3.5 2.5; }
+    .pt-teal { fill: #1f5c57; stroke: #ffffff; stroke-width: 1.3; }
+    .pt-warm { fill: #a0462e; stroke: #ffffff; stroke-width: 1.3; }
+    .pt-blue { fill: #1c4c7c; stroke: #ffffff; stroke-width: 1.3; }
+    .pt-hollow { fill: #ffffff; stroke: #151515; stroke-width: 1.7; }
+  </style>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.2 L7 4 L1 6.8 Z" fill="#1f5c57"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.2 L7 4 L1 6.8 Z" fill="#1c4c7c"/>
+    </marker>
+    <marker id="arr-warm" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.2 L7 4 L1 6.8 Z" fill="#a0462e"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.2 L7 4 L1 6.8 Z" fill="#7b8a89"/>
+    </marker>
+  </defs>
+
+  <rect class="paper" width="820" height="264"/>
+
+  <!-- ========== PANEL 1: BOUNDARY REFLECTION ========== -->
+  <g transform="translate(8, 8)">
+    <rect class="panel-bg" width="192" height="248" rx="2"/>
+    <text class="head" x="12" y="23">1. Boundary reflection</text>
+    <text class="sub" x="12" y="39">Inward normal push at ∂K</text>
+
+    <circle class="region" cx="96" cy="130" r="62"/>
+    <text class="sub" x="56" y="176" fill="#2c584a">K</text>
+
+    <!-- Trajectory hitting boundary and reflecting inward -->
+    <path class="path-teal" d="M62 152 Q84 114 134 82 Q122 118 118 148" marker-end="url(#arr-teal)"/>
+    <!-- Inward normal vector at boundary hit (134, 82) toward center (96, 130) -->
+    <line class="path-blue" x1="134" y1="82" x2="113" y2="108" marker-end="url(#arr-blue)"/>
+    <circle class="pt-hollow" cx="62" cy="152" r="3.8"/>
+    <circle class="pt-blue" cx="134" cy="82" r="3.8"/>
+    <circle class="pt-teal" cx="118" cy="148" r="4"/>
+
+    <text class="math" x="50" y="164">x₀</text>
+    <text class="tag-blue" x="139" y="80">n(xₜ) dLₜ</text>
+    <text class="math" x="124" y="156">xₜ</text>
+    <text class="sub" x="12" y="220">Continuous path stays in K</text>
+    <text class="sub" x="12" y="235">Lₜ grows only on boundary</text>
+  </g>
+
+  <!-- ========== PANEL 2: PARAMETERIZATION / POLYFLOW ========== -->
+  <g transform="translate(212, 8)">
+    <rect class="panel-bg" width="192" height="248" rx="2"/>
+    <text class="head" x="12" y="23">2. Feasible coordinates</text>
+    <text class="sub" x="12" y="39">Map Ψ or convex ray step</text>
+
+    <!-- Unconstrained space U on left -->
+    <rect class="latent" x="14" y="72" width="54" height="62" rx="3"/>
+    <text class="sub" x="41" y="88" text-anchor="middle">U</text>
+    <circle class="pt-hollow" cx="41" cy="108" r="3.8"/>
+    <text class="math" x="41" y="126" text-anchor="middle">uₜ</text>
+
+    <!-- Map arrow Psi -->
+    <path class="path-teal" d="M71 103 H102" marker-end="url(#arr-teal)"/>
+    <text class="tag" x="86" y="96" text-anchor="middle">Ψ</text>
+
+    <!-- Feasible polygon K on right -->
+    <polygon class="region" points="110,82 162,68 180,110 156,144 114,134"/>
+    <circle class="pt-teal" cx="144" cy="106" r="4"/>
+    <text class="math" x="150" y="102">xₜ</text>
+
+    <!-- PolyFlow convex step mini-illustration below -->
+    <line stroke="#e3e1da" stroke-width="1" x1="12" y1="156" x2="180" y2="156"/>
+    <text class="sub" x="12" y="172">PolyFlow (convex K):</text>
+    <line class="path-teal" x1="26" y1="194" x2="152" y2="194"/>
+    <circle class="pt-hollow" cx="26" cy="194" r="3.6"/>
+    <circle class="pt-teal" cx="98" cy="194" r="4.2"/>
+    <circle class="pt-blue" cx="152" cy="194" r="3.8"/>
+    <text class="math" x="26" y="210" text-anchor="middle">xₖ</text>
+    <text class="tag" x="98" y="185" text-anchor="middle">xₖ₊₁</text>
+    <text class="tag-blue" x="152" y="210" text-anchor="middle">bₖ ∈ ∂K</text>
+    <text class="sub" x="12" y="235">Feasible at every step (0 ≤ α ≤ 1)</text>
+  </g>
+
+  <!-- ========== PANEL 3: GUIDANCE VS PROJECTION ========== -->
+  <g transform="translate(416, 8)">
+    <rect class="panel-bg" width="192" height="248" rx="2"/>
+    <text class="head" x="12" y="23">3. Guidance vs. projection</text>
+    <text class="sub" x="12" y="39">Soft gradient vs. exact snap</text>
+
+    <!-- Feasible disk shifted down-left -->
+    <circle class="region" cx="76" cy="146" r="54"/>
+    <text class="sub" x="52" y="168" fill="#2c584a">K</text>
+
+    <!-- Base proposal x~ outside upper-right -->
+    <circle class="pt-hollow" cx="150" cy="84" r="4.2"/>
+    <text class="math" x="157" y="81">x̃ₖ₊₁</text>
+
+    <!-- Soft guidance arrow (nudges partway, still slightly outside) -->
+    <path class="path-warm" d="M146 88 L128 110" marker-end="url(#arr-warm)"/>
+    <circle class="pt-warm" cx="124" cy="115" r="3.8"/>
+    <text class="tag-warm" x="132" y="122">Guidance</text>
+    <text class="sub" x="132" y="135">−γJᵀ∇V</text>
+
+    <!-- Hard state projection arrow onto boundary (approx 117.5, 111.5) -->
+    <path class="path-teal" d="M145 86 L104 103" marker-end="url(#arr-teal)"/>
+    <circle class="pt-teal" cx="99" cy="105" r="4.2"/>
+    <text class="tag" x="88" y="84" text-anchor="end">Π_K</text>
+
+    <text class="sub" x="12" y="220">Guidance: soft steer via D_θ</text>
+    <text class="sub" x="12" y="235">Projection: enforces xₖ₊₁ ∈ K</text>
+  </g>
+
+  <!-- ========== PANEL 4: ECI TERMINAL CORRECTION ========== -->
+  <g transform="translate(620, 8)">
+    <rect class="panel-bg" width="192" height="248" rx="2"/>
+    <text class="head" x="12" y="23">4. ECI correction</text>
+    <text class="sub" x="12" y="39">Extrapolate, project, re-mix</text>
+
+    <!-- Feasible set on right -->
+    <ellipse class="region" cx="140" cy="148" rx="40" ry="36"/>
+    <text class="sub" x="156" y="172" fill="#2c584a">K</text>
+
+    <!-- Initial noise x0 at bottom-left -->
+    <circle class="pt-hollow" cx="26" cy="176" r="3.8"/>
+    <text class="math" x="18" y="192">x₀</text>
+
+    <!-- Current state xk -->
+    <circle class="pt-hollow" cx="62" cy="128" r="3.8"/>
+    <text class="math" x="48" y="123">xₖ</text>
+
+    <!-- Step 1: Euler extrapolation xk -> xhat_T|k outside K -->
+    <path class="path-muted" d="M66 123 L134 78" marker-end="url(#arr-muted)"/>
+    <circle class="pt-warm" cx="140" cy="74" r="3.8"/>
+    <text class="tag-warm" x="140" y="64" text-anchor="middle">x̂_T|k</text>
+    <text class="sub" x="74" y="96">+(T−tₖ)vₖ</text>
+
+    <!-- Step 2: Project terminal estimate into K -->
+    <path class="path-blue" d="M140 79 L140 109" marker-end="url(#arr-blue)"/>
+    <circle class="pt-blue" cx="140" cy="115" r="4"/>
+    <text class="tag-blue" x="146" y="128">x_T^corr</text>
+
+    <!-- Step 3: Linear interpolation from x0 to x_T^corr -->
+    <line class="path-teal" x1="26" y1="176" x2="140" y2="115"/>
+    <circle class="pt-teal" cx="94" cy="140" r="4.2"/>
+    <text class="tag" x="76" y="160">xₖ₊₁</text>
+
+    <text class="sub" x="12" y="220">xₖ₊₁ = (1−a)x₀ + a·x_T^corr</text>
+    <text class="sub" x="12" y="235">a = tₖ₊₁/T · feasible at a = 1</text>
+  </g>
+</svg>

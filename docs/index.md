@@ -16,12 +16,13 @@
 - [How to read a hard-constraint claim](reader-guide/how-to-read-a-hard-constraint-claim.md)
 - [Common failure modes](reader-guide/common-failure-modes.md)
 
-## Taxonomy Notes
+## Taxonomy Notes and Core Formulas
 
 - [Taxonomy overview](taxonomy/overview.md)
 - [Constraint families](taxonomy/constraints.md)
 - [Hard-constrained predictive models](taxonomy/predictive-models.md)
 - [Hard-constrained generative models](taxonomy/generative-models.md)
+- [Core mechanism formulas and visual comparisons](reference/core-mechanisms.md)
 
 ## Applications and Evaluation
 

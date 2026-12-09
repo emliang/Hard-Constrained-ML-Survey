@@ -847,6 +847,62 @@ th {
 tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
 td:first-child { font-weight: 600; color: var(--ink); }
 
+/* Formula comparison tables & figures */
+.formula-figure {
+  margin: 18px 0 24px;
+}
+.formula-figure .fig-canvas {
+  padding: 10px 8px;
+}
+.formula-table {
+  font-size: 0.88rem;
+}
+.formula-table th:nth-child(1),
+.formula-table td.f-name {
+  width: 21%;
+}
+.formula-table th:nth-child(2),
+.formula-table td.f-eq {
+  width: 44%;
+  line-height: 1.72;
+}
+.formula-table th:nth-child(3),
+.formula-table td.f-note {
+  width: 35%;
+  color: var(--body);
+}
+.formula-table tr.formula-group td {
+  background: var(--paper-alt);
+  color: var(--body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.formula-table tr.formula-group td strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.formula-table .katex {
+  font-size: 0.97em;
+}
+.formula-note {
+  margin: 18px 0 26px;
+  padding: 14px 18px;
+  background: var(--paper-alt);
+  border-left: 2.5px solid var(--rule-strong);
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--body);
+}
+.formula-note .katex-display {
+  margin: 0.75em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
 /* BibTeX block */
 pre {
   background: var(--paper-alt);

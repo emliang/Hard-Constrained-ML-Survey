@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="title desc">
+  <title id="title">Same constraint, different outputs: ellipsoid and affine-equality comparison</title>
+  <desc id="desc">Left panel shows the ellipsoid s1^2 + 4s2^2 &lt;= 1 with candidate u = (1, 1) and origin s0 = (0, 0), comparing RAYEN and SOC-Net at (0.447, 0.447), Euclidean projection at (0.693, 0.361), one-step DFWLayer at (0.894, 0.224), and one-step Polynomial safety layer at (0.111, 0.111). Right panel shows the affine equality y1 + y2 = 1 with candidate u = (0.8, 0.8), comparing KKT-hPINN at (0.5, 0.5) and DC3 completion at (0.8, 0.2).</desc>
+  <style>
+    .paper { fill: #ffffff; }
+    text { fill: #25383c; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", Arial, sans-serif; }
+    .panel-title { font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; font-weight: 600; fill: #151515; }
+    .panel-sub { font-size: 11.8px; fill: #61615c; }
+    .math { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .coord { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #536469; }
+    .lbl { font-size: 12px; font-weight: 600; fill: #151515; }
+    .lbl-teal { font-size: 12px; font-weight: 600; fill: #1f5c57; }
+    .lbl-warm { font-size: 12px; font-weight: 600; fill: #8c3a2b; }
+    .lbl-blue { font-size: 12px; font-weight: 600; fill: #1c4c7c; }
+    .tick { font-size: 11px; fill: #6c7879; }
+    .axis { fill: none; stroke: #9aa8a6; stroke-width: 1.1; }
+    .divider { stroke: #e3e1da; stroke-width: 1; }
+    .region { fill: #d1e6d9; stroke: #3b7562; stroke-width: 1.8; }
+    .eq-line { fill: none; stroke: #3b7562; stroke-width: 2; }
+    .ray { fill: none; stroke: #61777b; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .proj { fill: none; stroke: #1c4c7c; stroke-width: 1.35; stroke-dasharray: 3.5 2.5; }
+    .dc3-drop { fill: none; stroke: #8c3a2b; stroke-width: 1.35; stroke-dasharray: 3.5 2.5; }
+    .leader { fill: none; stroke: #9aa8a6; stroke-width: 1; }
+    .pt-u { fill: #ffffff; stroke: #151515; stroke-width: 2; }
+    .pt-teal { fill: #1f5c57; stroke: #ffffff; stroke-width: 1.5; }
+    .pt-blue { fill: #1c4c7c; stroke: #ffffff; stroke-width: 1.5; }
+    .pt-warm { fill: #a0462e; stroke: #ffffff; stroke-width: 1.5; }
+    .pt-origin { fill: #536469; }
+  </style>
+
+  <rect class="paper" width="820" height="370"/>
+  <line class="divider" x1="518" y1="16" x2="518" y2="352"/>
+
+  <!-- ==================== LEFT PANEL: ELLIPSOID ==================== -->
+  <text class="panel-title" x="20" y="25">A. Ellipsoid constraint</text>
+  <text class="panel-sub" x="20" y="43">q(s) = s₁² + 4s₂² ≤ 1,   u = (1, 1),   s₀ = (0, 0)</text>
+
+  <!-- Axes: origin (195, 253), uniform scale 155 px/unit -->
+  <g aria-hidden="true">
+    <!-- x-axis: s1 from -1.12 to 1.25 -->
+    <path class="axis" d="M22 253 H396 M390 249.5 L396 253 L390 256.5"/>
+    <!-- y-axis: s2 from -0.62 to 1.15 -->
+    <path class="axis" d="M195 350 V74 M191.5 80 L195 74 L198.5 80"/>
+    <!-- ticks -->
+    <line class="axis" x1="40" y1="250" x2="40" y2="256"/>
+    <line class="axis" x1="350" y1="250" x2="350" y2="256"/>
+    <line class="axis" x1="192" y1="175.5" x2="198" y2="175.5"/>
+    <line class="axis" x1="192" y1="98" x2="198" y2="98"/>
+    <text class="tick" x="40" y="269" text-anchor="middle">−1</text>
+    <text class="tick" x="350" y="269" text-anchor="middle">1</text>
+    <text class="tick" x="186" y="179" text-anchor="end">0.5</text>
+    <text class="tick" x="186" y="102" text-anchor="end">1</text>
+    <text class="math" x="403" y="257" font-size="14">s<tspan font-size="10" font-style="normal" dy="3">1</tspan></text>
+    <text class="math" x="187" y="69" text-anchor="end" font-size="14">s<tspan font-size="10" font-style="normal" dy="3">2</tspan></text>
+  </g>
+
+  <!-- Feasible ellipsoid: rx=155, ry=77.5 centered at (195, 253) -->
+  <ellipse class="region" cx="195" cy="253" rx="155" ry="77.5"/>
+  <text class="panel-sub" x="95" y="238" text-anchor="middle" fill="#2c584a">Feasible set K</text>
+
+  <!-- Geometric construction lines -->
+  <!-- Ray from origin (195,253) to u=(350,98) -->
+  <line class="ray" x1="195" y1="253" x2="350" y2="98"/>
+  <!-- Orthogonal Euclidean projection drop from u=(350,98) to (302.4, 197.1) -->
+  <line class="proj" x1="350" y1="98" x2="302.4" y2="197.1"/>
+  <!-- DFWLayer step segment from s0=(195,253) to (333.6, 218.3) -->
+  <line class="dc3-drop" x1="195" y1="253" x2="333.6" y2="218.3"/>
+
+  <!-- Origin s0 -->
+  <circle class="pt-origin" cx="195" cy="253" r="3"/>
+  <text class="tick" x="188" y="267" text-anchor="end">s₀</text>
+
+  <!-- Candidate u = (1,1) -> (350, 98) -->
+  <circle class="pt-u" cx="350" cy="98" r="5"/>
+  <text class="lbl" x="360" y="94">u</text>
+  <text class="coord" x="372" y="94">= (1, 1)</text>
+
+  <!-- RAYEN / SOC-Net (0.447, 0.447) -> (264.3, 183.7), label cleanly left of y-axis -->
+  <path class="leader" d="M261 180 L236 130 H176"/>
+  <circle class="pt-teal" cx="264.3" cy="183.7" r="5"/>
+  <text class="lbl-teal" x="171" y="126" text-anchor="end">RAYEN &amp; SOC-Net</text>
+  <text class="coord" x="171" y="141" text-anchor="end">(0.447, 0.447)</text>
+
+  <!-- Euclidean projection (0.693, 0.361) -> (302.4, 197.1) -->
+  <path class="leader" d="M306 194 L352 158 H364"/>
+  <circle class="pt-blue" cx="302.4" cy="197.1" r="5"/>
+  <text class="lbl-blue" x="369" y="154">Euclidean proj.</text>
+  <text class="coord" x="369" y="169">(0.693, 0.361)</text>
+
+  <!-- DFWLayer 1 step (0.894, 0.224) -> (333.6, 218.3) -->
+  <path class="leader" d="M338 218 H364"/>
+  <circle class="pt-warm" cx="333.6" cy="218.3" r="5"/>
+  <text class="lbl-warm" x="369" y="215">DFWLayer (1 step)</text>
+  <text class="coord" x="369" y="230">(0.894, 0.224)</text>
+
+  <!-- Polynomial safety 1 step (0.111, 0.111) -> (212.2, 235.8), label cleanly outside lower-right rim -->
+  <path class="leader" d="M215 240 L272 308 H364"/>
+  <circle class="pt-teal" cx="212.2" cy="235.8" r="4.8"/>
+  <text class="lbl-teal" x="369" y="305">Poly. safety (1 step)</text>
+  <text class="coord" x="369" y="320">(0.111, 0.111) · interior</text>
+
+  <!-- ==================== RIGHT PANEL: AFFINE EQUALITY ==================== -->
+  <text class="panel-title" x="536" y="25">B. Affine equality</text>
+  <text class="panel-sub" x="536" y="43">y₁ + y₂ = 1,   u = (0.8, 0.8)</text>
+
+  <!-- Axes: origin (574, 296), uniform scale 175 px/unit -->
+  <g aria-hidden="true">
+    <path class="axis" d="M552 296 H796 M790 292.5 L796 296 L790 299.5"/>
+    <path class="axis" d="M574 320 V86 M570.5 92 L574 86 L577.5 92"/>
+    <line class="axis" x1="749" y1="293" x2="749" y2="299"/>
+    <line class="axis" x1="571" y1="121" x2="577" y2="121"/>
+    <text class="tick" x="749" y="313" text-anchor="middle">1</text>
+    <text class="tick" x="566" y="125" text-anchor="end">1</text>
+    <text class="tick" x="566" y="310" text-anchor="end">0</text>
+    <text class="math" x="802" y="300" font-size="14">y<tspan font-size="10" font-style="normal" dy="3">1</tspan></text>
+    <text class="math" x="566" y="82" text-anchor="end" font-size="14">y<tspan font-size="10" font-style="normal" dy="3">2</tspan></text>
+  </g>
+
+  <!-- Affine line y1 + y2 = 1: (0,1)->(574,121) to (1,0)->(749,296) -->
+  <line class="eq-line" x1="560" y1="107" x2="764" y2="311"/>
+  <text class="panel-sub" x="608" y="114" fill="#2c584a">y₁ + y₂ = 1</text>
+
+  <!-- Candidate u = (0.8, 0.8) -> (714, 156) -->
+  <!-- KKT-hPINN (0.5, 0.5) -> (661.5, 208.5) -->
+  <!-- DC3 completion (0.8, 0.2) -> (714, 261) -->
+
+  <!-- Projection drop (orthogonal) -->
+  <line class="proj" x1="714" y1="156" x2="661.5" y2="208.5"/>
+  <!-- Small right-angle marker at (661.5, 208.5) -->
+  <path fill="none" stroke="#1c4c7c" stroke-width="1" d="M667.5 202.5 L673.5 208.5 L667.5 214.5"/>
+
+  <!-- DC3 vertical drop keeping z = y1 = 0.8 fixed -->
+  <line class="dc3-drop" x1="714" y1="156" x2="714" y2="261"/>
+  <text class="panel-sub" x="721" y="211" fill="#8c3a2b">fixed z = 0.8</text>
+
+  <!-- Points -->
+  <circle class="pt-u" cx="714" cy="156" r="5"/>
+  <text class="lbl" x="723" y="151">u</text>
+  <text class="coord" x="735" y="151">= (0.8, 0.8)</text>
+
+  <circle class="pt-blue" cx="661.5" cy="208.5" r="5"/>
+  <text class="lbl-blue" x="651" y="214" text-anchor="end">KKT-hPINN</text>
+  <text class="coord" x="651" y="229" text-anchor="end">(0.5, 0.5)</text>
+
+  <circle class="pt-warm" cx="714" cy="261" r="5"/>
+  <text class="lbl-warm" x="728" y="256">DC3</text>
+  <text class="coord" x="728" y="271">(0.8, 0.2)</text>
+</svg>
