@@ -30,7 +30,7 @@ def test_differentiable_projection_ood_feasibility_and_grad(constraint, mode):
     # Include interior, boundary, origin, and extreme OOD points
     u = torch.tensor(
         [[0.0, 0.0], [0.2, 0.2], [5.0, 5.0], [-10.0, 8.0], [0.55, 0.55], [100.0, -50.0]],
-        dtype=torch.float32,
+        dtype=torch.float64,
         requires_grad=True,
     )
     out = layer(u)
@@ -51,7 +51,7 @@ def test_gauge_parameterization_ood_feasibility_and_grad(constraint):
     layer = GaugeParameterization(constraint)
     u = torch.tensor(
         [[0.0, 0.0], [0.1, -0.2], [10.0, 10.0], [-50.0, 20.0]],
-        dtype=torch.float32,
+        dtype=torch.float64,
         requires_grad=True,
     )
     out = layer(u)
@@ -64,7 +64,7 @@ def test_gauge_parameterization_ood_feasibility_and_grad(constraint):
 def test_posthoc_projection_does_not_backpropagate():
     c = ClippedDisk()
     post = PostHocProjection(c)
-    u = torch.tensor([[3.0, 4.0]], requires_grad=True)
+    u = torch.tensor([[3.0, 4.0]], dtype=torch.float64, requires_grad=True)
     out = post(u)
     assert not out.y.requires_grad
     assert out.repaired
@@ -73,13 +73,13 @@ def test_posthoc_projection_does_not_backpropagate():
 
 def test_equality_completion_exact_and_differentiable():
     # x1 + x2 + x3 = 1.0,  x1 - x2 + 2 x3 = 0.5  -> free: x1, dep: (x2, x3)
-    A_free = torch.tensor([[1.0], [1.0]])
-    A_dep = torch.tensor([[1.0, 1.0], [-1.0, 2.0]])
-    b = torch.tensor([1.0, 0.5])
+    A_free = torch.tensor([[1.0], [1.0]], dtype=torch.float64)
+    A_dep = torch.tensor([[1.0, 1.0], [-1.0, 2.0]], dtype=torch.float64)
+    b = torch.tensor([1.0, 0.5], dtype=torch.float64)
     layer = EqualityCompletionLayer(A_free, A_dep, b)
     eq_constraint = AffineEqualityConstraint(torch.cat([A_free, A_dep], dim=1), b)
 
-    u_free = torch.randn((32, 1), requires_grad=True)
+    u_free = torch.randn((32, 1), dtype=torch.float64, requires_grad=True)
     out = layer(u_free)
     assert float(eq_constraint.residual(out.y.detach()).max()) <= 1e-5
     out.y.sum().backward()
@@ -87,10 +87,10 @@ def test_equality_completion_exact_and_differentiable():
 
 
 def test_convex_combination_stays_in_simplex():
-    verts = torch.tensor([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    verts = torch.tensor([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], dtype=torch.float64)
     layer = ConvexCombinationLayer(verts)
     c = BudgetSimplex(dim=2, budget=1.0)
-    logits = (torch.randn((64, 3)) * 5.0).requires_grad_(True)
+    logits = (torch.randn((64, 3), dtype=torch.float64) * 5.0).requires_grad_(True)
     out = layer(logits)
     assert float(c.residual(out.y.detach()).max()) <= 1e-6
     (out.y ** 2).sum().backward()
@@ -99,7 +99,7 @@ def test_convex_combination_stays_in_simplex():
 
 def test_training_losses_and_dual_step():
     c = ClippedDisk()
-    y = torch.tensor([[2.0, 2.0]], requires_grad=True)
+    y = torch.tensor([[2.0, 2.0]], dtype=torch.float64, requires_grad=True)
     task = (y ** 2).mean()
     sp = SoftPenaltyLoss(weight=10.0)
     assert float(sp(y, task, c)) > float(task)
@@ -115,7 +115,7 @@ def test_training_losses_and_dual_step():
 def test_unrolled_repair_layer_reduces_violation_and_backpropagates():
     c = ClippedDisk(radius=1.0, offset=0.55)
     layer = UnrolledRepairLayer(c, steps=10, step_size=0.8)
-    u = torch.tensor([[0.1, 0.1], [2.5, 2.5], [-3.0, 2.0]], dtype=torch.float32, requires_grad=True)
+    u = torch.tensor([[0.1, 0.1], [2.5, 2.5], [-3.0, 2.0]], dtype=torch.float64, requires_grad=True)
     raw_max = float(c.residual(u.detach()).max())
     out = layer(u)
     rep_max = float(c.residual(out.y.detach()).max())
@@ -135,8 +135,8 @@ def test_unrolled_repair_layer_reduces_violation_and_backpropagates():
 )
 def test_radial_repair_preserves_feasible_and_repairs_ood(constraint):
     repair = RadialRepairPostProcess(constraint)
-    interior = constraint.interior_point().unsqueeze(0)
-    ood = torch.tensor([[5.0, 5.0], [-10.0, 4.0], [0.0, 0.0]])
+    ood = torch.tensor([[5.0, 5.0], [-10.0, 4.0], [0.0, 0.0]], dtype=torch.float64)
+    interior = constraint.interior_point(ref=ood).unsqueeze(0)
     u = torch.cat([interior, ood], dim=0).requires_grad_(True)
     out = repair(u)
     assert not out.y.requires_grad

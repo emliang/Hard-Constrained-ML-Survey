@@ -17,6 +17,10 @@ pip install -e ".[dev]"
 pytest
 ```
 
+The contract tests and prediction example use float64 inputs on CPU. Affine
+equality projection and residuals compute in float64 and require a device
+that supports it. The projected output retains the input dtype and device.
+
 ### Prediction example (2D Clipped Disk)
 
 ```python
@@ -26,7 +30,7 @@ from hcml.prediction import DifferentiableProjectionLayer, GaugeParameterization
 
 K = ClippedDisk(radius=1.0, offset=0.55)
 layer = DifferentiableProjectionLayer(K, backward_mode="exact_autodiff")
-u = torch.randn(32, 2, requires_grad=True)
+u = torch.randn(32, 2, dtype=torch.float64, requires_grad=True)
 out = layer(u)  # out.y satisfies K.residual(out.y) <= 1e-6
 ```
 

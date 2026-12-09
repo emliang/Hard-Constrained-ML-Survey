@@ -32,8 +32,9 @@ def sliced_w2(
 ) -> float:
     """Pure-PyTorch Sliced Wasserstein-2 distance for evaluating sample distribution fidelity."""
     n = min(samples.shape[0], target.shape[0])
-    s = samples[:n].to(torch.float32)
-    t = target[:n].to(torch.float32)
+    dtype = torch.float64 if torch.float64 in (samples.dtype, target.dtype) else torch.float32
+    s = samples[:n].to(dtype)
+    t = target[:n].to(dtype)
     d = s.shape[-1]
     gen = torch.Generator(device=s.device).manual_seed(seed)
     dirs = torch.randn((num_projections, d), generator=gen, device=s.device, dtype=s.dtype)

@@ -26,7 +26,10 @@ ALL_PROJECTABLE = [
     BallConstraint(dim=3, radius=1.5),
     SimplexConstraint(dim=4, total=2.0),
     HalfspaceConstraint([1.0, 2.0], rhs=0.5),
-    AffineEqualityConstraint(torch.tensor([[1.0, 1.0, 0.0], [0.0, 1.0, -1.0]]), torch.tensor([1.0, 0.2])),
+    AffineEqualityConstraint(
+        torch.tensor([[1.0, 1.0, 0.0], [0.0, 1.0, -1.0]], dtype=torch.float64),
+        torch.tensor([1.0, 0.2], dtype=torch.float64),
+    ),
     BudgetSimplex(dim=2, budget=1.0),
     BudgetSimplex(dim=5, budget=3.0),
     ClippedDisk(radius=1.0, offset=0.55),
@@ -37,7 +40,7 @@ ALL_PROJECTABLE = [
 @pytest.mark.parametrize("constraint", ALL_PROJECTABLE, ids=lambda c: type(c).__name__)
 def test_projection_feasibility_and_idempotence(constraint):
     gen = torch.Generator().manual_seed(42)
-    u = torch.randn((256, constraint.dim), generator=gen) * 10.0
+    u = torch.randn((256, constraint.dim), generator=gen, dtype=torch.float64) * 10.0
     # Include exact origin to test zero-norm edge case
     u[0] = 0.0
     y = constraint.project(u)
@@ -47,6 +50,47 @@ def test_projection_feasibility_and_idempotence(constraint):
     # Idempotence: projecting a feasible point moves it negligibly
     y2 = constraint.project(y)
     assert torch.allclose(y, y2, atol=1e-5)
+
+
+def test_affine_projection_retains_float32_dtype_and_accuracy():
+    A = torch.tensor([[1.0, 1.0, 0.0], [0.0, 1.0, -1.0]], dtype=torch.float32)
+    b = torch.tensor([1.0, 0.25], dtype=torch.float32)
+    constraint = AffineEqualityConstraint(A, b)
+    u = torch.tensor(
+        [
+            [200.0, -200.0, 200.0],
+            [-128.0, 24.0, 95.0],
+            [64.0, 60.0, -50.0],
+            [246.0, -280.0, 18.0],
+        ],
+        dtype=torch.float32,
+        requires_grad=True,
+    )
+
+    y = constraint.project(u)
+    assert y.dtype == u.dtype and y.device == u.device
+    assert float(constraint.residual(y.detach()).max()) <= 1e-5
+    # The feasible line is (1 - t, t, t - 0.25); minimize distance along it.
+    u64 = u.detach().double()
+    t = (1.25 - u64[:, 0] + u64[:, 1] + u64[:, 2]) / 3.0
+    expected = torch.stack((1.0 - t, t, t - 0.25), dim=-1).to(u.dtype)
+    torch.testing.assert_close(y, expected, atol=1e-6, rtol=0.0)
+
+    y.sum().backward()
+    expected_grad = u.new_tensor([-1.0, 1.0, 1.0]).expand_as(u) / 3.0
+    torch.testing.assert_close(u.grad, expected_grad)
+
+
+def test_affine_constraint_preserves_float64_coefficients():
+    A = torch.tensor([[1.0 + 2.0**-30, 0.0]], dtype=torch.float64)
+    b = torch.tensor([1.0 - 2.0**-32], dtype=torch.float64)
+    u = torch.tensor([[0.0, 2.0]], dtype=torch.float64)
+
+    constraint = AffineEqualityConstraint(A, b)
+    y = constraint.project(u)
+    torch.testing.assert_close(y[:, 0], b / A[0, 0], atol=1e-12, rtol=0.0)
+    torch.testing.assert_close(y[:, 1], u[:, 1])
+    assert float((y @ A.T - b).abs().max()) <= 1e-12
 
 
 @pytest.mark.parametrize(
@@ -61,7 +105,7 @@ def test_projection_feasibility_and_idempotence(constraint):
 )
 def test_boundary_ray_lands_on_boundary(constraint):
     gen = torch.Generator().manual_seed(7)
-    dirs = torch.randn((128, constraint.dim), generator=gen)
+    dirs = torch.randn((128, constraint.dim), generator=gen, dtype=torch.float64)
     dirs = dirs / torch.linalg.norm(dirs, dim=-1, keepdim=True)
     center = constraint.interior_point(ref=dirs)
     assert float(constraint.residual(center)) == 0.0
@@ -85,7 +129,7 @@ def test_boundary_ray_lands_on_boundary(constraint):
 )
 def test_reflection_preserves_feasibility(constraint):
     gen = torch.Generator().manual_seed(11)
-    u = torch.randn((256, constraint.dim), generator=gen) * 6.0
+    u = torch.randn((256, constraint.dim), generator=gen, dtype=torch.float64) * 6.0
     u[0] = 0.0
     y = constraint.reflect(u)
     assert float(constraint.residual(y).max()) <= 1e-5

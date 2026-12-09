@@ -22,8 +22,8 @@ from hcml.generation import (
 def test_reflected_and_projected_and_reparam_enforce_annulus_feasibility():
     ann = Annulus(dim=2, r_inner=1.0, r_outer=2.0)
     torch.manual_seed(0)
-    model = VelocityMLP(dim=2, hidden=32)
-    x0 = torch.randn((128, 2)) * 3.0
+    model = VelocityMLP(dim=2, hidden=32).double()
+    x0 = torch.randn((128, 2), dtype=torch.float64) * 3.0
 
     # 3.3.2.1 Reflected Flow
     ref_sampler = ReflectedFlowSampler(ann, steps=15)
@@ -44,16 +44,16 @@ def test_reflected_and_projected_and_reparam_enforce_annulus_feasibility():
     assert rcalls == 1
     assert float(ann.residual(x_rep).max()) <= 1e-5
     # Encode-decode round trip inside open annulus
-    x_mid = torch.tensor([[1.5, 0.0], [0.0, -1.3], [-1.1, 1.1]])
+    x_mid = torch.tensor([[1.5, 0.0], [0.0, -1.3], [-1.1, 1.1]], dtype=torch.float64)
     assert torch.allclose(pmap.decode(pmap.encode(x_mid)), x_mid, atol=1e-5)
 
 
 def test_guided_sampler_and_penalty_flow_loss():
     ann = Annulus(dim=2, r_inner=1.0, r_outer=2.0)
     torch.manual_seed(1)
-    model = VelocityMLP(dim=2, hidden=32)
-    x1 = ann.project(torch.randn((64, 2)) * 2.0)
-    x0 = torch.randn((64, 2))
+    model = VelocityMLP(dim=2, hidden=32).double()
+    x1 = ann.project(torch.randn((64, 2), dtype=torch.float64) * 2.0)
+    x0 = torch.randn((64, 2), dtype=torch.float64)
 
     ploss = PenaltyFlowLoss(penalty_weight=10.0)
     loss = ploss(model, x1, x0, ann)
@@ -68,16 +68,21 @@ def test_guided_sampler_and_penalty_flow_loss():
 
 def test_sliced_w2_zero_on_identical_distribution():
     torch.manual_seed(2)
-    a = torch.randn((200, 2))
+    a = torch.randn((200, 2), dtype=torch.float64)
     assert sliced_w2(a, a) == 0.0
     assert sliced_w2(a, a + 2.0) > 1.0
+
+
+def test_sliced_w2_preserves_float64_sample_differences():
+    a = torch.ones((16, 2), dtype=torch.float64)
+    assert 0.0 < sliced_w2(a, a + 1e-9) < 2e-9
 
 
 def test_smc_search_and_final_projection_samplers():
     ann = Annulus(dim=2, r_inner=1.0, r_outer=2.0)
     torch.manual_seed(3)
-    model = VelocityMLP(dim=2, hidden=32)
-    x0 = torch.randn((64, 2)) * 2.0
+    model = VelocityMLP(dim=2, hidden=32).double()
+    x0 = torch.randn((64, 2), dtype=torch.float64) * 2.0
 
     smc = SMCSearchFlowSampler(ann, steps=12, num_particles=6, resample_every=4, seed=0)
     x_smc, scalls = smc.sample(model, x0)
