@@ -86,20 +86,6 @@ GUIDE_CHAPTERS = [
         ],
     },
     {
-        "slug": "formulas",
-        "title": "Core Formulas",
-        "sources": [
-            "docs/reference/core-mechanisms.md",
-        ],
-        "subitems": [
-            ("Feasibility layers", "feasibility-layers"),
-            ("Backward rules", "backward-rules"),
-            ("Continuous generation", "continuous-generation"),
-            ("Discrete decoding", "discrete-decoding"),
-        ],
-        "enable_math": True,
-    },
-    {
         "slug": "applications",
         "title": "Applications",
         "sources": [
@@ -129,6 +115,7 @@ GUIDE_REDIRECTS = {
     "optimization": "../applications/#optimization",
     "science": "../applications/#science",
     "constrained-synthesis": "../applications/#constrained-synthesis",
+    "formulas": "../../formulas/",
 }
 
 DOC_TO_SITE_ROUTE = {
@@ -145,7 +132,7 @@ DOC_TO_SITE_ROUTE = {
     "docs/taxonomy/constraints.md": "guide/taxonomy/#constraint-families",
     "docs/taxonomy/predictive-models.md": "guide/taxonomy/#predictive-models",
     "docs/taxonomy/generative-models.md": "guide/taxonomy/#generative-models",
-    "docs/reference/core-mechanisms.md": "guide/formulas/",
+    "docs/reference/core-mechanisms.md": "formulas/",
     "docs/applications/optimization.md": "guide/applications/#optimization",
     "docs/applications/science.md": "guide/applications/#science",
     "docs/applications/constrained-synthesis.md": "guide/applications/#constrained-synthesis",
@@ -180,8 +167,9 @@ def page_shell(
     nav_items = [
         ("home", "Overview", prefix if depth else "./"),
         ("guide", "Guide", f"{prefix}guide/"),
+        ("formulas", "Formulas", f"{prefix}formulas/"),
         ("papers", "Papers", f"{prefix}papers/"),
-        ("demos", "Visual Essays", f"{prefix}demos/"),
+        ("blogs", "Blogs", f"{prefix}blogs/"),
         ("code", "Code", f"{prefix}code/"),
     ]
     nav_parts = []
@@ -218,7 +206,7 @@ def page_shell(
   <footer class="site-footer">
     <div class="wrap footer-bar">
       <span>Enming Liang &amp; Minghua Chen · Last updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span>
-      <span><a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">Visual Essay</a> · <a href="{REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Suggest a Paper</a></span>
+      <span><a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{prefix}formulas/">Formulas</a> · <a href="{prefix}blogs/">Blogs</a> · <a href="{REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Suggest a Paper</a></span>
     </div>
   </footer>
   {extra_scripts}
@@ -483,7 +471,8 @@ def build_home(data: dict) -> str:
           <a href="papers/">Browse {s['unique_papers']} papers →</a>
           {preprint_link_html}
           <a href="guide/">Reading guide</a>
-          <a href="{VISUAL_GUIDE_URL}" target="_blank" rel="noopener noreferrer">Visual essay ↗</a>
+          <a href="formulas/">Formulas</a>
+          <a href="blogs/">Blogs</a>
           <a href="code/">Code</a>
           <a href="#citation">Citation</a>
         </div>
@@ -634,19 +623,19 @@ def build_home(data: dict) -> str:
           </div>
         </a>
 
-        <a class="guide-entry" href="guide/formulas/">
+        <a class="guide-entry" href="guide/taxonomy/">
           <span class="guide-entry-glyph" aria-hidden="true">
             <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-              <ellipse cx="12" cy="15" rx="9" ry="5.5"/>
-              <circle cx="20" cy="5.5" r="1.8" stroke="#9c4a35"/>
-              <line x1="18.6" y1="7" x2="15.4" y2="10.8" stroke="#9c4a35" stroke-dasharray="2 2"/>
-              <circle cx="15" cy="11.2" r="1.8" fill="currentColor" stroke="none"/>
+              <line x1="4" y1="20" x2="22" y2="6"/>
+              <circle cx="8" cy="9" r="2.2" stroke="#9c4a35"/>
+              <line x1="9.6" y1="10.8" x2="12.6" y2="13.4" stroke="#9c4a35" stroke-dasharray="2 2"/>
+              <circle cx="13.2" cy="13" r="2" fill="currentColor" stroke="none"/>
             </svg>
           </span>
           <div>
-            <h3>Core Formulas &amp; Diagrams</h3>
-            <p>Side-by-side equations and geometric comparisons for feasibility layers, backward rules, continuous flows, and discrete decoding.</p>
-            <span class="guide-entry-meta">Appendices A–C formula sheet →</span>
+            <h3>Taxonomy &amp; Applications</h3>
+            <p>Constraint families, predictive and generative branches, and domain benchmarks across optimization, science, and synthesis.</p>
+            <span class="guide-entry-meta">Taxonomy notes &amp; domain guides →</span>
           </div>
         </a>
       </div>
@@ -886,19 +875,26 @@ def _render_single_svg_figure(fname: str, caption: str, site_prefix: str) -> str
     )
 
 
+def _sec_tag(code: str, site_prefix: str) -> str:
+    return f'<a class="f-sec" href="{site_prefix}papers/?section={esc(code)}">§{esc(code)}</a>'
+
+
 def _render_formula_table(
     headers: tuple[str, str, str],
-    sections: list[tuple[str | None, list[tuple[str, str, str]]]],
+    sections: list[tuple[str | None, list[tuple[str, str, str, str]]]],
+    site_prefix: str,
 ) -> str:
     th = f"<th>{headers[0]}</th><th>{headers[1]}</th><th>{headers[2]}</th>"
     rows_html: list[str] = []
     for group_hdr, rows in sections:
         if group_hdr:
             rows_html.append(f'<tr class="formula-group"><td colspan="3">{group_hdr}</td></tr>')
-        for name, formula, note in rows:
+        for name, sec_code, formula, note in rows:
+            tag = _sec_tag(sec_code, site_prefix) if sec_code else ""
+            name_cell = f'<span class="f-name-txt">{name}</span>{tag}'
             rows_html.append(
                 "<tr>"
-                f'<td class="f-name">{name}</td>'
+                f'<td class="f-name">{name_cell}</td>'
                 f'<td class="f-eq">{formula}</td>'
                 f'<td class="f-note">{note}</td>'
                 "</tr>"
@@ -911,7 +907,11 @@ def _render_formula_table(
     )
 
 
-def _render_formulas_chapter(site_prefix: str) -> str:
+def build_formulas(data: dict) -> str:
+    last_updated = data["stats"]["last_updated"]
+    gc = data["stats"]["group_counts"]
+    site_prefix = "../"
+
     fig_ellipsoid = _render_single_svg_figure(
         "mechanism-ellipsoid-compare",
         "Same constraint, different returned points. Left: ellipsoid $q(\\mathbf{s})=s_1^2+4s_2^2\\le 1$ with candidate $\\mathbf{u}=(1,1)$ and $\\mathbf{s}_0=(0,0)$. Right: affine equality $y_1+y_2=1$ with $\\mathbf{u}=(0.8,0.8)$.",
@@ -929,34 +929,36 @@ def _render_formulas_chapter(site_prefix: str) -> str:
     )
 
     feas_table = _render_formula_table(
-        ("Layer", "Forward map or update", "Returned output"),
+        ("Layer", "Forward map or update", "Returned output & scope"),
         [
             (
                 "<strong>Probability simplex</strong> &nbsp; $\\mathbf{y}\\ge 0,\\ \\mathbf{1}^\\top\\mathbf{y}=1$, with the same scores $\\mathbf{u}$",
                 [
-                    ("Softmax", "$y_{L,i} = e^{u_i} / \\sum_k e^{u_k}$", "Positive mass in every coordinate for finite scores."),
-                    ("Sparsemax", "$y_{L,i} = [u_i - \\tau]_+,\\quad \\sum_i [u_i - \\tau]_+ = 1$", "Euclidean projection onto the simplex; scores at or below $\\tau$ receive zero mass."),
+                    ("Softmax", "2.2.1", "$y_{L,i} = e^{u_i} / \\sum_k e^{u_k}$", "Strictly positive mass in every coordinate for finite scores."),
+                    ("Sparsemax", "2.2.1", "$y_{L,i} = [u_i - \\tau]_+,\\quad \\sum_i [u_i - \\tau]_+ = 1$", "Exact Euclidean projection onto the simplex; scores at or below $\\tau$ receive zero mass."),
                 ],
             ),
             (
-                "<strong>Affine equalities</strong> &nbsp; $B\\mathbf{y} = \\mathbf{b}_{\\mathbf{x}}$ (example: $y_1 + y_2 = 1$)",
+                "<strong>Affine equalities</strong> &nbsp; $B\\mathbf{y} = \\mathbf{b}_{\\mathbf{x}}$ (worked example: $y_1 + y_2 = 1$)",
                 [
-                    ("KKT-hPINN", "$\\mathbf{y}_L = \\mathbf{u} - B^\\top(BB^\\top)^{-1}(B\\mathbf{u} - \\mathbf{b}_{\\mathbf{x}})$", "Nearest point (assumes full row rank for $B$). Candidate $(0.8,0.8)$ gives $(0.5,0.5)$."),
-                    ("DC3 completion", "$\\mathbf{y}_L = (\\mathbf{z},\\, B_D^{-1}(\\mathbf{b}_{\\mathbf{x}} - B_F\\mathbf{z})),\\quad B=[B_F\\ B_D]$", "Keeps free coordinates $\\mathbf{z}$ ($B_D$ nonsingular). Predicting $z=0.8$ gives $(0.8,0.2)$."),
+                    ("KKT-hPINN", "2.2.1", "$\\mathbf{y}_L = \\mathbf{u} - B^\\top(BB^\\top)^{-1}(B\\mathbf{u} - \\mathbf{b}_{\\mathbf{x}})$", "Nearest point (assumes full row rank for $B$). Candidate <code>(0.8, 0.8)</code> gives <code>(0.5, 0.5)</code>."),
+                    ("DC3 completion", "2.2.2", "$\\mathbf{y}_L = (\\mathbf{z},\\, B_D^{-1}(\\mathbf{b}_{\\mathbf{x}} - B_F\\mathbf{z})),\\quad B=[B_F\\ B_D]$", "Preserves free coordinates $\\mathbf{z}$ ($B_D$ nonsingular). Predicting $z=0.8$ gives <code>(0.8, 0.2)</code>."),
                 ],
             ),
             (
                 "<strong>Inequality constraints</strong> &nbsp; $\\operatorname{clip}$ acts componentwise on $[\\boldsymbol{\\ell}, \\mathbf{h}]$",
                 [
-                    ("HardNet-Aff", "$\\mathbf{y}_L = \\mathbf{u} + A^\\dagger[\\operatorname{clip}(A\\mathbf{u}) - A\\mathbf{u}]$", "Realizes the clipped measurements in one step when $A$ has full row rank."),
+                    ("HardNet-Aff", "2.2.1", "$\\mathbf{y}_L = \\mathbf{u} + A^\\dagger[\\operatorname{clip}(A\\mathbf{u}) - A\\mathbf{u}]$", "Realizes the clipped measurements in one closed-form step when $A$ has full row rank."),
                     (
                         "HardNet++",
+                        "2.2.3",
                         "$\\mathbf{r}_j = \\mathbf{g}(\\mathbf{s}_j) - \\operatorname{clip}(\\mathbf{g}(\\mathbf{s}_j)),\\quad J_j = D\\mathbf{g}(\\mathbf{s}_j)$<br>$\\mathbf{s}_{j+1} = \\mathbf{s}_j - J_j^\\top(J_jJ_j^\\top + \\delta I)^{-1}\\mathbf{r}_j$",
-                        "Starts at $\\mathbf{u}$ ($\\delta > 0$); recovers HardNet-Aff at $\\delta=0$ for full-row-rank affine $\\mathbf{g}$. Residual $\\mathbf{r}_J$ tracks remaining violation.",
+                        "Starts at $\\mathbf{u}$ ($\\delta > 0$); recovers HardNet-Aff at $\\delta=0$ for affine full-row-rank $\\mathbf{g}$. Residual $\\mathbf{r}_J$ measures remaining violation.",
                     ),
                     (
                         "CAffNet",
-                        "$\\mathbf{v}_S = \\mathbf{u} + A_S^\\dagger(\\mathbf{b}_S - A_S\\mathbf{u}) + (I - A_S^\\dagger A_S)\\mathbf{w}$<br>$\\mathbf{y}_L = \\mathbf{u}$ if $A\\mathbf{u}\\le\\mathbf{b}$, else $\\mathbf{v}_{S^\\star}$, $S^\\star\\in\\arg\\min_{S:\\,A\\mathbf{v}_S\\le\\mathbf{b}}\\|\\mathbf{v}_S - \\mathbf{u}\\|_p$",
+                        "2.2.1",
+                        "$\\mathbf{v}_S = \\mathbf{u} + A_S^\\dagger(\\mathbf{b}_S - A_S\\mathbf{u}) + (I - A_S^\\dagger A_S)\\mathbf{w}$<br>$\\mathbf{y}_L = \\mathbf{u}$ if $A\\mathbf{u}\\le\\mathbf{b}$, else $\\mathbf{v}_{S^\\star}$, &nbsp;$S^\\star\\in\\arg\\min_{S:\\,A\\mathbf{v}_S\\le\\mathbf{b}}\\|\\mathbf{v}_S - \\mathbf{u}\\|_p$",
                         "Uses learned $\\mathbf{w}$ and row subsets of size $1\\le |S|\\le\\min(m,n)$ for $A\\in\\mathbb{R}^{m\\times n}$.",
                     ),
                 ],
@@ -964,50 +966,56 @@ def _render_formulas_chapter(site_prefix: str) -> str:
             (
                 "<strong>Radial maps and cone constraints</strong> &nbsp; Candidate $\\mathbf{p} + t\\mathbf{d}$ ($t\\ge 0$, unit direction $\\mathbf{d}$, boundary distance $R$)",
                 [
-                    ("RAYEN", "$\\mathbf{z}_L = \\mathbf{p} + \\min\\{t, R\\}\\,\\mathbf{d}$", "Keeps feasible ray lengths and caps exterior ones at the boundary; eliminates affine equalities first via $\\mathbf{y}_L = \\mathbf{y}_p + N\\mathbf{z}_L$."),
-                    ("Soft-radial projection", "$\\mathbf{z}_L = \\mathbf{p} + \\omega(t^2)\\min\\{t, R\\}\\,\\mathbf{d},\\quad 0 < \\omega(t^2) < 1$", "From an interior anchor $\\mathbf{p}$, always returns an interior output, even for exterior candidates."),
-                    ("Ray and scale", "$\\mathbf{z}_L = \\mathbf{p} + \\alpha R\\,\\mathbf{d},\\quad 0\\le\\alpha\\le 1$", "Predicted fraction $\\alpha$ selects a point on the bounded feasible segment ($R < \\infty$)."),
+                    ("RAYEN", "2.3.3", "$\\mathbf{z}_L = \\mathbf{p} + \\min\\{t, R\\}\\,\\mathbf{d}$", "Keeps feasible ray lengths and caps exterior ones at the boundary; eliminates affine equalities first via $\\mathbf{y}_L = \\mathbf{y}_p + N\\mathbf{z}_L$."),
+                    ("Soft-radial projection", "2.3.3", "$\\mathbf{z}_L = \\mathbf{p} + \\omega(t^2)\\min\\{t, R\\}\\,\\mathbf{d},\\quad 0 \\lt \\omega(t^2) \\lt 1$", "From an interior anchor $\\mathbf{p}$, always returns a strictly interior output, even for exterior candidates."),
+                    ("Ray and scale", "2.3.3", "$\\mathbf{z}_L = \\mathbf{p} + \\alpha R\\,\\mathbf{d},\\quad 0\\le\\alpha\\le 1$", "Predicted fraction $\\alpha$ selects a point on the bounded feasible segment ($R \\lt \\infty$)."),
                     (
                         "SOC-Net",
+                        "2.2.1",
                         "$\\mathbf{w} = M\\mathbf{u} + \\mathbf{h},\\quad \\mathcal{A} = \\mathbf{h} + \\operatorname{range}(M)$<br>$\\mathbf{y}_L = \\mathbf{u} + M^\\dagger[\\Pi_{\\mathcal{A}\\cap Q}(\\mathbf{w}) - \\mathbf{w}]$",
-                        "Nearest point in reachable cone coordinates, mapped back to output space (closed-form Lorentz projection $\\Pi_Q$ when $M$ is surjective).",
+                        "Nearest point in reachable cone coordinates, mapped back to output space (closed-form $\\Pi_Q$ below when $M$ is surjective).",
                     ),
                 ],
             ),
             (
                 "<strong>Same ellipsoid and candidate</strong> &nbsp; $q(\\mathbf{s}) = \\mathbf{s}^\\top H\\mathbf{s}\\le 1,\\ H=\\operatorname{diag}(1,4),\\ \\mathbf{u}=(1,1),\\ \\mathbf{s}_0=\\mathbf{0}$",
                 [
-                    ("RAYEN &amp; SOC-Net", "$\\mathbf{y}_L = \\mathbf{u} / \\max\\{1, \\sqrt{q(\\mathbf{u})}\\}$<br><span class=\"muted small\">Center $\\mathbf{0}$ for RAYEN; lift $(1, H^{1/2}\\mathbf{y})$ for SOC-Net.</span>", "<code>(0.447, 0.447)</code> — both preserve the direction from the origin."),
+                    ("RAYEN &amp; SOC-Net", "2.3.3", "$\\mathbf{y}_L = \\mathbf{u} / \\max\\{1, \\sqrt{q(\\mathbf{u})}\\}$<br><span class=\"muted small\">Center $\\mathbf{0}$ for RAYEN; lift $(1, H^{1/2}\\mathbf{y})$ for SOC-Net.</span>", "<code>(0.447, 0.447)</code> — both preserve the ray direction from the origin."),
                     (
                         "DFWLayer",
+                        "2.2.3",
                         "$\\mathbf{a}_j = -H^{-1}\\mathbf{g}_j / \\sqrt{\\mathbf{g}_j^\\top H^{-1}\\mathbf{g}_j},\\quad \\mathbf{g}_j = \\mathbf{s}_j - \\mathbf{u}$<br>$\\mathbf{s}_{j+1} = \\mathbf{s}_j + \\eta_j(\\mathbf{a}_j - \\mathbf{s}_j)$",
-                        "<code>(0.894, 0.224)</code> after one feasible Frank–Wolfe step ($\\eta_0 = 1$).",
+                        "<code>(0.894, 0.224)</code> after one feasible Frank–Wolfe step with exact line search $\\eta_0 = 1$.",
                     ),
                     (
                         "Polynomial safety layer",
+                        "2.2.3",
                         "$\\mathbf{s}_{j+1} = \\mathbf{s}_j - \\gamma_j[\\mathbf{g}_j + 2m\\,q(\\mathbf{s}_j)^{k_j - 1} H\\mathbf{s}_j]$",
                         "<code>(0.111, 0.111)</code> after one feasible interior step ($m = k_0 = 1,\\ \\gamma_0 = 1/9$; adds $(m/k_j)q(\\mathbf{s})^{k_j}$ with gradient $2mH\\mathbf{s}$ at $k_j=1$).",
                     ),
-                    ("Euclidean projection", "$\\mathbf{y}_L = (I + \\lambda H)^{-1}\\mathbf{u},\\quad \\lambda > 0,\\ q(\\mathbf{y}_L)=1$", "<code>(0.693, 0.361)</code> — nearest-point reference for $q(\\mathbf{u})>1$ (keeps feasible $\\mathbf{u}$ unchanged)."),
+                    ("Euclidean projection", "2.4.2", "$\\mathbf{y}_L = (I + \\lambda H)^{-1}\\mathbf{u},\\quad \\lambda > 0,\\ q(\\mathbf{y}_L)=1$", "<code>(0.693, 0.361)</code> — nearest-point reference for $q(\\mathbf{u})>1$ (keeps feasible $\\mathbf{u}$ unchanged)."),
                 ],
             ),
             (
-                "<strong>Optimization and finite projection</strong> &nbsp; $\\mathcal{C} = \\{\\mathbf{s}:A\\mathbf{s}=\\mathbf{b},\\ 0\\le\\mathbf{s}\\le\\mathbf{h}\\}$ for OptNet &amp; GLinSAT; $\\{\\mathbf{s}:A\\mathbf{s}=\\mathbf{b},\\ \\mathbf{s}\\ge\\mathbf{0}\\}$ for ProjectNet",
+                "<strong>Optimization and finite projection</strong> &nbsp; $\\mathcal{C} = \\{\\mathbf{s}:A\\mathbf{s}=\\mathbf{b},\\ 0\\le\\mathbf{s}\\le\\mathbf{h}\\}$ (OptNet, GLinSAT); $\\{\\mathbf{s}:A\\mathbf{s}=\\mathbf{b},\\ \\mathbf{s}\\ge\\mathbf{0}\\}$ (ProjectNet)",
                 [
-                    ("OptNet", "$\\mathbf{s}^\\star = \\arg\\min_{\\mathbf{s}\\in\\mathcal{C}}\\bigl(\\tfrac{1}{2}\\mathbf{s}^\\top Q\\mathbf{s} + \\mathbf{q}^\\top\\mathbf{s}\\bigr),\\quad Q\\succ 0$", "Solves the QP specified by $(Q,\\mathbf{q})$ to solver accuracy ($Q=I,\\ \\mathbf{q}=-\\mathbf{u}$ gives Euclidean projection)."),
+                    ("OptNet", "2.2.3", "$\\mathbf{s}^\\star = \\arg\\min_{\\mathbf{s}\\in\\mathcal{C}}\\bigl(\\tfrac{1}{2}\\mathbf{s}^\\top Q\\mathbf{s} + \\mathbf{q}^\\top\\mathbf{s}\\bigr),\\quad Q\\succ 0$", "Solves the QP specified by $(Q,\\mathbf{q})$ to solver accuracy ($Q=I,\\ \\mathbf{q}=-\\mathbf{u}$ gives Euclidean projection)."),
                     (
                         "GLinSAT",
+                        "2.2.3",
                         "$\\mathbf{s}^\\star = \\arg\\min_{\\mathbf{s}\\in\\mathcal{C}}\\bigl(-\\mathbf{c}^\\top\\mathbf{s} + \\beta^{-1}\\sum_i \\phi(s_i/h_i)\\bigr)$<br>$\\mathbf{a}_j = \\mathbf{h}\\odot\\sigma(\\beta\\,\\mathbf{h}\\odot(\\mathbf{c} + A^\\top\\boldsymbol{\\lambda}_j))$",
                         "Box-bounded running average $\\mathbf{s}_j = (1-\\tau_j)\\mathbf{s}_{j-1} + \\tau_j\\mathbf{a}_j$, stopped when $\\|A\\mathbf{s}_j - \\mathbf{b}\\|_2 \\le \\varepsilon$.",
                     ),
                     (
                         "ProjectNet",
+                        "2.2.3",
                         "$\\mathbf{a} = P_E(\\mathbf{z}+\\mathbf{p}),\\quad \\mathbf{p}^+ = \\mathbf{z}+\\mathbf{p}-\\mathbf{a}$<br>$\\mathbf{z}^+ = [\\mathbf{a}+\\mathbf{q}]_+,\\quad \\mathbf{q}^+ = \\mathbf{a}+\\mathbf{q}-\\mathbf{z}^+$",
-                        "Each Dykstra sweep (with $P_E(\\mathbf{t}) = \\mathbf{t} - A^\\dagger(A\\mathbf{t}-\\mathbf{b})$) ends nonnegative; the equality can keep a residual.",
+                        "Each Dykstra sweep (with $P_E(\\mathbf{t}) = \\mathbf{t} - A^\\dagger(A\\mathbf{t}-\\mathbf{b})$) ends nonnegative; the equality can keep a finite residual.",
                     ),
                 ],
             ),
         ],
+        site_prefix,
     )
 
     backward_table = _render_formula_table(
@@ -1016,22 +1024,24 @@ def _render_formulas_chapter(site_prefix: str) -> str:
             (
                 None,
                 [
-                    ("Unrolled differentiation", "$G_{j+1} = A_j G_j + B_j$<br>$G_0 = D_{\\mathbf{u}}\\mathbf{s}_0$", "Uses exact $G_J$ for the $J$ executed steps, including any dependence of $\\mathbf{s}_0$ on $\\mathbf{u}$."),
-                    ("Implicit differentiation", "$R_{\\mathbf{s}} G_\\star = -R_{\\mathbf{u}}$<br>$R(\\mathbf{s}^\\star, \\mathbf{u}) = 0$", "Computes solution sensitivity $G_\\star = D_{\\mathbf{u}}\\mathbf{s}^\\star$ where $R$ is smooth and $R_{\\mathbf{s}}$ is invertible."),
-                    ("One-step approximation", "$\\widetilde{G}_J = B_{J-1}$", "Differentiates the final update with $\\mathbf{s}_{J-1}$ held fixed; requires $\\mathcal{T}_{J-1}$ to depend explicitly on $\\mathbf{u}$ (otherwise $\\widetilde{G}_J = 0$)."),
+                    ("Unrolled differentiation", "2.2.3", "$G_{j+1} = A_j G_j + B_j,\\qquad G_0 = D_{\\mathbf{u}}\\mathbf{s}_0$", "Exact Jacobian $G_J$ of the $J$ executed steps, including any dependence of $\\mathbf{s}_0$ on $\\mathbf{u}$."),
+                    ("Implicit differentiation", "2.2.3", "$R_{\\mathbf{s}} G_\\star = -R_{\\mathbf{u}},\\qquad R(\\mathbf{s}^\\star, \\mathbf{u}) = 0$", "Computes solution sensitivity $G_\\star = D_{\\mathbf{u}}\\mathbf{s}^\\star$ where $R$ is smooth and $R_{\\mathbf{s}}$ is invertible."),
+                    ("One-step approximation", "2.2.3", "$\\widetilde{G}_J = B_{J-1}$", "Differentiates only the final update with $\\mathbf{s}_{J-1}$ held fixed; requires $\\mathcal{T}_{J-1}$ to depend explicitly on $\\mathbf{u}$ (otherwise $\\widetilde{G}_J = 0$)."),
                 ],
             )
         ],
+        site_prefix,
     )
 
     gen_table = _render_formula_table(
-        ("Mechanism", "Computation", "Effect on sampling and feasibility"),
+        ("Mechanism", "Computation", "Effect on sampling & feasibility"),
         [
             (
                 "<strong>Training-Based Methods</strong>",
                 [
                     (
                         "Terminal-loss training",
+                        "3.3.1",
                         "$\\theta^\\star \\in \\arg\\min_\\theta \\bigl[\\mathcal{L}_{\\mathrm{gen}}(\\theta) + \\eta\\,\\mathbb{E}[V_{\\mathbf{c}}(\\mathbf{X}_T)]\\bigr]$<br>$\\mathbf{X}_T \\sim p_\\theta(\\cdot\\mid\\mathbf{c}),\\qquad \\eta \\ge 0$",
                         "Shapes the sampler parameters; a finite penalty can still leave violations in some draws.",
                     ),
@@ -1042,12 +1052,14 @@ def _render_formulas_chapter(site_prefix: str) -> str:
                 [
                     (
                         "Boundary reflection",
+                        "3.3.2.1",
                         "$\\mathrm{d}\\mathbf{x}_t = \\mathbf{v}_\\theta\\,\\mathrm{d}t + \\sigma(t)\\,\\mathrm{d}\\mathbf{w}_t + \\mathbf{n}_{\\mathbf{c}}(\\mathbf{x}_t)\\,\\mathrm{d}L_t$",
-                        "From a feasible start, reflection along the inward unit normal $\\mathbf{n}_{\\mathbf{c}}(\\mathbf{x}_t)$ keeps the continuous path in $\\mathcal{K}_{\\mathbf{c}}$; nondecreasing local time $L_t$ increases only at $\\partial\\mathcal{K}_{\\mathbf{c}}$.",
+                        "From a feasible start, reflection along the inward unit normal $\\mathbf{n}_{\\mathbf{c}}(\\mathbf{x}_t)$ keeps the continuous path in $\\mathcal{K}_{\\mathbf{c}}$; nondecreasing local time $L_t$ grows only on $\\partial\\mathcal{K}_{\\mathbf{c}}$.",
                     ),
                     (
                         "Manifold step",
-                        "$\\mathbf{x}_{k+1} = \\operatorname{Exp}_{\\mathbf{x}_k}\\bigl(\\Delta t_k\\,\\mathbf{v}_k + \\sigma_k\\sqrt{\\Delta t_k}\\,\\boldsymbol{\\xi}_k\\bigr)$<br>$\\mathbf{v}_k, \\boldsymbol{\\xi}_k \\in T_{\\mathbf{x}_k}\\mathcal{K}_{\\mathbf{c}},\\quad \\Delta t_k = t_{k+1} - t_k$",
+                        "3.3.2.2",
+                        "$\\mathbf{x}_{k+1} = \\operatorname{Exp}_{\\mathbf{x}_k}\\bigl(\\Delta t_k\\,\\mathbf{v}_k + \\sigma_k\\sqrt{\\Delta t_k}\\,\\boldsymbol{\\xi}_k\\bigr)$<br>$\\mathbf{v}_k, \\boldsymbol{\\xi}_k \\in T_{\\mathbf{x}_k}\\mathcal{K}_{\\mathbf{c}},\\qquad \\Delta t_k = t_{k+1} - t_k$",
                         "On a geodesically complete manifold, the exponential map keeps every iterate on $\\mathcal{K}_{\\mathbf{c}}$ ($\\sigma_k = 0$ for a deterministic step).",
                     ),
                 ],
@@ -1057,13 +1069,15 @@ def _render_formulas_chapter(site_prefix: str) -> str:
                 [
                     (
                         "Feasible coordinates",
-                        "$\\mathbf{u}_T \\sim q_\\theta(\\cdot\\mid\\mathbf{c})\\ \\text{on }\\mathcal{U}_{\\mathbf{c}},\\quad \\mathbf{x}_T = \\Psi_{\\mathbf{c}}(\\mathbf{u}_T)$<br>$\\Psi_{\\mathbf{c}}(\\mathcal{U}_{\\mathbf{c}}) \\subseteq \\mathcal{K}_{\\mathbf{c}}$",
-                        "Evolves unconstrained reference coordinates and maps to $\\mathcal{K}_{\\mathbf{c}}$ (e.g., inverse mirror map $\\Psi_{\\mathbf{c}} = \\nabla\\varphi^*$).",
+                        "3.3.3",
+                        "$\\mathbf{u}_T \\sim q_\\theta(\\cdot\\mid\\mathbf{c})\\ \\text{on }\\mathcal{U}_{\\mathbf{c}},\\quad \\mathbf{x}_T = \\Psi_{\\mathbf{c}}(\\mathbf{u}_T),\\quad \\Psi_{\\mathbf{c}}(\\mathcal{U}_{\\mathbf{c}}) \\subseteq \\mathcal{K}_{\\mathbf{c}}$",
+                        "Evolves unconstrained reference coordinates and maps to $\\mathcal{K}_{\\mathbf{c}}$ (mirror diffusion uses the inverse mirror map $\\Psi_{\\mathbf{c}} = \\nabla\\varphi^*$).",
                     ),
                     (
                         "Feasibility-preserving step (PolyFlow)",
-                        "$\\mathbf{x}_{k+1} = (1 - \\alpha_k)\\mathbf{x}_k + \\alpha_k\\mathbf{b}_k$<br>$0\\le\\alpha_k\\le 1,\\qquad \\mathbf{x}_k, \\mathbf{b}_k \\in \\mathcal{K}_{\\mathbf{c}}$",
-                        "If $\\mathcal{K}_{\\mathbf{c}}$ is convex, every step stays feasible; PolyFlow follows a predicted ray to the polytope boundary to obtain $\\mathbf{b}_k$.",
+                        "3.3.3",
+                        "$\\mathbf{x}_{k+1} = (1 - \\alpha_k)\\mathbf{x}_k + \\alpha_k\\mathbf{b}_k,\\qquad 0\\le\\alpha_k\\le 1,\\quad \\mathbf{x}_k, \\mathbf{b}_k \\in \\mathcal{K}_{\\mathbf{c}}$",
+                        "If $\\mathcal{K}_{\\mathbf{c}}$ is convex, every step remains feasible; PolyFlow follows a predicted ray to the polytope boundary to obtain $\\mathbf{b}_k$.",
                     ),
                 ],
             ),
@@ -1072,27 +1086,32 @@ def _render_formulas_chapter(site_prefix: str) -> str:
                 [
                     (
                         "Gradient guidance",
+                        "3.3.4.1",
                         "$\\mathbf{x}_{k+1} = \\widetilde{\\mathbf{x}}_{k+1} - \\gamma_k J_k^\\top \\nabla V_{\\mathbf{c}}(\\widehat{\\mathbf{x}}_{T\\mid k})$",
-                        "Additive steering through $D_\\theta$ using the terminal-estimate loss; soft update unless paired with a hard repair step.",
+                        "Additive steering through $D_\\theta$ using the terminal-estimate loss; soft update unless paired with hard repair.",
                     ),
                     (
                         "State projection",
+                        "3.3.4.2",
                         "$\\mathbf{x}_{k+1} = \\Pi_{\\mathcal{K}_{\\mathbf{c}}}(\\widetilde{\\mathbf{x}}_{k+1})$",
                         "An exact projection snaps each iterate into $\\mathcal{K}_{\\mathbf{c}}$; sampling continues from the projected state.",
                     ),
                     (
                         "Terminal correction with interpolation (ECI)",
-                        "$\\widehat{\\mathbf{x}}_{T\\mid k} = \\mathbf{x}_k + (T - t_k)\\mathbf{v}_k$<br>$\\mathbf{x}_{T\\mid k}^{\\mathrm{corr}} = \\Pi_{\\mathcal{K}_{\\mathbf{c}}}(\\widehat{\\mathbf{x}}_{T\\mid k})$<br>$\\mathbf{x}_{k+1} = (1 - a)\\mathbf{x}_0 + a\\,\\mathbf{x}_{T\\mid k}^{\\mathrm{corr}},\\quad a = t_{k+1}/T$",
+                        "3.3.4.2",
+                        "$\\widehat{\\mathbf{x}}_{T\\mid k} = \\mathbf{x}_k + (T - t_k)\\mathbf{v}_k,\\qquad \\mathbf{x}_{T\\mid k}^{\\mathrm{corr}} = \\Pi_{\\mathcal{K}_{\\mathbf{c}}}(\\widehat{\\mathbf{x}}_{T\\mid k})$<br>$\\mathbf{x}_{k+1} = (1 - a)\\mathbf{x}_0 + a\\,\\mathbf{x}_{T\\mid k}^{\\mathrm{corr}},\\qquad a = t_{k+1}/T$",
                         "With $\\mathbf{v}_k = \\mathbf{v}_\\theta(\\mathbf{x}_k, t_k, \\mathbf{c})$, performs one Euler extrapolation to $T$, projects, and interpolates from $\\mathbf{x}_0$. At $a=1$, returns the corrected estimate.",
                     ),
                     (
                         "Candidate selection (SCG)",
-                        "$\\mathbf{x}_{k+1}^{(j)} = \\Phi_\\theta(\\mathbf{x}_k, t_k, \\mathbf{c}, \\boldsymbol{\\epsilon}_k^{(j)}),\\ j = 1,\\dots,M$<br>$j^\\star \\in \\arg\\min_j V_{\\mathbf{c}}(\\widehat{\\mathbf{x}}_{T\\mid k+1}^{(j)}),\\quad \\mathbf{x}_{k+1} = \\mathbf{x}_{k+1}^{(j^\\star)}$",
-                        "Ranks stochastic proposals by terminal-estimate loss and continues from the best; supports nondifferentiable evaluators.",
+                        "3.3.4.4",
+                        "$\\mathbf{x}_{k+1}^{(j)} = \\Phi_\\theta(\\mathbf{x}_k, t_k, \\mathbf{c}, \\boldsymbol{\\epsilon}_k^{(j)}),\\quad j = 1,\\dots,M$<br>$j^\\star \\in \\arg\\min_j V_{\\mathbf{c}}(\\widehat{\\mathbf{x}}_{T\\mid k+1}^{(j)}),\\qquad \\mathbf{x}_{k+1} = \\mathbf{x}_{k+1}^{(j^\\star)}$",
+                        "Ranks $M$ stochastic proposals by terminal-estimate loss and continues from the best; supports nondifferentiable evaluators.",
                     ),
                 ],
             ),
         ],
+        site_prefix,
     )
 
     disc_table = _render_formula_table(
@@ -1103,71 +1122,159 @@ def _render_formulas_chapter(site_prefix: str) -> str:
                 [
                     (
                         "Joint decoding of the current proposal",
+                        "3.3.4.3",
                         "$\\mathbf{x}^\\star \\in \\arg\\max_{\\mathbf{x}'\\in\\mathcal{K}_{\\mathbf{c}}} r_k(\\mathbf{x}'\\mid\\mathbf{s},\\mathbf{c})$<br>$q_k(\\mathbf{x}\\mid\\mathbf{s},\\mathbf{c}) = \\dfrac{r_k(\\mathbf{x}\\mid\\mathbf{s},\\mathbf{c})\\,\\mathbf{1}\\{\\mathbf{x}\\in\\mathcal{K}_{\\mathbf{c}}\\}}{Z(\\mathbf{s};\\mathbf{s})}$<br><span class=\"muted small\">with $Z(\\mathbf{s};\\mathbf{s}) > 0$</span>",
                         "MAP selects a highest-probability valid completion; $q_k$ preserves relative probabilities among valid completions under $r_k$ (COFFEE extends $q_k$ to dependent joint scores).",
                     ),
                     (
                         "Categorical probability correction (CDD)",
+                        "3.3.4.3",
                         "$\\inf_{\\boldsymbol{\\pi}\\in\\Delta_{\\mathcal{V}}^n} D_{\\mathrm{KL}}(\\boldsymbol{\\pi}_k \\Vert \\boldsymbol{\\pi})$<br>subject to $\\operatorname{decode}_{\\max}(\\boldsymbol{\\pi}) \\in \\mathcal{K}_{\\mathbf{c}}$",
-                        "Adjusts one distribution on $\\Delta_{\\mathcal{V}}$ per position. When the infimum is attained, greedy decoding under the tie rule is valid; random draws can still violate $\\mathcal{K}_{\\mathbf{c}}$.",
+                        "Adjusts one distribution on $\\Delta_{\\mathcal{V}}$ per position. When attained, greedy decoding under the tie rule is valid; random draws can still violate $\\mathcal{K}_{\\mathbf{c}}$.",
                     ),
                     (
                         "Frozen one-step transition (TWISTER proposal)",
+                        "3.3.4.3",
                         "$M_{k+1}(\\mathbf{s}'\\mid\\mathbf{s}) = K_{k+1}(\\mathbf{s}'\\mid\\mathbf{s})\\,\\dfrac{Z(\\mathbf{s}';\\mathbf{s})}{Z(\\mathbf{s};\\mathbf{s})}$",
                         "With $Z(\\mathbf{s};\\mathbf{s})>0$, exact conditioned transition when token probabilities stay frozen at their predictions from $\\mathbf{s}$.",
                     ),
                     (
                         "Full trajectory conditioning (Doob $h$-transform)",
+                        "3.3.4.3",
                         "$K^*_{k+1}(\\mathbf{s}'\\mid\\mathbf{s}) = K_{k+1}(\\mathbf{s}'\\mid\\mathbf{s})\\,\\dfrac{h_{k+1}(\\mathbf{s}')}{h_k(\\mathbf{s})}$",
                         "With $h_k(\\mathbf{s})>0$, conditions the actual base transition on final validity, accounting for later denoiser updates (random start reweighted by $h_0$).",
                     ),
                 ],
             )
         ],
+        site_prefix,
     )
 
-    return f"""
-<h1>Core Mechanism Formulas</h1>
-<p class="guide-lead">Two methods can satisfy the exact same hard constraint and return different points or sampling laws. Below are the core mathematical updates from Appendices A–C paired with geometric and procedural diagrams.</p>
+    body = f"""
+  <main class="wrap formulas-main">
+    <section class="page-head">
+      <h1>Core Mechanism Formulas</h1>
+      <p class="small muted" style="margin:0 0 14px">Side-by-side equations and geometric comparisons from Appendices A–C of the survey · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
+      <nav class="formula-jump" aria-label="Formula sections">
+        <a href="#feasibility-layers">1. Feasibility layers</a>
+        <a href="#backward-rules">2. Backward rules</a>
+        <a href="#continuous-generation">3. Continuous generation</a>
+        <a href="#discrete-decoding">4. Discrete decoding</a>
+        <a class="muted" href="{REPO_URL}/blob/main/docs/reference/core-mechanisms.md" target="_blank" rel="noopener noreferrer">Markdown source ↗</a>
+      </nav>
+    </section>
 
-<h2 id="feasibility-layers">Predictive Feasibility Layers</h2>
-<p>For a fixed input $\\mathbf{{x}}$, each layer maps scores or candidate coordinates $\\mathbf{{u}}$ (or free coordinates $\\mathbf{{z}}$ for DC3) to a feasible output $\\mathbf{{y}}_L$. Here $A^\\dagger$ is the pseudoinverse, $\\Pi_C$ is Euclidean projection, and $[v]_+=\\max(v,0)$ acts componentwise.</p>
-{fig_ellipsoid}
-{feas_table}
+    <section class="formula-legend" aria-label="Shared notation">
+      <div class="formula-legend-col">
+        <span class="formula-legend-label">Prediction notation</span>
+        <span>$\\mathbf{{u}}$ raw candidate / scores · $\\mathbf{{y}}_L$ layer output · $\\mathbf{{z}}$ free coordinates · $A^\\dagger$ pseudoinverse · $\\Pi_C$ Euclidean projection · $[v]_+=\\max(v,0)$</span>
+      </div>
+      <div class="formula-legend-col">
+        <span class="formula-legend-label">Generation &amp; decoding notation</span>
+        <span>$\\mathcal{{K}}_{{\\mathbf{{c}}}}$ feasible set · $\\Phi_\\theta$ base step · $\\widehat{{\\mathbf{{x}}}}_{{T\\mid k}}=D_\\theta$ terminal estimate · $Z(\\mathbf{{s}}';\\mathbf{{s}})$ frozen valid-completion mass · $h_k(\\mathbf{{s}})$ true success probability</span>
+      </div>
+    </section>
 
-<div class="formula-note">
-  <p><strong>DC3 inequality step.</strong> Completing free coordinates with $C_{{\\mathbf{{x}}}}(\\mathbf{{z}})$ and taking a gradient step $\\mathbf{{d}}=\\nabla\\|[\\mathbf{{g}}(C_{{\\mathbf{{x}}}}(\\mathbf{{z}}))]_+\\|_2^2$ gives
-  $$C_{{\\mathbf{{x}}}}(\\mathbf{{z}}-\\eta\\mathbf{{d}}) = C_{{\\mathbf{{x}}}}(\\mathbf{{z}}) - \\eta\\bigl(\\mathbf{{d}},\\,-B_D^{{-1}}B_F\\mathbf{{d}}\\bigr),$$
-  whose changes cancel identically in $B\\mathbf{{y}}$. For polyhedra $a_i^\\top\\mathbf{{z}}\\le b_i$ with interior center $\\mathbf{{p}}$, the ray boundary distance is $R=\\min_{{i:\\,a_i^\\top\\mathbf{{d}}>0}}(b_i-a_i^\\top\\mathbf{{p}})/(a_i^\\top\\mathbf{{d}})$.</p>
-  <p style="margin-bottom:0"><strong>Polynomial safety layer bounds.</strong> Adding $(m/k_j)q(\\mathbf{{s}})^{{k_j}}$ to $\\frac{{1}}{{2}}\\|\\mathbf{{s}}-\\mathbf{{u}}\\|_2^2$ and starting at $\\mathbf{{s}}_0=\\mathbf{{0}}$ keeps every iterate feasible and yields $\\|\\mathbf{{s}}_J-\\Pi_{{\\mathcal{{K}}}}(\\mathbf{{u}})\\|_2^2\\le E_J$ under
-  $$m\\ge\\frac{{[\\sqrt{{q(\\mathbf{{u}})}}-1]_+}}{{2\\lambda_{{\\min}}(H)}},\\qquad k_j\\in\\{{1,2,\\ldots\\}},\\qquad 0 \\lt \\gamma_j \\le \\frac{{1}}{{1+(4k_j-2)m\\lambda_{{\\max}}(H)}},$$
-  $$E_0=\\frac{{1}}{{\\lambda_{{\\min}}(H)}},\\qquad E_{{j+1}}=\\frac{{1-\\gamma_j}}{{1+\\gamma_j}}E_j+\\frac{{2\\gamma_j m}}{{(1+\\gamma_j)k_j}}.$$</p>
-</div>
+    <section class="section" id="feasibility-layers">
+      <div class="section-header">
+        <h2>1. Predictive Feasibility Layers</h2>
+        <a class="small" href="../papers/?group=prediction">Browse {gc.get('prediction', 0)} prediction papers →</a>
+      </div>
+      <p class="formula-lead">Two layers can satisfy the exact same constraint and return different points—differing in distance to $\\mathbf{{u}}$, boundary vs. interior placement, and active-set structure.</p>
+      {fig_ellipsoid}
+      {feas_table}
 
-<h2 id="backward-rules">Backward Differentiation in Optimization Layers</h2>
-<p>Writing each forward solver step as $\\mathbf{{s}}_{{j+1}}=\\mathcal{{T}}_j(\\mathbf{{s}}_j,\\mathbf{{u}})$ with $A_j=D_{{\\mathbf{{s}}}}\\mathcal{{T}}_j$, $B_j=D_{{\\mathbf{{u}}}}\\mathcal{{T}}_j$, and $G_j=D_{{\\mathbf{{u}}}}\\mathbf{{s}}_j$, the backward pass forms $G^\\top\\bar{{\\mathbf{{s}}}}$ for an upstream gradient $\\bar{{\\mathbf{{s}}}}$. Feasibility depends on the forward solver; the backward rule controls training cost and gradient accuracy.</p>
-{backward_table}
+      <div class="formula-notes-grid">
+        <div class="formula-note">
+          <p class="formula-note-title">DC3 inequality step &amp; polyhedral ray distance</p>
+          <p>Completing free coordinates with $C_{{\\mathbf{{x}}}}(\\mathbf{{z}})$ and taking $\\mathbf{{d}}=\\nabla\\|[\\mathbf{{g}}(C_{{\\mathbf{{x}}}}(\\mathbf{{z}}))]_+\\|_2^2$ yields
+          $$C_{{\\mathbf{{x}}}}(\\mathbf{{z}}-\\eta\\mathbf{{d}}) = C_{{\\mathbf{{x}}}}(\\mathbf{{z}}) - \\eta\\bigl(\\mathbf{{d}},\\,-B_D^{{-1}}B_F\\mathbf{{d}}\\bigr),$$
+          whose perturbations cancel identically in $B\\mathbf{{y}}$.</p>
+          <p style="margin-bottom:0">For a polyhedron $a_i^\\top\\mathbf{{z}}\\le b_i$ with interior center $\\mathbf{{p}}$, the boundary distance along unit direction $\\mathbf{{d}}$ is $R=\\min_{{i:\\,a_i^\\top\\mathbf{{d}}>0}}(b_i-a_i^\\top\\mathbf{{p}})/(a_i^\\top\\mathbf{{d}})$ ($R=\\infty$ on unbounded rays).</p>
+        </div>
 
-<h2 id="continuous-generation">Continuous Diffusion and Flow Sampling</h2>
-<p>For a condition $\\mathbf{{c}}$, the sampler advances from $\\mathbf{{x}}_0$ through states $\\mathbf{{x}}_k$ at times $0=t_0\\lt\\cdots\\lt t_N=T$, using base proposal $\\widetilde{{\\mathbf{{x}}}}_{{k+1}}=\\Phi_\\theta(\\mathbf{{x}}_k,t_k,\\mathbf{{c}},\\boldsymbol{{\\epsilon}}_k)$ and terminal estimate $\\widehat{{\\mathbf{{x}}}}_{{T\\mid k}}=D_\\theta(\\mathbf{{x}}_k,t_k,\\mathbf{{c}})$ with Jacobian $J_k=\\partial\\widehat{{\\mathbf{{x}}}}_{{T\\mid k}}/\\partial\\mathbf{{x}}_k$.</p>
-{fig_gen}
-{gen_table}
+        <div class="formula-note">
+          <p class="formula-note-title">Closed-form Lorentz cone projection (SOC-Net)</p>
+          <p>For $\\|A\\mathbf{{y}}+\\mathbf{{b}}\\|_2\\le\\mathbf{{c}}^\\top\\mathbf{{y}}+d$, SOC-Net stacks $\\mathbf{{c}}^\\top$ above $A$ in $M$ with $\\mathbf{{h}}=(d,\\mathbf{{b}})$. When $M$ is surjective, the reachable slice is the Lorentz cone $Q=\\{{(a,\\mathbf{{v}}):\\rho=\\|\\mathbf{{v}}\\|_2\\le a\\}}$:</p>
+          $$\\Pi_Q(a,\\mathbf{{v}}) = \\begin{{cases}}(a,\\mathbf{{v}}), & \\rho \\le a, \\\\ (0,\\mathbf{{0}}), & a \\le -\\rho, \\\\ \\tfrac{{a+\\rho}}{{2}}(1,\\mathbf{{v}}/\\rho), & |a| \\lt \\rho.\\end{{cases}}$$
+        </div>
+      </div>
 
-<h2 id="discrete-decoding">Discrete Constrained Decoding and Conditional Sampling</h2>
-<p>For a masked-diffusion sampler with base transition $K_{{k+1}}(\\mathbf{{s}}'\\mid\\mathbf{{s}})$, completed sequence $\\mathbf{{X}}_N$ of length $n$, and factorized proposal $r_k(\\cdot\\mid\\mathbf{{s}},\\mathbf{{c}})$, let $Z(\\mathbf{{s}}';\\mathbf{{s}})$ be the mass of valid completions of $\\mathbf{{s}}'$ using token probabilities at $\\mathbf{{s}}$ for positions still masked in $\\mathbf{{s}}'$ (so $Z_k(\\mathbf{{s}},\\mathbf{{c}})=Z(\\mathbf{{s}};\\mathbf{{s}})$), and let $h_k(\\mathbf{{s}})=\\Pr_\\theta(\\mathbf{{X}}_N\\in\\mathcal{{K}}_{{\\mathbf{{c}}}}\\mid\\mathbf{{X}}_k=\\mathbf{{s}})$.</p>
-{fig_disc}
-{disc_table}
+      <div class="formula-note" style="margin-top:16px">
+        <p class="formula-note-title">Polynomial safety layer step-size &amp; depth error bounds</p>
+        <p style="margin-bottom:4px">Adding $(m/k_j)q(\\mathbf{{s}})^{{k_j}}$ to $\\frac{{1}}{{2}}\\|\\mathbf{{s}}-\\mathbf{{u}}\\|_2^2$ and starting at $\\mathbf{{s}}_0=\\mathbf{{0}}$ keeps every iterate strictly feasible and guarantees $\\|\\mathbf{{s}}_J-\\Pi_{{\\mathcal{{K}}}}(\\mathbf{{u}})\\|_2^2\\le E_J$ under</p>
+        $$m\\ge\\frac{{[\\sqrt{{q(\\mathbf{{u}})}}-1]_+}}{{2\\lambda_{{\\min}}(H)}},\\qquad k_j\\in\\{{1,2,\\ldots\\}},\\qquad 0 \\lt \\gamma_j \\le \\frac{{1}}{{1+(4k_j-2)m\\lambda_{{\\max}}(H)}},$$
+        $$E_0=\\frac{{1}}{{\\lambda_{{\\min}}(H)}},\\qquad E_{{j+1}}=\\frac{{1-\\gamma_j}}{{1+\\gamma_j}}E_j+\\frac{{2\\gamma_j m}}{{(1+\\gamma_j)k_j}}.$$
+      </div>
+    </section>
 
-<div class="formula-note">
-  <p style="margin-bottom:0"><strong>TWISTER importance reweighting.</strong> Proposing $\\mathbf{{s}}'\\sim M_{{k+1}}(\\cdot\\mid\\mathbf{{s}})$ and multiplying each nonterminal particle weight by $Z(\\mathbf{{s}}';\\mathbf{{s}}')/Z(\\mathbf{{s}}';\\mathbf{{s}})$ (and multiplier $1$ on proposed terminal sequences, where no positions remain masked so both factors equal the validity indicator) telescopes across steps. Provided the proposals cover every valid base trajectory, the normalized importance-weighted distribution equals the exact base path law conditioned on final validity; a finite particle population approximates it.</p>
-</div>
+    <section class="section" id="backward-rules">
+      <div class="section-header">
+        <h2>2. Backward Differentiation in Optimization Layers</h2>
+        <a class="small" href="../papers/?section=2.2.3">Browse §2.2.3 optimization layers →</a>
+      </div>
+      <p class="formula-lead">Writing each forward step as $\\mathbf{{s}}_{{j+1}}=\\mathcal{{T}}_j(\\mathbf{{s}}_j,\\mathbf{{u}})$ with $A_j=D_{{\\mathbf{{s}}}}\\mathcal{{T}}_j$, $B_j=D_{{\\mathbf{{u}}}}\\mathcal{{T}}_j$, and $G_j=D_{{\\mathbf{{u}}}}\\mathbf{{s}}_j$, the backward pass forms $G^\\top\\bar{{\\mathbf{{s}}}}$ for upstream gradient $\\bar{{\\mathbf{{s}}}}$. Feasibility depends solely on the forward solver; the backward rule controls memory, speed, and gradient accuracy.</p>
+      {backward_table}
+    </section>
 
-<div class="guide-related">
-  <a href="{site_prefix}code/">Run 2D PyTorch baselines in <code>hcml</code> →</a> &nbsp;·&nbsp;
-  <a href="{site_prefix}papers/?group=prediction">Browse prediction papers →</a> &nbsp;·&nbsp;
-  <a href="{site_prefix}papers/?group=generation">Browse generation papers →</a>
-</div>
+    <section class="section" id="continuous-generation">
+      <div class="section-header">
+        <h2>3. Continuous Diffusion and Flow Sampling</h2>
+        <a class="small" href="../papers/?group=generation">Browse {gc.get('generation', 0)} generation papers →</a>
+      </div>
+      <p class="formula-lead">For condition $\\mathbf{{c}}$, the sampler advances from $\\mathbf{{x}}_0$ through states $\\mathbf{{x}}_k$ at times $0=t_0\\lt\\cdots\\lt t_N=T$, using base proposal $\\widetilde{{\\mathbf{{x}}}}_{{k+1}}=\\Phi_\\theta(\\mathbf{{x}}_k,t_k,\\mathbf{{c}},\\boldsymbol{{\\epsilon}}_k)$ and terminal estimate $\\widehat{{\\mathbf{{x}}}}_{{T\\mid k}}=D_\\theta(\\mathbf{{x}}_k,t_k,\\mathbf{{c}})$ with Jacobian $J_k=\\partial\\widehat{{\\mathbf{{x}}}}_{{T\\mid k}}/\\partial\\mathbf{{x}}_k$.</p>
+      {fig_gen}
+      {gen_table}
+    </section>
+
+    <section class="section" id="discrete-decoding">
+      <div class="section-header">
+        <h2>4. Discrete Constrained Decoding and Conditional Sampling</h2>
+        <a class="small" href="../papers/?section=3.3.4.3">Browse §3.3.4.3 discrete decoding →</a>
+      </div>
+      <p class="formula-lead">Two decoders can both guarantee valid sequences yet induce different output distributions. Conditioning a local step differs from conditioning the full multi-step sampling trajectory whenever later denoiser evaluations shift token probabilities.</p>
+      {fig_disc}
+
+      <div class="formula-note" style="margin-bottom:20px">
+        <p class="formula-note-title">Autoregressive global conditioning vs. legality masking (<a href="../papers/?section=3.2">§3.2</a>)</p>
+        <p style="margin-bottom:4px">A legality mask removes tokens with zero valid continuations, whereas the exact globally conditioned next-token law weights each valid choice by its future completion probability $H_i(\\mathbf{{x}}_{{\\le i}},\\mathbf{{c}})=\\Pr_{{p_\\theta}}(\\mathbf{{X}}\\in\\mathcal{{K}}_{{\\mathbf{{c}}}}\\mid\\mathbf{{X}}_{{\\le i}}=\\mathbf{{x}}_{{\\le i}},\\mathbf{{c}})$:</p>
+        $$p_\\theta(x_i\\mid\\mathbf{{x}}_{{\\lt i}},\\mathbf{{c}},\\mathbf{{X}}\\in\\mathcal{{K}}_{{\\mathbf{{c}}}}) = p_\\theta(x_i\\mid\\mathbf{{x}}_{{\\lt i}},\\mathbf{{c}})\\,\\frac{{H_i(\\mathbf{{x}}_{{\\le i}},\\mathbf{{c}})}}{{H_{{i-1}}(\\mathbf{{x}}_{{\\lt i}},\\mathbf{{c}})}}.$$
+      </div>
+
+      <p class="small muted" style="margin:0 0 10px">For masked diffusion with base transition $K_{{k+1}}(\\mathbf{{s}}'\\mid\\mathbf{{s}})$, completed sequence $\\mathbf{{X}}_N$ of length $n$, and factorized proposal $r_k(\\cdot\\mid\\mathbf{{s}},\\mathbf{{c}})$, $Z(\\mathbf{{s}}';\\mathbf{{s}})$ is the valid-completion mass of $\\mathbf{{s}}'$ using token probabilities from $\\mathbf{{s}}$ on positions still masked in $\\mathbf{{s}}'$ (so $Z_k(\\mathbf{{s}},\\mathbf{{c}})=Z(\\mathbf{{s}};\\mathbf{{s}})$), and $h_k(\\mathbf{{s}})=\\Pr_\\theta(\\mathbf{{X}}_N\\in\\mathcal{{K}}_{{\\mathbf{{c}}}}\\mid\\mathbf{{X}}_k=\\mathbf{{s}})$.</p>
+      {disc_table}
+
+      <div class="formula-note">
+        <p class="formula-note-title">TWISTER particle importance reweighting</p>
+        <p style="margin-bottom:0">Proposing $\\mathbf{{s}}'\\sim M_{{k+1}}(\\cdot\\mid\\mathbf{{s}})$ and multiplying each nonterminal particle weight by $Z(\\mathbf{{s}}';\\mathbf{{s}}')/Z(\\mathbf{{s}}';\\mathbf{{s}})$ (with multiplier $1$ on proposed terminal sequences, where no positions remain masked so both factors equal the validity indicator) telescopes across steps. Provided the proposals cover every valid base trajectory, the normalized importance-weighted path law equals the exact base path law conditioned on final validity; a finite particle population approximates it.</p>
+      </div>
+
+      <div class="guide-related">
+        <a href="../code/">Run executable 2D PyTorch baselines in <code>hcml</code> →</a> &nbsp;·&nbsp;
+        <a href="../guide/choosing-a-method/">Method selection guide →</a> &nbsp;·&nbsp;
+        <a href="../blogs/">Interactive visual blogs →</a>
+      </div>
+    </section>
+  </main>
 """
+
+    extra_head = (
+        '\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">'
+    )
+    extra_scripts = """<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('main.formulas-main'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>"""
+
+    return page_shell(
+        title="Formulas",
+        description="Core mechanism formulas and geometric comparisons for hard-constrained prediction, optimization backward rules, continuous flows, and discrete decoding.",
+        active="formulas",
+        depth=1,
+        last_updated=last_updated,
+        canonical_path="formulas/",
+        body=body,
+        extra_head=extra_head,
+        extra_scripts=extra_scripts,
+    )
 
 
 def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
@@ -1337,9 +1444,6 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
         )
         return "\n".join([ov_md, con_html, pred_html, gen_html])
 
-    if slug == "formulas":
-        return _render_formulas_chapter(site_prefix)
-
     if slug == "applications":
         intro = (
             "<h1>Applications</h1>"
@@ -1453,15 +1557,6 @@ def build_guide_pages(data: dict) -> dict[pathlib.Path, str]:
     </div>
   </main>
 """
-        extra_head = ""
-        extra_scripts = ""
-        if ch.get("enable_math"):
-            extra_head = (
-                '\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">'
-            )
-            extra_scripts = """<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('article.prose'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>"""
-
         pages[out_path] = page_shell(
             title=f"{title} · Guide",
             description=f"{title} — in-site reading guide for Hard-Constrained Machine Learning.",
@@ -1470,8 +1565,6 @@ def build_guide_pages(data: dict) -> dict[pathlib.Path, str]:
             last_updated=last_updated,
             canonical_path=canonical,
             body=body,
-            extra_head=extra_head,
-            extra_scripts=extra_scripts,
         )
 
     for old_slug, target in GUIDE_REDIRECTS.items():
@@ -1536,12 +1629,12 @@ def build_papers(data: dict) -> str:
     )
 
 
-def build_demos(last_updated: str) -> str:
+def build_blogs(last_updated: str) -> str:
     body = f"""
   <main class="wrap">
     <section class="page-head">
-      <h1>Visual Essays</h1>
-      <p class="small muted" style="margin:0">Interactive 2D walkthroughs accompanying the survey · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
+      <h1>Blogs</h1>
+      <p class="small muted" style="margin:0">Interactive visual walkthroughs accompanying the survey · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
     </section>
 
     <section class="section">
@@ -1558,7 +1651,7 @@ def build_demos(last_updated: str) -> str:
           <div>
             <h3>Hard-Constrained Machine Learning ↗</h3>
             <p>Interactive 2D budget-triangle prediction demo comparing penalties, differentiable layers, feasible coordinates, and post-processing repair, followed by diffusion and flow sampling under constraints.</p>
-            <span class="guide-entry-meta">Main visual essay · 15 min · 3 interactive figures →</span>
+            <span class="guide-entry-meta">Main visual guide · 15 min · 3 interactive figures →</span>
           </div>
         </a>
 
@@ -1573,7 +1666,7 @@ def build_demos(last_updated: str) -> str:
           <div>
             <h3>Homeomorphism Methods ↗</h3>
             <p>One change of coordinates, three uses: move from a simple ball onto a feasible set via gauge maps for prediction recovery, projection-free optimization, and constrained sampling.</p>
-            <span class="guide-entry-meta">Companion essay · 10 min · coordinate explorer →</span>
+            <span class="guide-entry-meta">Companion post · 10 min · coordinate explorer →</span>
           </div>
         </a>
       </div>
@@ -1581,12 +1674,12 @@ def build_demos(last_updated: str) -> str:
   </main>
 """
     return page_shell(
-        title="Visual Essays",
-        description="Interactive visual essays accompanying the Hard-Constrained Machine Learning Survey.",
-        active="demos",
+        title="Blogs",
+        description="Interactive visual blog posts accompanying the Hard-Constrained Machine Learning Survey.",
+        active="blogs",
         depth=1,
         last_updated=last_updated,
-        canonical_path="demos/",
+        canonical_path="blogs/",
         body=body,
     )
 
@@ -1666,10 +1759,11 @@ pytest</code></pre>
         </ul>
 
         <div class="guide-related">
+          <a href="../formulas/">Core mechanism formulas →</a> &nbsp;·&nbsp;
           <a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb" target="_blank" rel="noopener noreferrer">Open visual comparison notebook ↗</a> &nbsp;·&nbsp;
           <a href="{REPO_URL}/tree/main/code" target="_blank" rel="noopener noreferrer">Browse <code>code/</code> on GitHub ↗</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=prediction">Browse {gc.get('prediction', 0)} prediction papers →</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=generation">Browse {gc.get('generation', 0)} generation papers →</a>
+          <a href="../papers/?group=prediction">Prediction papers ({gc.get('prediction', 0)}) →</a> &nbsp;·&nbsp;
+          <a href="../papers/?group=generation">Generation papers ({gc.get('generation', 0)}) →</a>
         </div>
       </div>
     </section>
@@ -1718,11 +1812,13 @@ def main() -> None:
 
     pages: dict[pathlib.Path, str] = {
         SITE_DIR / "index.html": build_home(data),
+        SITE_DIR / "formulas" / "index.html": build_formulas(data),
         SITE_DIR / "papers" / "index.html": build_papers(data),
-        SITE_DIR / "demos" / "index.html": build_demos(last_updated),
+        SITE_DIR / "blogs" / "index.html": build_blogs(last_updated),
         SITE_DIR / "code" / "index.html": build_code(data),
+        SITE_DIR / "blog" / "index.html": redirect_page("../blogs/"),
+        SITE_DIR / "demos" / "index.html": redirect_page("../blogs/"),
         SITE_DIR / "taxonomy" / "index.html": redirect_page("../guide/taxonomy/"),
-        SITE_DIR / "blogs" / "index.html": redirect_page("../demos/"),
         SITE_DIR / "implementations" / "index.html": redirect_page("../code/"),
     }
     pages.update(build_guide_pages(data))

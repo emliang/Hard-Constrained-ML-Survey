@@ -97,7 +97,7 @@
   <path class="leader" d="M215 240 L272 308 H364"/>
   <circle class="pt-teal" cx="212.2" cy="235.8" r="4.8"/>
   <text class="lbl-teal" x="369" y="305">Poly. safety (1 step)</text>
-  <text class="coord" x="369" y="320">(0.111, 0.111) · interior</text>
+  <text class="coord" x="369" y="320">(0.111, 0.111)</text>
 
   <!-- ==================== RIGHT PANEL: AFFINE EQUALITY ==================== -->
   <text class="panel-title" x="536" y="25">B. Affine equality</text>

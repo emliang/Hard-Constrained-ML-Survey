@@ -847,36 +847,90 @@ th {
 tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
 td:first-child { font-weight: 600; color: var(--ink); }
 
-/* Formula comparison tables & figures */
+/* Standalone Formulas Reference Page */
+.formula-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.formula-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .formula-legend { grid-template-columns: 1fr; }
+}
+.formula-legend-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.formula-legend-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.83rem;
+}
+.formula-lead {
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: var(--body);
+  max-width: 78ch;
+  margin-bottom: 20px;
+}
 .formula-figure {
-  margin: 18px 0 24px;
+  margin: 18px 0 26px;
 }
 .formula-figure .fig-canvas {
-  padding: 10px 8px;
+  padding: 12px 10px;
 }
 .formula-table {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 .formula-table th:nth-child(1),
 .formula-table td.f-name {
-  width: 21%;
+  width: 20%;
 }
 .formula-table th:nth-child(2),
 .formula-table td.f-eq {
-  width: 44%;
-  line-height: 1.72;
+  width: 45%;
+  line-height: 1.82;
 }
 .formula-table th:nth-child(3),
 .formula-table td.f-note {
   width: 35%;
   color: var(--body);
 }
+.f-name-txt {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.38;
+}
+.f-sec {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.f-sec:hover {
+  color: var(--link);
+}
 .formula-table tr.formula-group td {
   background: var(--paper-alt);
   color: var(--body);
   font-weight: 400;
-  font-size: 0.85rem;
-  padding: 8px 14px;
+  font-size: 0.86rem;
+  padding: 9px 14px;
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
 }
@@ -885,19 +939,42 @@ td:first-child { font-weight: 600; color: var(--ink); }
   font-weight: 600;
 }
 .formula-table .katex {
-  font-size: 0.97em;
+  font-size: 0.99em;
+}
+.formula-table code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: var(--paper-alt);
+  padding: 1px 4px;
+}
+.formula-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 0;
+}
+@media (max-width: 780px) {
+  .formula-notes-grid { grid-template-columns: 1fr; }
 }
 .formula-note {
-  margin: 18px 0 26px;
-  padding: 14px 18px;
+  margin: 18px 0 24px;
+  padding: 15px 18px;
   background: var(--paper-alt);
   border-left: 2.5px solid var(--rule-strong);
   font-size: 0.89rem;
   line-height: 1.65;
   color: var(--body);
 }
+.formula-notes-grid .formula-note {
+  margin: 0;
+}
+.formula-note-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
 .formula-note .katex-display {
-  margin: 0.75em 0;
+  margin: 0.7em 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 2px 0;

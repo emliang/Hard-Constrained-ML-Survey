@@ -51,6 +51,10 @@ Write a candidate along a ray from an interior or star center $\mathbf{p}$ as $\
 | **Ray and scale** | $\mathbf{z}_L = \mathbf{p} + \alpha R\,\mathbf{d},\quad 0 \le \alpha \le 1$ | Predicted fraction $\alpha$ selects a point on the bounded feasible segment ($R < \infty$). |
 | **SOC-Net** | $\mathbf{w} = M\mathbf{u} + \mathbf{h},\ \mathcal{A} = \mathbf{h} + \operatorname{range}(M)$;<br>$\mathbf{y}_L = \mathbf{u} + M^\dagger[\Pi_{\mathcal{A} \cap Q}(\mathbf{w}) - \mathbf{w}]$ | Projects onto the reachable cone slice and maps back. When $M$ is surjective, $\mathcal{A} \cap Q = Q$ uses the closed-form Lorentz cone projection $\Pi_Q(a, \mathbf{v})$. |
 
+For the Lorentz cone $Q = \{(a, \mathbf{v}) : \|\mathbf{v}\|_2 \le a\}$ with $\rho = \|\mathbf{v}\|_2$, the closed-form projection is:
+
+$$\Pi_Q(a, \mathbf{v}) = \begin{cases} (a, \mathbf{v}), & \rho \le a, \\ (0, \mathbf{0}), & a \le -\rho, \\ \tfrac{a + \rho}{2}(1, \mathbf{v}/\rho), & |a| < \rho. \end{cases}$$
+
 ### Same Ellipsoid and Candidate ($q(\mathbf{s}) = \mathbf{s}^\top H \mathbf{s} \le 1,\ H = \operatorname{diag}(1,4),\ \mathbf{u}=(1,1),\ \mathbf{s}_0=\mathbf{0}$)
 
 | Layer | Forward map or update | Worked output |
@@ -113,6 +117,10 @@ For a condition $\mathbf{c}$, the sampler advances from $\mathbf{x}_0$ through s
 ---
 
 ## 4. Discrete Constrained Decoding and Conditional Sampling
+
+In autoregressive decoding, a legality mask keeps tokens that admit a valid completion, while the globally conditioned next-token law weights each choice by its completion probability $H_i(\mathbf{x}_{\le i}, \mathbf{c}) = \Pr_{p_\theta}(\mathbf{X} \in \mathcal{K}_{\mathbf{c}} \mid \mathbf{X}_{\le i} = \mathbf{x}_{\le i}, \mathbf{c})$:
+
+$$p_\theta(x_i \mid \mathbf{x}_{<i}, \mathbf{c}, \mathbf{X} \in \mathcal{K}_{\mathbf{c}}) = p_\theta(x_i \mid \mathbf{x}_{<i}, \mathbf{c})\,\frac{H_i(\mathbf{x}_{\le i}, \mathbf{c})}{H_{i-1}(\mathbf{x}_{<i}, \mathbf{c})}.$$
 
 For a masked-diffusion sampler with base transition $K_{k+1}(\mathbf{s}'\mid\mathbf{s})$, completed sequence $\mathbf{X}_N$ of length $n$ after $N$ steps, and current factorized proposal $r_k(\cdot\mid\mathbf{s},\mathbf{c})$, let $Z(\mathbf{s}';\mathbf{s})$ be the mass of valid completions of $\mathbf{s}'$ computed using the token probabilities at $\mathbf{s}$ for positions still masked in $\mathbf{s}'$ (so $Z_k(\mathbf{s},\mathbf{c}) = Z(\mathbf{s};\mathbf{s})$). Let $h_k(\mathbf{s}) = \Pr_\theta(\mathbf{X}_N \in \mathcal{K}_{\mathbf{c}} \mid \mathbf{X}_k = \mathbf{s})$ denote the base process's true probability of eventual validity.
 
