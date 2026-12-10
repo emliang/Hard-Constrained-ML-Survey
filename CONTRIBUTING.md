@@ -13,6 +13,10 @@ This repository is a reader guide and living literature index. Contributions sho
 
 General model foundations should be identified as `Background`. Low measured violations, solver convergence, and by-construction feasibility support different claims.
 
+For **By constraint**, edit [data/constraint_tags.json](data/constraint_tags.json). Check the method's constraint input, operations, and returned prediction, sample, or distribution. Include special cases that those operations already support. Do not infer support from benchmarks, training penalties alone, or the feasibility of a latent or relaxed variable. A paper can match several scenarios; a tag does not certify exact feasibility. Keep assumptions and evidence in local notes, not in the repository.
+
+For **Start here**, edit [data/constraint_scenarios.json](data/constraint_scenarios.json). Select a reviewed match and use its indexed subsection. Keep the note short and specific to the constraint.
+
 ## Single Source of Truth & Preprint Sync
 
 Edit `data/papers.csv`, `data/references.bib`, or `data/site_meta.json` directly, then run:

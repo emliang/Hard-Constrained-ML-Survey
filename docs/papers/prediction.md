@@ -1,4 +1,6 @@
-# 2. Hard-Constrained Prediction
+<a name="2-hard-constrained-prediction"></a>
+
+# 4. Hard-Constrained Prediction
 
 [Home](../../README.md#browse-papers) · [Related Surveys](surveys.md) · [Hard-Constrained Generation](generation.md) · [Applications and Evaluation](applications.md)
 
@@ -6,27 +8,31 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 ## Contents
 
-- [2.1 Training-Based Approaches](#21-training-based-approaches)
-  - [2.1.1 Soft-Penalty Training](#211-soft-penalty-training)
-  - [2.1.2 Lagrangian-Based Training](#212-lagrangian-based-training)
-  - [2.1.3 Verification-Guided Training](#213-verification-guided-training)
-- [2.2 Structured NN Layers](#22-structured-nn-layers)
-  - [2.2.1 Explicit Feasibility Layers](#221-explicit-feasibility-layers)
-  - [2.2.2 Equality Completion Layers](#222-equality-completion-layers)
-  - [2.2.3 Optimization-Based Layers](#223-optimization-based-layers)
-- [2.3 Constraint Parameterization](#23-constraint-parameterization)
-  - [2.3.1 Feasible Combinations](#231-feasible-combinations)
-  - [2.3.2 Feasible Distributions](#232-feasible-distributions)
-  - [2.3.3 Global Feasible-Set Maps](#233-global-feasible-set-maps)
-- [2.4 Post-Processing Approaches](#24-post-processing-approaches)
-  - [2.4.1 Warm-Start Methods](#241-warm-start-methods)
-  - [2.4.2 Projection-Based Correction](#242-projection-based-correction)
-  - [2.4.3 Projection-Analogous Correction](#243-projection-analogous-correction)
-- [2.5 Hybrid Pipelines](#25-hybrid-pipelines)
+- [4.1 Training-Based Approaches](#41-training-based-approaches)
+  - [4.1.1 Soft-Penalty Training](#411-soft-penalty-training)
+  - [4.1.2 Lagrangian-Based Training](#412-lagrangian-based-training)
+  - [4.1.3 Verification-Guided Training](#413-verification-guided-training)
+- [4.2 Structured NN Layers](#42-structured-nn-layers)
+  - [4.2.1 Explicit Feasibility Layers](#421-explicit-feasibility-layers)
+  - [4.2.2 Equality Completion Layers](#422-equality-completion-layers)
+  - [4.2.3 Optimization-Based Layers](#423-optimization-based-layers)
+- [4.3 Constraint Parameterization](#43-constraint-parameterization)
+  - [4.3.1 Feasible Combinations](#431-feasible-combinations)
+  - [4.3.2 Feasible Distributions](#432-feasible-distributions)
+  - [4.3.3 Global Feasible-Set Maps](#433-global-feasible-set-maps)
+- [4.4 Post-Processing Approaches](#44-post-processing-approaches)
+  - [4.4.1 Warm-Start Methods](#441-warm-start-methods)
+  - [4.4.2 Projection-Based Correction](#442-projection-based-correction)
+  - [4.4.3 Projection-Analogous Correction](#443-projection-analogous-correction)
+- [4.5 Hybrid Pipelines](#45-hybrid-pipelines)
 
-## 2.1 Training-Based Approaches
+<a name="21-training-based-approaches"></a>
 
-### 2.1.1 Soft-Penalty Training
+## 4.1 Training-Based Approaches
+
+<a name="211-soft-penalty-training"></a>
+
+### 4.1.1 Soft-Penalty Training
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -41,7 +47,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.1.2 Lagrangian-Based Training
+<a name="212-lagrangian-based-training"></a>
+
+### 4.1.2 Lagrangian-Based Training
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -61,7 +69,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.1.3 Verification-Guided Training
+<a name="213-verification-guided-training"></a>
+
+### 4.1.3 Verification-Guided Training
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -90,9 +100,13 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 2.2 Structured NN Layers
+<a name="22-structured-nn-layers"></a>
 
-### 2.2.1 Explicit Feasibility Layers
+## 4.2 Structured NN Layers
+
+<a name="221-explicit-feasibility-layers"></a>
+
+### 4.2.1 Explicit Feasibility Layers
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -121,7 +135,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.2.2 Equality Completion Layers
+<a name="222-equality-completion-layers"></a>
+
+### 4.2.2 Equality Completion Layers
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -134,7 +150,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.2.3 Optimization-Based Layers
+<a name="223-optimization-based-layers"></a>
+
+### 4.2.3 Optimization-Based Layers
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -186,9 +204,13 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 2.3 Constraint Parameterization
+<a name="23-constraint-parameterization"></a>
 
-### 2.3.1 Feasible Combinations
+## 4.3 Constraint Parameterization
+
+<a name="231-feasible-combinations"></a>
+
+### 4.3.1 Feasible Combinations
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -198,7 +220,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.3.2 Feasible Distributions
+<a name="232-feasible-distributions"></a>
+
+### 4.3.2 Feasible Distributions
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -212,7 +236,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.3.3 Global Feasible-Set Maps
+<a name="233-global-feasible-set-maps"></a>
+
+### 4.3.3 Global Feasible-Set Maps
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -224,9 +250,13 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 2.4 Post-Processing Approaches
+<a name="24-post-processing-approaches"></a>
 
-### 2.4.1 Warm-Start Methods
+## 4.4 Post-Processing Approaches
+
+<a name="241-warm-start-methods"></a>
+
+### 4.4.1 Warm-Start Methods
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -241,7 +271,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.4.2 Projection-Based Correction
+<a name="242-projection-based-correction"></a>
+
+### 4.4.2 Projection-Based Correction
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -250,7 +282,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 2.4.3 Projection-Analogous Correction
+<a name="243-projection-analogous-correction"></a>
+
+### 4.4.3 Projection-Analogous Correction
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -263,7 +297,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 2.5 Hybrid Pipelines
+<a name="25-hybrid-pipelines"></a>
+
+## 4.5 Hybrid Pipelines
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -289,4 +325,4 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-[Back to top](#2-hard-constrained-prediction) · [All categories](../../README.md#browse-papers)
+[Back to top](#4-hard-constrained-prediction) · [All categories](../../README.md#browse-papers)

@@ -5,6 +5,7 @@ Reads:
   - data/taxonomy.json
   - data/papers.csv
   - data/references.bib
+  - data/constraint_scenarios.json and data/constraint_tags.json
 
 Generates:
   - data/method_timeline.csv
@@ -13,6 +14,7 @@ Generates:
 
 Validates:
   - CSV schema, taxonomy section membership, URLs, duplicates, BibTeX linkage
+  - Constraint scenario picks, indexed sections, and reviewed matches
   - README.md paper counts
   - Internal Markdown links, heading anchors, image paths, and unreferenced docs/figures
 """
@@ -90,10 +92,7 @@ def sync_readme(rows: list[dict], taxonomy: dict, meta: dict) -> None:
     txt = readme_path.read_text(encoding="utf-8")
 
     unique_total = len({norm_title(r["title"]) for r in rows})
-    by_group: dict[str, set[str]] = defaultdict(set)
-    for r in rows:
-        gid = r["section"].split(".")[0].strip()
-        by_group[gid].add(norm_title(r["title"]))
+    by_group = group_paper_titles(rows, taxonomy)
 
     # Update total unique papers phrase
     txt = re.sub(r"\*\*\d+ papers on hard-constrained machine learning\*\*", f"**{unique_total} papers on hard-constrained machine learning**", txt)
@@ -148,6 +147,39 @@ def iter_leaves(nodes: list[dict], group_id: str, parents: list[str] | None = No
             yield node, group_id, parents
         if node.get("children"):
             yield from iter_leaves(node["children"], group_id, parents + [node["name"]])
+
+
+def group_paper_titles(rows: list[dict], taxonomy: dict) -> dict[str, set[str]]:
+    by_section = {
+        leaf["name"]: gid
+        for group in taxonomy["groups"]
+        for leaf, gid, _ in iter_leaves(group["sections"], group["id"])
+    }
+    by_group: dict[str, set[str]] = defaultdict(set)
+    for row in rows:
+        group_id = by_section.get(row["section"].strip())
+        if group_id:
+            by_group[group_id].add(norm_title(row["title"]))
+    return by_group
+
+
+def collect_section_aliases(taxonomy: dict) -> tuple[dict[str, str], list[str]]:
+    def codes(nodes: list[dict]) -> set[str]:
+        return {node["code"] for node in nodes} | {
+            code for node in nodes for code in codes(node.get("children", []))
+        }
+
+    known = {group["id"] for group in taxonomy["groups"]} | {
+        code for group in taxonomy["groups"] for code in codes(group["sections"])
+    }
+    result: dict[str, str] = {}
+    errors: list[str] = []
+    for old, alias in taxonomy.get("section_aliases", {}).items():
+        if old in known or alias["target"] not in known:
+            errors.append(f"data/taxonomy.json: invalid section alias {old!r}")
+        else:
+            result[old] = alias["target"]
+    return result, errors
 
 
 def parse_bibtex(bib_path: pathlib.Path) -> tuple[dict[str, dict], dict[str, str]]:
@@ -257,11 +289,23 @@ def render_table(papers: list[dict]) -> list[str]:
     return lines
 
 
-def render_section_nodes(nodes: list[dict], by_section: dict[str, list[dict]], is_single_root: bool) -> list[str]:
+def legacy_heading_anchors(code: str, heading: str, aliases: dict[str, list[str]]) -> list[str]:
+    names = list(aliases.get(code, []))
+    if re.fullmatch(r"\d+(?:\.\d+)*", code):
+        title = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", heading)
+        names.append(f"{code} {title}")
+    old_ids = sorted({gh_slug(name) for name in names} - {gh_slug(heading)})
+    return [f'<a name="{anchor}"></a>\n' for anchor in old_ids]
+
+
+def render_section_nodes(
+    nodes: list[dict], by_section: dict[str, list[dict]], is_single_root: bool, aliases: dict[str, list[str]]
+) -> list[str]:
     lines: list[str] = []
     for node in nodes:
         if not is_single_root:
             hashes = "#" * node["level"]
+            lines.extend(legacy_heading_anchors(node["code"], node["name"], aliases))
             lines.append(f"{hashes} {node['name']}")
             lines.append("")
         if node.get("leaf"):
@@ -272,7 +316,7 @@ def render_section_nodes(nodes: list[dict], by_section: dict[str, list[dict]], i
                 lines.append("[Back to contents](#contents) · [All categories](../../README.md#browse-papers)")
                 lines.append("")
         if node.get("children"):
-            lines.extend(render_section_nodes(node["children"], by_section, is_single_root=False))
+            lines.extend(render_section_nodes(node["children"], by_section, False, aliases))
     return lines
 
 
@@ -280,6 +324,10 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
     by_section: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
         by_section[r["section"].strip()].append(r)
+
+    aliases: dict[str, list[str]] = defaultdict(list)
+    for alias in taxonomy.get("section_aliases", {}).values():
+        aliases[alias["target"]].append(alias["name"])
 
     groups = taxonomy["groups"]
     for grp in groups:
@@ -292,6 +340,7 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
 
         is_single_root = len(grp["sections"]) == 1 and grp["sections"][0].get("leaf", False)
         out: list[str] = [
+            *legacy_heading_anchors(grp["id"], grp["title"], aliases),
             f"# {grp['title']}",
             "",
             nav_line,
@@ -305,7 +354,7 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
             out.extend(render_toc(grp["sections"]))
             out.append("")
 
-        out.extend(render_section_nodes(grp["sections"], by_section, is_single_root=is_single_root))
+        out.extend(render_section_nodes(grp["sections"], by_section, is_single_root, aliases))
         out.append(f"[Back to top](#{gh_slug(grp['title'])}) · [All categories](../../README.md#browse-papers)")
         out.append("")
 
@@ -313,7 +362,7 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
         target.write_text("\n".join(out), encoding="utf-8")
 
 
-def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[str, dict], site_meta: dict) -> list[str]:
+def build_site_papers_data(rows: list[dict], taxonomy: dict, bib_by_norm: dict[str, dict], site_meta: dict) -> tuple[dict, list[str]]:
     warnings: list[str] = []
     leaf_meta: dict[str, dict] = {}
     for grp in taxonomy["groups"]:
@@ -373,7 +422,7 @@ def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
     last_updated = get_last_updated()
 
     payload = {
-        "generated_from": "data/papers.csv + data/references.bib + data/taxonomy.json + data/site_meta.json",
+        "generated_from": "data/papers.csv + data/references.bib + data/taxonomy.json + data/site_meta.json + data/constraint_scenarios.json + data/constraint_tags.json",
         "meta": site_meta,
         "stats": {
             "last_updated": last_updated,
@@ -389,20 +438,138 @@ def write_site_papers_json(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
         "taxonomy": taxonomy["groups"],
         "papers": papers_list,
     }
-    SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (SITE_DATA_DIR / "papers.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    return warnings
+    return payload, warnings
+
+
+def load_constraint_scenarios(papers: list[dict]) -> tuple[list[dict], list[str]]:
+    source = "data/constraint_scenarios.json"
+    try:
+        scenarios = json.loads((ROOT / source).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        return [], [f"{source}: {err}"]
+    if not isinstance(scenarios, list) or not scenarios:
+        return [], [f"{source}: expected a nonempty list of scenarios"]
+
+    by_id = {p["id"]: p for p in papers}
+    id_counts = Counter(p["id"] for p in papers)
+    errors: list[str] = []
+    seen: set[str] = {"all"}
+    required = {"id", "label", "papers"}
+    for i, scenario in enumerate(scenarios, 1):
+        where = f"{source}: scenario {i}"
+        if not isinstance(scenario, dict) or not required <= scenario.keys() <= required | {"group", "review_complete"}:
+            errors.append(f"{where}: expected id, label, papers, and optional group/review_complete")
+            continue
+        slug, label, picks = scenario["id"], scenario["label"], scenario["papers"]
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", slug) or slug in seen:
+            errors.append(f"{where}: expected a unique scenario id in kebab-case")
+            continue
+        seen.add(slug)
+        where = f"{source}: {slug}"
+        if not isinstance(label, str) or not label.strip():
+            errors.append(f"{where}: expected a nonempty label")
+        if scenario.get("group", "structure") not in ("structure", "requirement"):
+            errors.append(f"{where}: group must be structure or requirement")
+        if not isinstance(scenario.get("review_complete", True), bool):
+            errors.append(f"{where}: review_complete must be a boolean")
+        if not isinstance(picks, list) or not picks:
+            errors.append(f"{where}: expected at least one representative paper")
+            continue
+        seen_papers: set[str] = set()
+        for pick in picks:
+            if not isinstance(pick, dict) or set(pick) != {"id", "section", "note"}:
+                errors.append(f"{where}: each pick needs id, section, and note")
+                continue
+            paper_id, section, note = pick["id"], pick["section"], pick["note"]
+            if not isinstance(paper_id, str) or id_counts[paper_id] != 1:
+                errors.append(f"{where}: paper {paper_id!r} must match one indexed paper")
+                continue
+            if paper_id in seen_papers:
+                errors.append(f"{where}: duplicate paper {paper_id}")
+            seen_papers.add(paper_id)
+            if section not in by_id[paper_id]["section_codes"]:
+                errors.append(f"{where}: {paper_id} is not indexed in section {section!r}")
+            if not isinstance(note, str) or not note.strip():
+                errors.append(f"{where}: {paper_id} needs a short note explaining the fit")
+    return scenarios, errors
+
+
+def attach_constraint_matches(papers: list[dict], scenarios: list[dict], taxonomy: dict) -> tuple[dict, list[str]]:
+    source = "data/constraint_tags.json"
+    try:
+        tags = json.loads((ROOT / source).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        return {}, [f"{source}: {err}"]
+    if (
+        not isinstance(tags, dict)
+        or set(tags) != {"matches", "no_match", "pending"}
+        or not isinstance(tags["matches"], dict)
+        or not all(isinstance(tags[k], list) for k in ("no_match", "pending"))
+    ):
+        return {}, [f"{source}: expected matches, no_match, and pending"]
+
+    by_id = {p["id"]: p for p in papers}
+    id_counts = Counter(p["id"] for p in papers)
+    by_scenario = {s["id"]: s for s in scenarios}
+    role_by_section = {
+        leaf["code"]: group["slug"]
+        for group in taxonomy["groups"]
+        for leaf, _, _ in iter_leaves(group["sections"], group["id"])
+    }
+    roles = {"prediction", "generation"}
+    seen: set[str] = set()
+    errors: list[str] = []
+
+    def valid_paper(paper_id: str) -> bool:
+        if not isinstance(paper_id, str) or id_counts[paper_id] != 1:
+            errors.append(f"{source}: {paper_id!r} must match one indexed paper")
+            return False
+        if paper_id in seen:
+            errors.append(f"{source}: multiple review records for {paper_id}")
+            return False
+        seen.add(paper_id)
+        return True
+
+    for scenario in scenarios:
+        scenario["matches"] = []
+    for paper_id, matches in tags["matches"].items():
+        if not valid_paper(paper_id):
+            continue
+        groups = set(by_id[paper_id]["groups"])
+        allowed_roles = groups & roles or (roles if "applications" in groups else set())
+        if not isinstance(matches, dict) or not matches or set(matches) - allowed_roles:
+            errors.append(f"{source}: {paper_id} needs a Prediction or Generation role supported by the index")
+            continue
+        for role, scenario_ids in matches.items():
+            if (
+                not isinstance(scenario_ids, list) or not scenario_ids
+                or any(not isinstance(s, str) or s not in by_scenario for s in scenario_ids)
+                or len(scenario_ids) != len(set(scenario_ids))
+            ):
+                errors.append(f"{source}: invalid or duplicate scenarios for {paper_id} ({role})")
+                continue
+            for scenario_id in scenario_ids:
+                by_scenario[scenario_id]["matches"].append({"id": paper_id, "role": role})
+    for status in ("no_match", "pending"):
+        for paper_id in tags[status]:
+            valid_paper(paper_id)
+
+    for scenario in scenarios:
+        matches = {(m["id"], m["role"]) for m in scenario["matches"]}
+        for pick in scenario["papers"]:
+            role = role_by_section[pick["section"]]
+            if (pick["id"], role) not in matches:
+                errors.append(f"{source}: {scenario['id']} starter {pick['id']} must also be a reviewed match for its role")
+
+    return {
+        "pending": len(tags["pending"]) + len(by_id.keys() - seen),
+    }, errors
 
 
 def validate_repo_links_and_counts(rows: list[dict], taxonomy: dict) -> list[str]:
     errors: list[str] = []
     unique_total = len({norm_title(r["title"]) for r in rows})
-    by_group: dict[str, set[str]] = defaultdict(set)
-    for r in rows:
-        gid = r["section"].split(".")[0].strip()
-        by_group[gid].add(norm_title(r["title"]))
+    by_group = group_paper_titles(rows, taxonomy)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if f"**{unique_total} papers" not in readme:
@@ -490,13 +657,29 @@ def main() -> int:
     taxonomy = load_taxonomy()
     meta = load_site_meta()
     rows, errors = load_and_validate_csv(taxonomy)
+    aliases, alias_errors = collect_section_aliases(taxonomy)
+    errors.extend(alias_errors)
     bib_by_norm, _ = parse_bibtex(DATA_DIR / "references.bib")
+
+    if not errors:
+        data, bib_warnings = build_site_papers_data(rows, taxonomy, bib_by_norm, meta)
+        data["section_aliases"] = aliases
+        scenarios, scenario_errors = load_constraint_scenarios(data["papers"])
+        errors.extend(scenario_errors)
+        data["constraint_scenarios"] = scenarios
+        if not scenario_errors:
+            audit, audit_errors = attach_constraint_matches(data["papers"], scenarios, taxonomy)
+            errors.extend(audit_errors)
+            data["constraint_audit"] = audit
 
     if not args.check and not errors:
         write_method_timeline(rows, taxonomy)
         write_paper_markdowns(rows, taxonomy)
         sync_readme(rows, taxonomy, meta)
-        bib_warnings = write_site_papers_json(rows, taxonomy, bib_by_norm, meta)
+        SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        (SITE_DATA_DIR / "papers.json").write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         for w in bib_warnings:
             print(f"[WARN] {w}")
 
@@ -508,7 +691,7 @@ def main() -> int:
         return 1
 
     unique_count = len({norm_title(r["title"]) for r in rows})
-    print(f"Validation PASSED: {unique_count} unique papers ({len(rows)} total listings), 0 link/count/orphan errors.")
+    print(f"Validation PASSED: {unique_count} unique papers ({len(rows)} total listings), {len(scenarios)} constraint scenarios.")
     return 0
 
 

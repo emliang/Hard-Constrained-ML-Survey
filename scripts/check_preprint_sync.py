@@ -87,8 +87,13 @@ def extract_preprint_headings(preprint_dir: pathlib.Path) -> list[tuple[str, str
         for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
             # Strip LaTeX comments and \label{...} before matching section braces
             raw = re.sub(r"(?<!\\)%.*$", "", line)
+            is_generation_topic = re.search(
+                r"\\label\{part2:(?:reflected|manifold|continuous-guidance|continuous-correction|search)\}", raw
+            )
             raw = re.sub(r"\\label\{[^}]*\}", "", raw).strip()
             m = re.match(r"^\\(?:sub)*section\*?\{(.+)\}$", raw)
+            if not m and is_generation_topic:
+                m = re.match(r"^\\paragraph\{(.+)\}$", raw)
             if m:
                 clean = strip_latex_macros(m.group(1))
                 headings.append((rel, clean))
@@ -98,17 +103,17 @@ def extract_preprint_headings(preprint_dir: pathlib.Path) -> list[tuple[str, str
 def collect_taxonomy_names(taxonomy: dict) -> set[str]:
     names: set[str] = set()
 
+    def add(heading: str) -> None:
+        names.add(norm_key(re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", heading)))
+
     def walk(nodes: list[dict]) -> None:
         for n in nodes:
-            raw = n["name"]
-            no_num = raw.split(" ", 1)[1] if " " in raw else raw
-            names.add(norm_key(no_num))
+            add(n["name"])
             if n.get("children"):
                 walk(n["children"])
 
     for grp in taxonomy["groups"]:
-        g_no_num = grp["title"].split(" ", 1)[1] if " " in grp["title"] else grp["title"]
-        names.add(norm_key(g_no_num))
+        add(grp["title"])
         walk(grp["sections"])
     return names
 
@@ -177,9 +182,6 @@ def main() -> int:
     print("=== 1. TAXONOMY HEADING ALIGNMENT ===")
     mismatched = []
     for rel, h in headings:
-        # Ignore cross-domain guidance narrative heading that has no paper table
-        if "evaluation guidance" in h.lower():
-            continue
         if norm_key(h) not in tax_names:
             # Allow parenthetical abbreviations like "Optimal Power Flow (OPF)"
             no_paren = re.sub(r"\s*\([^)]*\)", "", h).strip()

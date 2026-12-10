@@ -8,14 +8,16 @@ Browse **394 papers on hard-constrained machine learning**, where predictions an
 
 | What are you looking for? | Paper list |
 | --- | --- |
-| Surveys on constrained optimization and physics-informed learning | **[1. Related Surveys](docs/papers/surveys.md)** · 21 papers |
-| Find a feasible decision for a given input | **[2. Hard-Constrained Prediction](docs/papers/prediction.md)** · 158 papers |
-| Generate samples that satisfy constraints | **[3. Hard-Constrained Generation](docs/papers/generation.md)** · 186 papers |
-| Explore optimization, control, and scientific discovery | **[4. Applications and Evaluation](docs/papers/applications.md)** · 46 papers |
+| Find a feasible decision for a given input | **[4. Hard-Constrained Prediction](docs/papers/prediction.md)** · 158 papers |
+| Generate samples that satisfy constraints | **[5. Hard-Constrained Generation](docs/papers/generation.md)** · 186 papers |
+| Explore optimization, control, and scientific discovery | **[6. Applications and Evaluation](docs/papers/applications.md)** · 47 papers |
+| Surveys on constrained optimization and physics-informed learning | **[Related Surveys](docs/papers/surveys.md)** · 21 papers |
 
-Papers can appear in more than one list.
+Section numbers follow the preprint. For the shared comparison framework (Section 3), start with the [Survey Map](https://emliang.github.io/Hard-Constrained-ML-Survey/guide/taxonomy/) or the [reading guide](docs/start-here.md). Papers can appear in more than one list.
 
-### [2. Hard-Constrained Prediction](docs/papers/prediction.md)
+<a name="2-hard-constrained-prediction"></a>
+
+### [4. Hard-Constrained Prediction](docs/papers/prediction.md)
 
 The shaded area shows the feasible decisions for a given input: within the disk and on or below the line. The diamond marks the final decision.
 
@@ -24,9 +26,11 @@ The shaded area shows the feasible decisions for a given input: within the disk 
   <img src="figures/prediction-map.svg" alt="In the y1–y2 plane, a diagonal line cuts a cap off a disk. The shaded part satisfies both constraints, and the diamond marks the final decision.">
 </picture>
 
-Selected topics: [training-based approaches](docs/papers/prediction.md#21-training-based-approaches) · [differentiable optimization layers](docs/papers/prediction.md#223-optimization-based-layers) · [constraint parameterization](docs/papers/prediction.md#23-constraint-parameterization) · [feasibility projection](docs/papers/prediction.md#242-projection-based-correction) · [hybrid pipelines](docs/papers/prediction.md#25-hybrid-pipelines).
+Selected topics: [training-based approaches](docs/papers/prediction.md#41-training-based-approaches) · [differentiable optimization layers](docs/papers/prediction.md#423-optimization-based-layers) · [constraint parameterization](docs/papers/prediction.md#43-constraint-parameterization) · [feasibility projection](docs/papers/prediction.md#442-projection-based-correction) · [hybrid pipelines](docs/papers/prediction.md#45-hybrid-pipelines).
 
-### [3. Hard-Constrained Generation](docs/papers/generation.md)
+<a name="3-hard-constrained-generation"></a>
+
+### [5. Hard-Constrained Generation](docs/papers/generation.md)
 
 Each dot is one sample generated under the same condition. Samples can cluster within the ring, but none may fall in the hole or beyond the outer circle.
 
@@ -35,18 +39,21 @@ Each dot is one sample generated under the same condition. Samples can cluster w
   <img src="figures/generation-law.svg" alt="In the x1–x2 plane, samples cluster along the upper-left arc of a shaded ring. The hole and the area beyond the outer circle are not allowed.">
 </picture>
 
-Browse methods: [direct generation](docs/papers/generation.md#31-direct-generation) · [autoregressive decoding](docs/papers/generation.md#32-autoregressive-generation) · [diffusion and flow models](docs/papers/generation.md#33-diffusion-and-flow-based-generation), including [constraint parameterization](docs/papers/generation.md#333-constraint-parameterization) and [grammar-constrained discrete diffusion decoding](docs/papers/generation.md#3343-discrete-guidance-decoding-and-repair) · [hybrid generation pipelines](docs/papers/generation.md#34-hybrid-generation-pipelines).
+Browse methods: [direct generation](docs/papers/generation.md#51-direct-generation) · [autoregressive decoding](docs/papers/generation.md#52-autoregressive-generation) · [diffusion and flow models](docs/papers/generation.md#53-diffusion-and-flow-based-generation) · [hybrid generation pipelines](docs/papers/generation.md#54-hybrid-generation-pipelines).
+
+Sampling-time methods: [guidance and control](docs/papers/generation.md#guidance-and-control) · [proposal restriction and correction](docs/papers/generation.md#proposal-restriction-and-correction) · [candidate search and particle sampling](docs/papers/generation.md#candidate-search-and-particle-sampling).
 
 <a name="applications"></a>
+<a name="4-applications-and-evaluation"></a>
 
-### [4. Applications and Evaluation](docs/papers/applications.md)
+### [6. Applications and Evaluation](docs/papers/applications.md)
 
-Find papers on [optimal power flow](docs/papers/applications.md#411-optimal-power-flow), [trajectory optimization](docs/papers/applications.md#412-trajectory-optimization), [physics-informed learning](docs/papers/applications.md#421-physics-informed-learning), [molecular and material design](docs/papers/applications.md#422-molecular-and-material-design), and [structured and evaluator-guided generation](docs/papers/applications.md#43-structured-and-evaluator-guided-generation).
+Find papers on [optimal power flow](docs/papers/applications.md#611-optimal-power-flow), [trajectory optimization](docs/papers/applications.md#612-trajectory-optimization), [physics-informed learning](docs/papers/applications.md#621-physics-informed-learning), and [molecular and material design](docs/papers/applications.md#622-molecular-and-material-design). See also [structured and evaluator-guided generation](docs/papers/applications.md#63-structured-and-evaluator-guided-generation) and [cross-domain evaluation](docs/papers/applications.md#64-cross-domain-evaluation-guidance).
 
 <a href="docs/papers/applications.md">
 <picture>
   <source media="(max-width: 560px)" srcset="figures/applications-mobile.svg">
-  <img src="figures/applications.svg" alt="Five application areas covered in Section 4: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.">
+  <img src="figures/applications.svg" alt="Five application areas covered in Section 6: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.">
 </picture>
 </a>
 

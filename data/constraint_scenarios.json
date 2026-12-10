@@ -1,0 +1,239 @@
+[
+  {
+    "id": "affine-equalities",
+    "label": "Affine equalities",
+    "papers": [
+      {
+        "id": "chen2024physics",
+        "section": "2.2.1",
+        "note": "KKT-hPINN projects predictions onto full-row-rank linear equalities."
+      },
+      {
+        "id": "donti2021dc3",
+        "section": "2.2.2",
+        "note": "DC3 completes dependent coordinates; inequality correction is a separate step."
+      },
+      {
+        "id": "jayaram2025linearly",
+        "section": "3.3.4.restriction",
+        "note": "CDIM adapts residual corrections during diffusion sampling. For consistent noiseless measurements, the final correction enforces the equality up to numerical tolerance."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "boxes-polyhedra",
+    "label": "Bounds, simplex and polyhedra",
+    "papers": [
+      {
+        "id": "min2024hardnet",
+        "section": "2.2.1",
+        "note": "HardNet-Aff clips measurements for full-row-rank affine constraint maps."
+      },
+      {
+        "id": "zhao2026caffnet",
+        "section": "2.2.1",
+        "note": "CAffNet selects a feasible candidate from learned face-wise corrections."
+      },
+      {
+        "id": "zeng2024glinsat",
+        "section": "2.2.3",
+        "note": "GLinSAT maintains box bounds while solving linear equalities to a tolerance."
+      },
+      {
+        "id": "ma2026polyflow",
+        "section": "3.3.3",
+        "note": "PolyFlow keeps each sampling step inside a convex polytope from a feasible start."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "cones-ellipsoids",
+    "label": "Convex quadratic, cones and LMIs",
+    "papers": [
+      {
+        "id": "oh2026socnet",
+        "section": "2.2.1",
+        "note": "SOC-Net projects into the reachable slice in second-order cone coordinates."
+      },
+      {
+        "id": "tordesillas2023rayen",
+        "section": "2.2.1",
+        "note": "RAYEN caps rays from an interior point, including for convex quadratic and cone constraints."
+      },
+      {
+        "id": "findeisen2026ellipsoidal",
+        "section": "2.2.3",
+        "note": "The polynomial safety layer preserves ellipsoid feasibility under its step-size bounds."
+      },
+      {
+        "id": "tang2026lminet",
+        "section": "2.2.3",
+        "note": "LMI-Net splits projection between an affine constraint and the positive semidefinite cone. Check the returned matrix residual at finite depth."
+      },
+      {
+        "id": "collas2025diffeocfm",
+        "section": "3.3.3",
+        "note": "DiffeoCFM exponentiates symmetric covariance coordinates to return positive-definite matrices in exact arithmetic. This does not handle arbitrary LMIs."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "general-convex-sets",
+    "label": "General convex sets",
+    "review_complete": false,
+    "papers": [
+      {
+        "id": "schneider2026soft",
+        "section": "2.2.1",
+        "note": "Soft-radial projection sends predictions into the interior of a closed convex set using a feasible interior point and a ray-boundary calculation."
+      },
+      {
+        "id": "grontas2025pinet",
+        "section": "2.2.3",
+        "note": "PiNet projects a prediction via a lifted intersection of convex sets. It needs projections onto the component sets, and accuracy depends on the solve."
+      },
+      {
+        "id": "li2026gauge",
+        "section": "3.3.3",
+        "note": "Gauge Flow Matching maps ball coordinates into a compact convex set given an interior point and a valid gauge calculation."
+      },
+      {
+        "id": "christopher2024constrained",
+        "section": "3.3.4.restriction",
+        "note": "Projected diffusion applies a Euclidean projection after each sampling update. Returned feasibility depends on the projection solve."
+      }
+    ]
+  },
+  {
+    "id": "nonconvex-continuous",
+    "label": "Other nonconvex continuous sets",
+    "papers": [
+      {
+        "id": "chung2026shardnet",
+        "section": "2.2.3",
+        "note": "ShardNet selects a nonempty branch and solves a projection QP within that polyhedron."
+      },
+      {
+        "id": "goertzen2026hardnetpp",
+        "section": "2.2.3",
+        "note": "HardNet++ applies damped corrections to smooth nonlinear constraints; check the final residual."
+      },
+      {
+        "id": "liang2024bis",
+        "section": "2.4.3",
+        "note": "Bisection Projection checks points along a segment to a feasible interior point and returns a checked feasible endpoint without assuming convexity."
+      },
+      {
+        "id": "xie2024reflected",
+        "section": "3.3.2.1",
+        "note": "Reflected Flow Matching confines samples to domains such as a half-annulus, given a feasible start and valid boundary intersections and reflections."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "manifolds",
+    "label": "Manifold constraints",
+    "papers": [
+      {
+        "id": "de2022riemannian",
+        "section": "3.3.2.2",
+        "note": "Riemannian score-based diffusion uses geodesic steps to stay on the manifold."
+      },
+      {
+        "id": "chen2024flow",
+        "section": "3.3.2.2",
+        "note": "Riemannian flow matching learns a vector field using geometry-aware interpolation."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "discrete-combinatorial",
+    "label": "Discrete, combinatorial and logical",
+    "papers": [
+      {
+        "id": "ahmed2022semantic",
+        "section": "2.3.2",
+        "note": "The semantic probabilistic layer allocates probability only to label assignments allowed by the encoded logic."
+      },
+      {
+        "id": "madeira2024construct",
+        "section": "3.3.4.restriction",
+        "note": "ConStruct adds only edges that preserve the chosen graph property; the method requires that deleting edges also preserve it."
+      },
+      {
+        "id": "kong2026latentspherical",
+        "section": "3.4",
+        "note": "LSFlow samples an objective in latent space and uses a combinatorial solver to return a feasible action."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "sequence-rules",
+    "label": "Grammar and sequence rules",
+    "papers": [
+      {
+        "id": "park2024grammaraligned",
+        "section": "3.2",
+        "note": "Grammar-aligned decoding targets the grammar-conditioned autoregressive law, beyond legality masking."
+      },
+      {
+        "id": "dang2026automatadecoding",
+        "section": "3.3.4.restriction",
+        "note": "Finite-automaton inference conditions the current masked-diffusion proposal on a language."
+      },
+      {
+        "id": "thimmaiah2026twister",
+        "section": "3.3.4.search",
+        "note": "TWISTER reweights entire masked-diffusion trajectories to target the conditional law."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "physics-equations",
+    "label": "Governing equations and PDEs",
+    "group": "requirement",
+    "papers": [
+      {
+        "id": "chen2020theory",
+        "section": "2.2.1",
+        "note": "HCP projects local prediction patches onto linear relations from a discretized governing equation; this does not enforce the continuous PDE globally."
+      },
+      {
+        "id": "cheng2024gradient",
+        "section": "3.3.4.restriction",
+        "note": "ECI corrects terminal estimates; intermediate interpolants need not satisfy the equations."
+      },
+      {
+        "id": "utkarsh2025physicsconstrained",
+        "section": "3.3.4.restriction",
+        "note": "Physics-constrained flow matching combines Gauss-Newton updates with a final constraint solve."
+      }
+    ],
+    "review_complete": false
+  },
+  {
+    "id": "risk-distribution",
+    "label": "Chance, robust and distributional",
+    "group": "requirement",
+    "papers": [
+      {
+        "id": "liang2025chanceopf",
+        "section": "2.4.3",
+        "note": "Bisection-based correction tests an OPF chance constraint with a finite sample at a specified risk and confidence level."
+      },
+      {
+        "id": "wang2026chanceflowopt",
+        "section": "3.3.1",
+        "note": "The ideal target distribution meets a minimum validity probability, not a guarantee for every sample. Estimation and fine-tuning affect the realized rate."
+      }
+    ],
+    "review_complete": false
+  }
+]

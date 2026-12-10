@@ -10,9 +10,9 @@ The repository tracks constraints at a level useful for comparing methods rather
 - Boxes and bounds
 - Affine equality or inequality constraints
 - Cones and semidefinite constraints
-- General convex sets
+- General convex sets with an available projection, residual, or boundary operation
 - Nonlinear equalities and inequalities
-- Manifolds and geometric domains
+- Manifolds and orthogonality constraints on the returned output
 
 ## Discrete or symbolic constraints
 
@@ -20,6 +20,13 @@ The repository tracks constraints at a level useful for comparing methods rather
 - Logical constraints
 - Grammar and automata constraints
 - Integer or mixed-integer constraints
+
+## Additional requirements
+
+- Governing equations, including discretized differential relations, boundary data, and conservation laws
+- Chance, robust, and distribution-level requirements
+
+These can accompany continuous or discrete constraints. An application does not change the mathematical scope of the method, and a distribution-level requirement need not hold for every sample.
 
 ## Instance-dependent constraints
 

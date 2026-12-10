@@ -1,4 +1,6 @@
-# 1. Related Surveys
+<a name="1-related-surveys"></a>
+
+# Related Surveys
 
 [Home](../../README.md#browse-papers) · [Hard-Constrained Prediction](prediction.md) · [Hard-Constrained Generation](generation.md) · [Applications and Evaluation](applications.md)
 
@@ -28,4 +30,4 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 20 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
 | 21 | constraint programming generative survey | [Constraining Generative Models: A Survey from the Constraint Programming Perspective](https://ijcai.org/proceedings/2026/864) | IJCAI | 2026 |
 
-[Back to top](#1-related-surveys) · [All categories](../../README.md#browse-papers)
+[Back to top](#related-surveys) · [All categories](../../README.md#browse-papers)

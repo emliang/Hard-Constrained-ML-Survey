@@ -4,10 +4,10 @@
 
 ## Paper Lists
 
-- [1. Related Surveys](papers/surveys.md)
-- [2. Hard-Constrained Prediction](papers/prediction.md)
-- [3. Hard-Constrained Generation](papers/generation.md)
-- [4. Applications and Evaluation](papers/applications.md)
+- [4. Hard-Constrained Prediction](papers/prediction.md)
+- [5. Hard-Constrained Generation](papers/generation.md)
+- [6. Applications and Evaluation](papers/applications.md)
+- [Related Surveys](papers/surveys.md)
 
 ## Start Here and Reader Guides
 
@@ -18,7 +18,7 @@
 
 ## Taxonomy Notes and Core Formulas
 
-- [Taxonomy overview](taxonomy/overview.md)
+- [Survey map](taxonomy/overview.md)
 - [Constraint families](taxonomy/constraints.md)
 - [Hard-constrained predictive models](taxonomy/predictive-models.md)
 - [Hard-constrained generative models](taxonomy/generative-models.md)

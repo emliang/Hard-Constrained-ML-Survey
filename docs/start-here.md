@@ -5,6 +5,10 @@
 
 Hard-constrained machine learning studies models whose outputs must satisfy constraints before they are usable.
 
+## Prediction, Generation, and Feasibility
+
+A predictor returns a decision for a given input. A generator produces samples from a distribution under a condition. For generation, valid samples can still have the wrong distribution; feasibility and distributional fidelity are separate questions.
+
 Examples include:
 
 - predicted power-flow decisions that must satisfy network limits,

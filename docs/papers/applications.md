@@ -1,4 +1,6 @@
-# 4. Applications and Evaluation
+<a name="4-applications-and-evaluation"></a>
+
+# 6. Applications and Evaluation
 
 [Home](../../README.md#browse-papers) · [Related Surveys](surveys.md) · [Hard-Constrained Prediction](prediction.md) · [Hard-Constrained Generation](generation.md)
 
@@ -6,17 +8,22 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 ## Contents
 
-- [4.1 AI for Optimization and Control](#41-ai-for-optimization-and-control)
-  - [4.1.1 Optimal Power Flow](#411-optimal-power-flow)
-  - [4.1.2 Trajectory Optimization](#412-trajectory-optimization)
-- [4.2 Scientific Computing and Discovery](#42-scientific-computing-and-discovery)
-  - [4.2.1 Physics-Informed Learning](#421-physics-informed-learning)
-  - [4.2.2 Molecular and Material Design](#422-molecular-and-material-design)
-- [4.3 Structured and Evaluator-Guided Generation](#43-structured-and-evaluator-guided-generation)
+- [6.1 AI for Optimization and Control](#61-ai-for-optimization-and-control)
+  - [6.1.1 Optimal Power Flow](#611-optimal-power-flow)
+  - [6.1.2 Trajectory Optimization](#612-trajectory-optimization)
+- [6.2 Scientific Computing and Discovery](#62-scientific-computing-and-discovery)
+  - [6.2.1 Physics-Informed Learning](#621-physics-informed-learning)
+  - [6.2.2 Molecular and Material Design](#622-molecular-and-material-design)
+- [6.3 Structured and Evaluator-Guided Generation](#63-structured-and-evaluator-guided-generation)
+- [6.4 Cross-Domain Evaluation Guidance](#64-cross-domain-evaluation-guidance)
 
-## 4.1 AI for Optimization and Control
+<a name="41-ai-for-optimization-and-control"></a>
 
-### 4.1.1 Optimal Power Flow
+## 6.1 AI for Optimization and Control
+
+<a name="411-optimal-power-flow"></a>
+
+### 6.1.1 Optimal Power Flow
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -38,7 +45,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 4.1.2 Trajectory Optimization
+<a name="412-trajectory-optimization"></a>
+
+### 6.1.2 Trajectory Optimization
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -49,9 +58,13 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 4.2 Scientific Computing and Discovery
+<a name="42-scientific-computing-and-discovery"></a>
 
-### 4.2.1 Physics-Informed Learning
+## 6.2 Scientific Computing and Discovery
+
+<a name="421-physics-informed-learning"></a>
+
+### 6.2.1 Physics-Informed Learning
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -67,7 +80,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-### 4.2.2 Molecular and Material Design
+<a name="422-molecular-and-material-design"></a>
+
+### 6.2.2 Molecular and Material Design
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -88,7 +103,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-## 4.3 Structured and Evaluator-Guided Generation
+<a name="43-structured-and-evaluator-guided-generation"></a>
+
+## 6.3 Structured and Evaluator-Guided Generation
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
@@ -99,4 +116,14 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
-[Back to top](#4-applications-and-evaluation) · [All categories](../../README.md#browse-papers)
+<a name="44-cross-domain-evaluation-guidance"></a>
+
+## 6.4 Cross-Domain Evaluation Guidance
+
+| # | Keywords | Paper | Venue | Year |
+|---:|---|---|---|---:|
+| 1 | shared benchmark for logical label constraints | [ROAD-R: the autonomous driving dataset with logical requirements](https://doi.org/10.1007/s10994-023-06322-z) | Machine Learning | 2023 |
+
+[Back to contents](#contents) · [All categories](../../README.md#browse-papers)
+
+[Back to top](#6-applications-and-evaluation) · [All categories](../../README.md#browse-papers)
