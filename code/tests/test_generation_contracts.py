@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import torch
 
 from hcml.constraints import Annulus
@@ -61,8 +63,10 @@ def test_guided_sampler_and_penalty_flow_loss():
     loss.backward()
 
     guided = GuidedFlowSampler(ann, guidance_scale=1.5, steps=10)
-    samples, gcalls = guided.sample(model, x0)
+    with torch.no_grad():
+        samples, gcalls = guided.sample(model, x0)
     assert gcalls == 10
+    assert not samples.requires_grad
     assert bool(torch.isfinite(samples).all())
 
 
@@ -85,6 +89,7 @@ def test_smc_search_and_final_projection_samplers():
     x0 = torch.randn((64, 2), dtype=torch.float64) * 2.0
 
     smc = SMCSearchFlowSampler(ann, steps=12, num_particles=6, resample_every=4, seed=0)
+    assert smc.spec.guarantee_basis == "empirical"
     x_smc, scalls = smc.sample(model, x0)
     assert x_smc.shape == x0.shape
     assert scalls > 0
@@ -94,3 +99,31 @@ def test_smc_search_and_final_projection_samplers():
     x_hyb, hcalls = hyb.sample(model, x0)
     assert hcalls == 1
     assert float(ann.residual(x_hyb).max()) <= 1e-5
+
+
+def test_projection_schedules_differ_before_the_feasible_endpoint():
+    ann = Annulus()
+    x0 = torch.tensor([[1.5, 0.0]], dtype=torch.float64)
+    before_step = []
+
+    def drift(x, _t):
+        before_step.append(x.clone())
+        return x.new_tensor([-3.0, 0.0]).expand_as(x)
+
+    final, calls = FinalProjectionFlowSampler(ann, steps=4).sample(drift, x0)
+    assert calls == 1 and bool(ann.is_feasible(final).all())
+    assert not bool(ann.is_feasible(torch.cat(before_step)).all())
+
+    before_step.clear()
+    final, calls = ProjectedFlowSampler(ann, steps=4).sample(drift, x0)
+    assert calls == 4 and bool(ann.is_feasible(final).all())
+    assert bool(ann.is_feasible(torch.cat(before_step)).all())
+
+
+def test_polar_annulus_decoder_is_periodic_and_feasible():
+    ann = Annulus()
+    decoder = AnnulusPolarMap(ann)
+    latent = torch.tensor([[0.0, 0.0], [0.0, 2.0 * math.pi]], dtype=torch.float64)
+    first, second = decoder.decode(latent)
+    torch.testing.assert_close(first, second, atol=1e-14, rtol=0)
+    assert bool(ann.is_feasible(first))

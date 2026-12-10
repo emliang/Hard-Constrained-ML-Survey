@@ -9,15 +9,15 @@ import torch.nn as nn
 class VelocityMLP(nn.Module):
     """Lightweight time-conditioned velocity network v_theta(x_t, t) for 2D / low-D benchmarks."""
 
-    def __init__(self, dim: int = 2, hidden: int = 64) -> None:
+    def __init__(self, dim: int = 2, hidden: int = 64, *, dtype: torch.dtype | None = None) -> None:
         super().__init__()
         self.dim = dim
         self.net = nn.Sequential(
-            nn.Linear(dim + 1, hidden),
+            nn.Linear(dim + 1, hidden, dtype=dtype),
             nn.SiLU(),
-            nn.Linear(hidden, hidden),
+            nn.Linear(hidden, hidden, dtype=dtype),
             nn.SiLU(),
-            nn.Linear(hidden, dim),
+            nn.Linear(hidden, dim, dtype=dtype),
         )
 
     def forward(self, x_t: torch.Tensor, t: torch.Tensor) -> torch.Tensor:

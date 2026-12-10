@@ -7,6 +7,72 @@
   letter-spacing: 0;
 }
 
+.code-page .page-head p { margin: 0; }
+.code-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.code-section { padding: 25px 0; scroll-margin-top: 20px; }
+.code-section + .code-section { border-top: 1px solid var(--rule); }
+.code-section h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.code-section h3 { margin: 25px 0 10px; }
+.code-lead { max-width: 78ch; margin: 0 0 15px; }
+.code-example-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px 24px;
+  align-items: start;
+}
+.code-snippet {
+  margin: 0 0 8px;
+  padding: 14px 16px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--rule);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.code-snippet code { font-family: var(--mono); }
+.code-outcome p { margin: 12px 0; }
+.code-result caption {
+  padding-bottom: 7px;
+  text-align: left;
+  font-weight: 600;
+}
+.code-result :is(th, td) { padding: 6px 8px; }
+.code-result td { font-family: var(--mono); }
+.code-equations { margin: 0; padding-left: 1.15em; font-size: 0.9rem; }
+.code-equations li + li { margin-top: 4px; }
+.code-trace, .code-bench figure { margin: 0; }
+.code-trace img { display: block; max-width: 100%; height: auto; }
+.code-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.code-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  margin-right: 0.35em;
+  vertical-align: 0.26em;
+  border-top: 2px dashed #a13d2b;
+}
+.code-legend span:nth-child(2)::before { border-top: 2px solid #20635a; }
+.code-legend span:nth-child(3)::before { border-top: 0.55em solid #e6f2ed; }
+.code-bench figcaption { margin-top: 7px; color: var(--muted); font-size: 0.88rem; }
+.code-bench .table-wrap { margin-top: 14px; }
+.code-bench table { min-width: 660px; }
+@media (max-width: 850px) {
+  .code-example-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .guide-layout :is(a, summary):focus-visible,
 .formulas-main :is(a, summary, input):focus-visible,
 .paper-index :is(a, button, select, summary, input):focus-visible {

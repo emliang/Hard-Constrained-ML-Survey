@@ -11,21 +11,30 @@
       "scope_assumptions": "Unconstrained baseline."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.5790131092071533,
-    "mean_violation": 0.03569615259766579,
-    "feasible_rate": 0.5199999809265137,
+    "max_violation": 1.0922833657438797,
+    "mean_violation": 0.03680363287194074,
+    "feasible_rate": 0.51625,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.010025267489254475,
-      "mae": 0.0707319900393486
+      "mse": 0.010128782357269857,
+      "mae": 0.07030976622596824
     },
-    "train_seconds": 0.08490241691470146,
-    "infer_ms_per_sample": 0.00016968726413324475,
+    "train_seconds": 0.1444430409464985,
+    "infer_ms_per_sample": 0.0002835938357748091,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -41,21 +50,30 @@
       "scope_assumptions": "Inference-only Euclidean projection onto ClippedDisk; predictor trained unconstrained."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1920928955078125e-07,
-    "mean_violation": 1.3411045607369942e-09,
+    "max_violation": 2.220446049250313e-16,
+    "mean_violation": 1.6653345369377347e-18,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.006195406429469585,
-      "mae": 0.05704062804579735
+      "mse": 0.006004192122040364,
+      "mae": 0.055015299887119486
     },
-    "train_seconds": 0.08490241691470146,
-    "infer_ms_per_sample": 0.00023900996893644333,
+    "train_seconds": 0.1444430409464985,
+    "infer_ms_per_sample": 0.00032057228963822126,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -72,21 +90,30 @@
       "scope_assumptions": "Star-shaped / convex ClippedDisk with known interior point; non-orthogonal repair."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1920928955078125e-07,
-    "mean_violation": 4.693865740534875e-09,
+    "max_violation": 2.220446049250313e-16,
+    "mean_violation": 6.938893903907228e-18,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.0067367409355938435,
-      "mae": 0.06158268824219704
+      "mse": 0.006634702670508228,
+      "mae": 0.060096367666454764
     },
-    "train_seconds": 0.08490241691470146,
-    "infer_ms_per_sample": 0.00023395870812237263,
+    "train_seconds": 0.1444430409464985,
+    "infer_ms_per_sample": 0.0003377598477527499,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -102,21 +129,30 @@
       "scope_assumptions": "Differentiable violation measure; no deployment-time feasibility guarantee."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1985325813293457,
-    "mean_violation": 0.003335911314934492,
-    "feasible_rate": 0.8899999856948853,
+    "max_violation": 0.5152997125038854,
+    "mean_violation": 0.004165068469280207,
+    "feasible_rate": 0.89625,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.014662235043942928,
-      "mae": 0.08723916858434677
+      "mse": 0.012672067413356674,
+      "mae": 0.08503644447330458
     },
-    "train_seconds": 0.08385516703128815,
-    "infer_ms_per_sample": 0.00024947861675173044,
+    "train_seconds": 0.15032708388753235,
+    "infer_ms_per_sample": 0.00027312489692121744,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -132,21 +168,30 @@
       "scope_assumptions": "Expectation-level dual update; finite training does not certify pointwise feasibility."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1781275272369385,
-    "mean_violation": 0.0024211211130023003,
-    "feasible_rate": 0.9537500143051147,
+    "max_violation": 0.513017089989706,
+    "mean_violation": 0.003451360114189778,
+    "feasible_rate": 0.9425,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.01441130880266428,
-      "mae": 0.08730662614107132
+      "mse": 0.012875318820701935,
+      "mae": 0.08645982496616388
     },
-    "train_seconds": 0.0855557918548584,
-    "infer_ms_per_sample": 0.00019890634575858712,
+    "train_seconds": 0.14855079189874232,
+    "infer_ms_per_sample": 0.0002852611942216754,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -163,21 +208,30 @@
       "scope_assumptions": "Primal-dual constrained training paired with exact inference-time Euclidean projection."
     },
     "tolerance": 1e-06,
-    "max_violation": 0.0,
-    "mean_violation": 0.0,
+    "max_violation": 2.220446049250313e-16,
+    "mean_violation": 5.551115123125783e-19,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.013426068238914013,
-      "mae": 0.08654557913541794
+      "mse": 0.012365285011574058,
+      "mae": 0.085347365901651
     },
-    "train_seconds": 0.0855557918548584,
-    "infer_ms_per_sample": 0.00022124993847683072,
+    "train_seconds": 0.14855079189874232,
+    "infer_ms_per_sample": 0.0003327088779769838,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -190,24 +244,33 @@
       "required_oracles": [
         "residual"
       ],
-      "scope_assumptions": "Finite (12-step) unrolled residual descent; feasibility depends on convergence within budget."
+      "scope_assumptions": "Returns after 12 residual descent steps even if the check fails. The output is feasible to tolerance only when its returned residual passes."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1920928955078125e-07,
-    "mean_violation": 1.043081288010228e-09,
+    "max_violation": 1.409201566549001e-07,
+    "mean_violation": 3.6303534683979066e-09,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.003106693970039487,
-      "mae": 0.027758793905377388
+      "mse": 0.002852900523631091,
+      "mae": 0.022756940877175655
     },
-    "train_seconds": 0.34250108408741653,
-    "infer_ms_per_sample": 0.0009756762301549315,
-    "oracle_calls_per_sample": 12.0,
+    "train_seconds": 0.4440720409620553,
+    "infer_ms_per_sample": 0.001199166290462017,
+    "oracle_calls_per_sample": 13.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -223,21 +286,30 @@
       "scope_assumptions": "Closed-form exact projection for ClippedDisk."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.1920928955078125e-07,
-    "mean_violation": 2.4586916946844894e-09,
+    "max_violation": 2.220446049250313e-16,
+    "mean_violation": 1.3877787807814458e-18,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.003382207127287984,
-      "mae": 0.028100110590457916
+      "mse": 0.002865827731082249,
+      "mae": 0.022007642640539577
     },
-    "train_seconds": 0.0868720409926027,
-    "infer_ms_per_sample": 0.00021109386580064893,
+    "train_seconds": 0.15038837492465973,
+    "infer_ms_per_sample": 0.00032911484595388174,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "prediction_2d_clipped_disk",
@@ -259,15 +331,24 @@
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "mse": 0.010857227258384228,
-      "mae": 0.07217471301555634
+      "mse": 0.008016235208221588,
+      "mae": 0.06426902341674737
     },
-    "train_seconds": 0.09850666718557477,
-    "infer_ms_per_sample": 0.0002559373388066888,
+    "train_seconds": 0.16607508389279246,
+    "infer_ms_per_sample": 0.0003715624916367233,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   }
 ]

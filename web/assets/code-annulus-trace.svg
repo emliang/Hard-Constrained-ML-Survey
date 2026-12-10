@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 296">
+  <title>Discrete states on the horizontal diameter of an annulus</title>
+  <desc>With final-only projection, states 1, 2 and 3 enter the hole. With every-step projection, all four updated states stay at the inner boundary x1 = 1.</desc>
+  <defs>
+    <circle id="point" r="4"/>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#50534f">
+    <text x="11" y="18">x₁</text>
+    <path fill="#e6f2ed" d="M46 30h288v54H46zM46 192h288v54H46z"/>
+    <path fill="none" stroke="#d6d8d1" d="M46 30h288m-288 54h288m-288 108h288m-288 54h288M46 30v216m72-216v216m72-216v216m72-216v216m72-216v216"/>
+    <path fill="none" stroke="#b6b9b0" d="M46 138h288"/>
+    <g text-anchor="end" dominant-baseline="middle">
+      <text x="35" y="30">2</text><text x="35" y="84">1</text><text x="35" y="138">0</text>
+      <text x="35" y="192">−1</text><text x="35" y="246">−2</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="46" y="265">0</text><text x="118" y="265">1</text><text x="190" y="265">2</text>
+      <text x="262" y="265">3</text><text x="334" y="265">4</text><text x="190" y="287">Euler step</text>
+    </g>
+  </g>
+  <g stroke="#a13d2b" fill="#a13d2b">
+    <path d="m46 57 288 162" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+    <use href="#point" x="118" y="97.5"/><use href="#point" x="190" y="138"/>
+    <use href="#point" x="262" y="178.5"/><use href="#point" x="334" y="219"/>
+  </g>
+  <g stroke="#20635a" fill="#20635a">
+    <path d="m46 57 72 27h216" fill="none" stroke-width="2"/>
+    <use href="#point" x="46" y="57"/><use href="#point" x="118" y="84"/>
+    <use href="#point" x="190" y="84"/><use href="#point" x="262" y="84"/><use href="#point" x="334" y="84"/>
+  </g>
+</svg>

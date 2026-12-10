@@ -1,44 +1,54 @@
-# `hcml` — Minimal PyTorch Primitives for Hard-Constrained ML
+# `hcml`: Minimal PyTorch implementations
 
-Reference implementations and standardized 4-axis benchmarks accompanying the [Hard-Constrained Machine Learning Survey](../README.md).
+Runnable examples accompanying the [Hard-Constrained Machine Learning Survey](../README.md).
 
-## Design Goals
-
-- **Minimal core**: pure PyTorch (`torch >= 2.0`), zero heavy solver dependencies required to import or train.
-- **Orthogonal abstractions**: decouples constraint geometry (`hcml.constraints`), stateless math (`hcml.functional`), prediction/generation mechanisms (`hcml.prediction`, `hcml.generation`), and 4-axis evaluation (`hcml.eval`).
-- **Single-file portability**: modules in `src/hcml/functional/` have no framework hooks and can be copied directly into external PyTorch projects.
-- **Package-ready**: standard `src/` layout with `pyproject.toml`, ready for editable install now or standalone PyPI extraction later.
-
-## Quickstart
+## Examples
 
 ```bash
 cd code
-pip install -e ".[dev]"
-pytest
+python -m pip install -e .
+python examples/prediction_clipped_disk.py
+python examples/generation_annulus.py
 ```
 
-The contract tests and prediction example use float64 inputs on CPU. Affine
-equality projection and residuals compute in float64 and require a device
-that supports it. The projected output retains the input dtype and device.
+- [Prediction: clipped disk](examples/prediction_clipped_disk.py). The two
+  repairs act on the same candidate. Euclidean projection returns the nearest
+  feasible point; radial repair preserves direction from the interior anchor.
+- [Generation: annulus](examples/generation_annulus.py). The two samplers
+  start at the same feasible point and use the same velocity. Final projection
+  constrains the returned sample only. Projecting every update constrains the
+  corrected discrete states. Neither guarantees a target conditional law.
 
-### Prediction example (2D Clipped Disk)
+Both examples and both reference benchmarks use float64 on CPU. Package
+operators generally follow the input dtype and device; casting an input after
+rounding it to float32 does not recover lost precision.
 
-```python
-import torch
-from hcml.constraints import ClippedDisk
-from hcml.prediction import DifferentiableProjectionLayer, GaugeParameterization
-
-K = ClippedDisk(radius=1.0, offset=0.55)
-layer = DifferentiableProjectionLayer(K, backward_mode="exact_autodiff")
-u = torch.randn(32, 2, dtype=torch.float64, requires_grad=True)
-out = layer(u)  # out.y satisfies K.residual(out.y) <= 1e-6
-```
-
-### Run the 2D Benchmarks & Visual Comparison Notebook
+## Reference benchmarks
 
 ```bash
 python benchmarks/bench_prediction_2d.py
 python benchmarks/bench_generation_2d.py
 ```
 
-Primary machine-readable results are written to `results/prediction_2d.json` and `results/generation_2d.json` (with evaluated sample tensors in `results/*_outputs.pt`). Open [notebooks/hcml_2d_visual_comparison.ipynb](notebooks/hcml_2d_visual_comparison.ipynb) to inspect side-by-side 2D feasible-set scatter plots and 4-axis trade-off charts without rerunning training.
+These single-seed toy comparisons are not reproductions of individual papers.
+The feasibility rate is measured on 800 returned outputs at a residual
+tolerance of `1e-6`. Inference timings use one PyTorch intra-op CPU thread,
+three warmups and the median of 15 full batches, normalized to 1,000 outputs.
+There is no training backpropagation; local gradients needed for an inference
+update are included. The JSON records in [results/](results/) record the
+platform and timing protocol.
+
+The [comparison notebook](notebooks/hcml_2d_visual_comparison.ipynb) reads
+the saved JSON and tensor outputs by default, and regenerates the plots without
+retraining.
+
+## Package and tests
+
+The `hcml.constraints` geometry and `hcml.functional` operators are separate
+from the `hcml.prediction` and `hcml.generation` wrappers. Each wrapper
+records which object is feasible and under what assumptions.
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```

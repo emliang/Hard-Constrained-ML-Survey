@@ -2844,6 +2844,7 @@ def build_papers(data: dict) -> str:
           <a id="scenario-start" href="./">Start here</a>
         </nav>
       </div>
+      <p class="small muted" id="starter-selection-note" hidden>Selected to illustrate different ways to enforce this constraint. Reading order, not a ranking.</p>
 
       <div id="full-index-controls" hidden>
         <input type="search" id="search-input" class="search-input" placeholder="Search papers or sections" aria-label="Search papers">
@@ -2963,12 +2964,19 @@ def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label
     rows_html = []
     for r in records:
         spec = r["spec"]
-        util = r["utility_metrics"].get(utility_key, 0.0)
+        util = r["utility_metrics"][utility_key]
         ms_1k = r["infer_ms_per_sample"] * 1000.0
+        method = r["method"].removesuffix(f" ({spec['family']})")
+        basis = spec["guarantee_basis"]
+        guarantee = {
+            "by_construction": "By construction",
+            "solver_tolerance": "Check returned residual",
+            "empirical": "No feasibility guarantee",
+        }.get(basis, basis.replace("_", " ").capitalize())
         rows_html.append(
             "<tr>"
-            f"<td>{esc(r['method'])}</td>"
-            f"<td><code>{esc(spec['guarantee_basis'])}</code></td>"
+            f'<th scope="row">{esc(method)}</th>'
+            f"<td>{esc(guarantee)}</td>"
             f"<td>{r['feasible_rate'] * 100:.1f}%</td>"
             f"<td><code>{r['max_violation']:.2e}</code></td>"
             f"<td>{util:.4f}</td>"
@@ -2977,7 +2985,7 @@ def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label
         )
     return (
         '<div class="table-wrap"><table>'
-        f"<thead><tr><th>Method</th><th>Guarantee basis</th><th>Feasible @ 1e-6</th><th>Max viol.</th><th>{esc(utility_label)}</th><th>Infer (ms/1k)</th></tr></thead>"
+        f"<thead><tr><th>Method</th><th>Feasibility basis</th><th>Observed feasible @ 1e-6</th><th>Max residual</th><th>{esc(utility_label)}</th><th>Inference (ms/1k)</th></tr></thead>"
         f"<tbody>{''.join(rows_html)}</tbody>"
         "</table></div>"
     )
@@ -2985,65 +2993,106 @@ def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label
 
 def build_code(data: dict) -> str:
     last_updated = data["stats"]["last_updated"]
-    gc = data["stats"]["group_counts"]
-    pred_table = _render_bench_table(ROOT / "code" / "results" / "prediction_2d.json", "mse", "Test MSE ↓")
-    gen_table = _render_bench_table(ROOT / "code" / "results" / "generation_2d.json", "sliced_w2", "Sliced W2 ↓")
+    code_dir = ROOT / "code"
+    results = code_dir / "results"
+    pred_table = _render_bench_table(results / "prediction_2d.json", "mse", "Test MSE ↓")
+    gen_table = _render_bench_table(results / "generation_2d.json", "sliced_w2", "Sliced W₂ ↓")
+
+    def example_source(name: str) -> str:
+        return esc((code_dir / "examples" / name).read_text(encoding="utf-8").strip())
 
     body = f"""
-  <main class="wrap">
+  <main class="wrap code-page">
     <section class="page-head">
       <h1>Minimal Implementations (<code>hcml</code>)</h1>
-      <p class="small muted" style="margin:0">Pure-PyTorch primitives, contract tests, and 2D reference benchmarks · Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></p>
+      <p class="small muted">Two runnable PyTorch examples. No training required.</p>
+      <nav class="code-links" aria-label="Code sections">
+        <a href="#prediction">Prediction</a>
+        <a href="#generation">Generation</a>
+        <a href="#setup">Setup</a>
+        <a href="#benchmark-results">Benchmark results</a>
+      </nav>
     </section>
 
-    <section class="section">
-      <div class="prose" style="max-width:86ch">
-        <p class="guide-lead"><code>hcml</code> provides concise, pure-PyTorch reference implementations organized as an installable package under <a href="{REPO_URL}/tree/main/code" target="_blank" rel="noopener noreferrer"><code>code/</code> ↗</a>. Constraint geometry, stateless functional math, enforcement modules, and 4-axis evaluation are decoupled so individual mechanisms can be reused directly or copied into external projects.</p>
-
-        <h2>Quickstart</h2>
-        <pre><code>git clone {REPO_URL}.git
-cd Hard-Constrained-ML-Survey/code
-pip install -e ".[dev]"
-pytest</code></pre>
-
-        <h2>Benchmark 1: 2D Clipped Disk Prediction</h2>
-        <p>Matches Figure 1 (<code>||y||₂ ≤ 1</code> and <code>nᵀy ≤ 0.55</code>). All methods share the same 4→64→64→2 MLP backbone, training budget, and seed (<code>bench_prediction_2d.py</code>).</p>
-        <figure style="margin:18px 0 22px">
-          <div class="fig-canvas"><img src="../assets/benchmarks/prediction_2d_comparison.png?v={asset_ver(ROOT / 'code' / 'results' / 'prediction_2d_comparison.png')}" alt="2D Clipped Disk prediction comparison across nine hard-constrained ML methods."></div>
-          <figcaption><strong>Visual comparison (Prediction, 9 methods).</strong> Mineral green points satisfy the constraint within <code>1e-6</code>; terracotta crosses violate either the disk or halfspace bound. Reproduced in <a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb" target="_blank" rel="noopener noreferrer">hcml_2d_visual_comparison.ipynb ↗</a>.</figcaption>
-        </figure>
-        {pred_table}
-
-        <h2>Benchmark 2: 2D Annulus Ring Generation</h2>
-        <p>Matches Figure 2 (nonconvex ring <code>1 ≤ ||x||₂ ≤ 2</code> with a bimodal curved target). All methods share the same 2→64→64→2 Flow Matching velocity backbone and 35 Euler steps (<code>bench_generation_2d.py</code>).</p>
-        <figure style="margin:18px 0 22px">
-          <div class="fig-canvas"><img src="../assets/benchmarks/generation_2d_comparison.png?v={asset_ver(ROOT / 'code' / 'results' / 'generation_2d_comparison.png')}" alt="2D Annulus Ring generation comparison across eight constrained Flow Matching methods."></div>
-          <figcaption><strong>Visual comparison (Generation, 8 methods).</strong> Empirical methods and derivative-free SMC search trade off feasibility against distribution fidelity; Reflected, Polar Parameterization, Projected, and Hybrid flows preserve 100% feasibility.</figcaption>
-        </figure>
-        {gen_table}
-
-        <h2>Package Architecture &amp; Contract Tests</h2>
-        <ul>
-          <li><code>hcml.constraints</code> — batch-first <code>ConstraintSet</code> sets (<code>Box</code>, <code>Ball</code>, <code>Simplex</code>, <code>Halfspace</code>, <code>AffineEquality</code>, <code>BudgetSimplex</code>, <code>ClippedDisk</code>, <code>Annulus</code>) with optional oracle protocols (<code>project</code>, <code>reflect</code>, <code>boundary_distance</code>).</li>
-          <li><code>hcml.functional</code> — stateless single-file PyTorch operators (projection, Dykstra, NaN-safe radial gauge maps, linear equality completion).</li>
-          <li><code>hcml.prediction</code> &amp; <code>hcml.generation</code> — thin <code>nn.Module</code> / sampler wrappers carrying explicit <code>GuaranteeSpec</code> and <code>backward_mode</code> declarations.</li>
-          <li><code>tests/</code> — 34 <code>pytest</code> contract checks covering out-of-distribution feasibility, finite gradients at boundary and origin points, unrolled repair, SMC search, and non-backpropagating post-hoc repair.</li>
-        </ul>
-
-        <div class="guide-related">
-          <a href="../formulas/">Core mechanism formulas →</a> &nbsp;·&nbsp;
-          <a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb" target="_blank" rel="noopener noreferrer">Open visual comparison notebook ↗</a> &nbsp;·&nbsp;
-          <a href="{REPO_URL}/tree/main/code" target="_blank" rel="noopener noreferrer">Browse <code>code/</code> on GitHub ↗</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=prediction">Prediction papers ({gc.get('prediction', 0)}) →</a> &nbsp;·&nbsp;
-          <a href="../papers/?group=generation">Generation papers ({gc.get('generation', 0)}) →</a>
+    <section class="code-section" id="prediction" aria-labelledby="code-prediction-heading">
+      <h2 id="code-prediction-heading">Prediction: clipped disk</h2>
+      <p class="code-lead">Repair the same prediction <strong>(1.5, 0.4)</strong> into the unit disk clipped by <var>n</var>ᵀ<var>y</var> ≤ 0.55, with <var>n</var> = (1, 1)/√2.</p>
+      <div class="code-example-grid">
+        <div>
+          <pre class="code-snippet" aria-label="Clipped disk prediction example"><code>{example_source("prediction_clipped_disk.py")}</code></pre>
+          <a class="small" href="../assets/examples/prediction_clipped_disk.py" download>Download Python example ↓</a>
+        </div>
+        <div class="code-outcome">
+          <table class="code-result">
+            <caption>Returned coordinates (rounded)</caption>
+            <thead><tr><th scope="col">Repair</th><th scope="col">Output</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nearest point</th><td>(0.939, −0.161)</td></tr>
+              <tr><th scope="row">Along the ray</th><td>(0.614, 0.164)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Guarantee.</strong> Both return feasible predictions with the exact projection or ray limit used here. Both residuals are below 10⁻¹². Only Euclidean projection minimizes distance to the input; radial repair preserves direction from the origin.</p>
+          <ul class="code-equations">
+            <li><var>y</var> = Π<sub>K</sub>(<var>u</var>) · <a href="../formulas/#formula-ellipsoid-projection">Nearest-point formula on an ellipsoid</a></li>
+            <li><var>y</var> = <var>p</var> + min(<var>t</var>, <var>R</var>)<var>d</var> · <a href="../formulas/#formula-rayen">Radial clamp formula</a></li>
+          </ul>
         </div>
       </div>
+    </section>
+
+    <section class="code-section" id="generation" aria-labelledby="code-generation-heading">
+      <h2 id="code-generation-heading">Generation: annulus</h2>
+      <p class="code-lead">Start at <strong>(1.5, 0)</strong> in the ring 1 ≤ ‖<var>x</var>‖₂ ≤ 2. Use the same velocity and four Euler steps; change when projection is applied.</p>
+      <div class="code-example-grid">
+        <div>
+          <pre class="code-snippet" aria-label="Annulus generation example"><code>{example_source("generation_annulus.py")}</code></pre>
+          <a class="small" href="../assets/examples/generation_annulus.py" download>Download Python example ↓</a>
+        </div>
+        <div class="code-outcome">
+          <figure class="code-trace">
+            <img src="../assets/code-annulus-trace.svg" width="368" height="296" alt="Final-only states: 1.5, 0.75, 0, minus 0.75, minus 1.5. Every-step states: 1.5, 1, 1, 1, 1.">
+            <figcaption class="code-legend"><span>Final only</span><span>Every step</span><span>Feasible band</span></figcaption>
+          </figure>
+          <p><strong>Guarantee.</strong> With an exact projector, <a href="../formulas/#formula-final-output-projection">final projection</a> makes only the returned sample feasible. <a href="../formulas/#formula-state-projection">Every-step projection</a> makes each corrected grid state feasible, not the uncorrected proposals. Neither guarantees the target conditional law.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="code-section" id="setup" aria-labelledby="code-setup-heading">
+      <h2 id="code-setup-heading">Setup</h2>
+      <pre class="code-snippet"><code>git clone {REPO_URL}.git
+cd Hard-Constrained-ML-Survey/code
+python -m pip install -e .
+python examples/prediction_clipped_disk.py
+python examples/generation_annulus.py</code></pre>
+      <p class="small"><a href="{REPO_URL}/tree/main/code">Package source and tests ↗</a></p>
+    </section>
+
+    <section class="code-section code-bench" id="benchmark-results" aria-labelledby="code-benchmark-heading">
+      <h2 id="code-benchmark-heading">Benchmark results</h2>
+      <p class="code-lead">These are single-seed toy comparisons, not paper reproductions or a ranking. Feasibility rates measure returned outputs at a residual tolerance of 10⁻⁶, not guarantees.</p>
+      <p class="small muted">CPU float64, seed 42, batch of 800. Inference reports the median of 15 timed batches after 3 warmups, normalized per 1,000 outputs. One PyTorch intra-op thread; no training backpropagation during timing.</p>
+      <p><a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb">Open the comparison notebook ↗</a></p>
+
+      <h3>Prediction · 9 pipelines</h3>
+      <figure>
+        <div class="fig-canvas"><img loading="lazy" src="../assets/benchmarks/prediction_2d_comparison.png?v={asset_ver(results / 'prediction_2d_comparison.png')}" alt="Test predictions across nine clipped-disk pipelines."></div>
+        <figcaption>Green points pass the residual check; crosses fail it. Finite unrolled repair can return an infeasible prediction.</figcaption>
+      </figure>
+      {pred_table}
+
+      <h3>Generation · 8 pipelines</h3>
+      <figure>
+        <div class="fig-canvas"><img loading="lazy" src="../assets/benchmarks/generation_2d_comparison.png?v={asset_ver(results / 'generation_2d_comparison.png')}" alt="Final samples across eight annulus flow-matching pipelines."></div>
+        <figcaption>The plots show final samples only. Projection, reflection, and polar decoding cover different states; empirical distribution distance is reported separately.</figcaption>
+      </figure>
+      {gen_table}
     </section>
   </main>
 """
     return page_shell(
         title="Code",
-        description="hcml: minimal pure-PyTorch primitives, contract tests, and 2D reference benchmarks for hard-constrained machine learning.",
+        description="Runnable PyTorch examples of constrained prediction on a clipped disk and constrained generation in an annulus, with reference benchmarks.",
         active="code",
         depth=1,
         last_updated=last_updated,
@@ -3082,6 +3131,11 @@ def main() -> None:
         bench_dst.mkdir(parents=True, exist_ok=True)
         for png in bench_src.glob("*.png"):
             shutil.copy2(png, bench_dst / png.name)
+
+    examples_dst = ASSETS_DST / "examples"
+    examples_dst.mkdir(parents=True, exist_ok=True)
+    for source in (ROOT / "code" / "examples").glob("*.py"):
+        shutil.copy2(source, examples_dst / source.name)
 
     pages: dict[pathlib.Path, str] = {
         SITE_DIR / "index.html": build_home(data),

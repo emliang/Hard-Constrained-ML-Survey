@@ -477,8 +477,9 @@ def load_constraint_scenarios(papers: list[dict]) -> tuple[list[dict], list[str]
             continue
         seen_papers: set[str] = set()
         for pick in picks:
-            if not isinstance(pick, dict) or set(pick) != {"id", "section", "note"}:
-                errors.append(f"{where}: each pick needs id, section, and note")
+            fields = {"id", "section", "note"}
+            if not isinstance(pick, dict) or not fields <= pick.keys() <= fields | {"role"}:
+                errors.append(f"{where}: each pick needs id, section, note, and optional role")
                 continue
             paper_id, section, note = pick["id"], pick["section"], pick["note"]
             if not isinstance(paper_id, str) or id_counts[paper_id] != 1:
@@ -491,6 +492,8 @@ def load_constraint_scenarios(papers: list[dict]) -> tuple[list[dict], list[str]
                 errors.append(f"{where}: {paper_id} is not indexed in section {section!r}")
             if not isinstance(note, str) or not note.strip():
                 errors.append(f"{where}: {paper_id} needs a short note explaining the fit")
+            if "role" in pick and pick["role"] not in ("prediction", "generation"):
+                errors.append(f"{where}: {paper_id} role must be prediction or generation")
     return scenarios, errors
 
 
@@ -557,7 +560,11 @@ def attach_constraint_matches(papers: list[dict], scenarios: list[dict], taxonom
     for scenario in scenarios:
         matches = {(m["id"], m["role"]) for m in scenario["matches"]}
         for pick in scenario["papers"]:
-            role = role_by_section[pick["section"]]
+            section_group = role_by_section[pick["section"]]
+            role = pick.get("role", section_group)
+            if role not in roles or (section_group != "applications" and role != section_group):
+                errors.append(f"{source}: {scenario['id']} starter {pick['id']} has no valid display role")
+                continue
             if (pick["id"], role) not in matches:
                 errors.append(f"{source}: {scenario['id']} starter {pick['id']} must also be a reviewed match for its role")
 

@@ -54,7 +54,7 @@ class PrimalDualLoss(nn.Module):
         super().__init__()
         self.dual_lr = float(dual_lr)
         self.rho = float(rho)
-        self.register_buffer("lam", torch.tensor(float(init_lambda)))
+        self.register_buffer("lam", torch.tensor(float(init_lambda), dtype=torch.float64))
 
     def forward(
         self,
@@ -65,7 +65,7 @@ class PrimalDualLoss(nn.Module):
     ) -> tuple[torch.Tensor, torch.Tensor]:
         res = constraint.residual(y_pred, x)
         mean_res = res.mean()
-        loss = task_loss + self.lam * mean_res + 0.5 * self.rho * (res * res).mean()
+        loss = task_loss + self.lam.to(mean_res) * mean_res + 0.5 * self.rho * (res * res).mean()
         return loss, mean_res.detach()
 
     @torch.no_grad()

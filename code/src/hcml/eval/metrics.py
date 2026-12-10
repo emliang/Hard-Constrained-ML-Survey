@@ -19,7 +19,7 @@ def constraint_metrics(
     return {
         "max_violation": float(res.max().item()),
         "mean_violation": float(res.mean().item()),
-        "feasible_rate": float((res <= tol).to(torch.float32).mean().item()),
+        "feasible_rate": (res <= tol).sum().item() / res.numel(),
     }
 
 

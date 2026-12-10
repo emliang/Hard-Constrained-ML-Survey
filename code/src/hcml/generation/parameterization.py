@@ -11,10 +11,11 @@ from ..spec import GuaranteeSpec
 
 
 class AnnulusPolarMap:
-    """Bijective smooth map between unconstrained R^2 latent z and the open Annulus in R^2.
+    """Polar decoder from R^2 into the annulus; not a global bijection.
 
     Encodes x = (r cos theta, r sin theta) -> z = (logit((r - r_in)/(r_out - r_in)), theta)
-    and decodes any z in R^2 strictly into K = {r_in <= ||x||_2 <= r_out} by construction.
+    (with a clamped radial fraction). The decoder is periodic in theta and returns
+    feasible radii in [r_in, r_out], up to floating-point error.
     """
 
     def __init__(self, annulus: Annulus, eps: float = 1e-4) -> None:
@@ -49,7 +50,10 @@ class ReparamFlowSampler:
             family="3.3.3",
             guarantee_basis="by_construction",
             required_oracles=("decode_map",),
-            scope_assumptions=scope or "Smooth map from unconstrained latent space into feasible set K.",
+            scope_assumptions=scope or (
+                "The supplied decoder must map the latent space into K. "
+                "This guarantees the decoded output's feasibility, not its law."
+            ),
         )
 
     @torch.no_grad()

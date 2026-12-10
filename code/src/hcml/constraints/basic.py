@@ -18,8 +18,8 @@ class BoxConstraint(ConstraintSet):
     """Axis-aligned box {y in R^d : low <= y <= high}."""
 
     def __init__(self, low: torch.Tensor | list[float], high: torch.Tensor | list[float]) -> None:
-        self._low = torch.as_tensor(low, dtype=torch.float32)
-        self._high = torch.as_tensor(high, dtype=torch.float32)
+        self._low = torch.as_tensor(low, dtype=torch.float64)
+        self._high = torch.as_tensor(high, dtype=torch.float64)
         if self._low.shape != self._high.shape or self._low.ndim != 1:
             raise ValueError("low and high must be 1D tensors of matching shape.")
         if bool((self._low >= self._high).any()):
@@ -72,7 +72,10 @@ class BallConstraint(ConstraintSet):
             raise ValueError("radius must be strictly positive.")
         self.dim = dim
         self.radius = float(radius)
-        self._center = torch.zeros(dim) if center is None else torch.as_tensor(center, dtype=torch.float32)
+        self._center = (
+            torch.zeros(dim, dtype=torch.float64)
+            if center is None else torch.as_tensor(center, dtype=torch.float64)
+        )
 
     def residual(self, y: torch.Tensor, x: torch.Tensor | None = None) -> torch.Tensor:
         c = self._center.to(dtype=y.dtype, device=y.device)
@@ -125,7 +128,7 @@ class HalfspaceConstraint(ConstraintSet):
     """Closed halfspace {y in R^d : normal^T y <= rhs}."""
 
     def __init__(self, normal: list[float] | torch.Tensor, rhs: float) -> None:
-        n = torch.as_tensor(normal, dtype=torch.float32)
+        n = torch.as_tensor(normal, dtype=torch.float64)
         norm = torch.linalg.norm(n)
         if float(norm) <= 1e-12:
             raise ValueError("normal must be nonzero.")

@@ -52,6 +52,7 @@ class GuidedFlowSampler:
             scope_assumptions="Differentiable residual guidance; steers trajectories without guaranteeing exact feasibility.",
         )
 
+    @torch.no_grad()
     def sample(
         self,
         drift_fn: Callable[[torch.Tensor, torch.Tensor], torch.Tensor],
@@ -62,14 +63,14 @@ class GuidedFlowSampler:
         for k in range(self.steps):
             t_val = k * dt
             t = torch.full(x.shape[:-1] + (1,), t_val, dtype=x.dtype, device=x.device)
-            x_req = x.detach().requires_grad_(True)
-            v = drift_fn(x_req, t)
-            x1_hat = x_req + (1.0 - t_val) * v
-            res = self.constraint.residual(x1_hat)
-            energy = (res * res).sum()
-            (grad,) = torch.autograd.grad(energy, x_req)
-            with torch.no_grad():
-                x = x + dt * (v.detach() - self.guidance_scale * grad)
+            with torch.enable_grad():
+                x_req = x.detach().requires_grad_(True)
+                v = drift_fn(x_req, t)
+                x1_hat = x_req + (1.0 - t_val) * v
+                res = self.constraint.residual(x1_hat)
+                energy = (res * res).sum()
+                (grad,) = torch.autograd.grad(energy, x_req)
+            x = x + dt * (v.detach() - self.guidance_scale * grad)
         return x.detach(), self.steps
 
 
@@ -91,7 +92,12 @@ class ProjectedFlowSampler:
             family="3.3.4.2",
             guarantee_basis="by_construction",
             required_oracles=("project",),
-            scope_assumptions=f"Exact projection onto {type(constraint).__name__} applied during sampling and at termination.",
+            scope_assumptions=(
+                f"With exact projection onto {type(constraint).__name__}, the final state and "
+                f"states after every {self.project_every} Euler step(s) are feasible. "
+                "The initial state must already be feasible to include it; "
+                "neither unprojected proposals nor the conditional law are guaranteed."
+            ),
         )
 
     @torch.no_grad()
@@ -139,9 +145,12 @@ class SMCSearchFlowSampler:
         self.spec = GuaranteeSpec(
             name="SMC Particle Search Flow",
             family="3.3.4.4",
-            guarantee_basis="probabilistic",
+            guarantee_basis="empirical",
             required_oracles=("residual",),
-            scope_assumptions=f"Derivative-free SMC search ({self.num_particles} particles/sample); boosts feasibility without hard guarantee.",
+            scope_assumptions=(
+                f"Returns the least-violating of {self.num_particles} particles per sample. "
+                "No per-sample guarantee or lower bound on feasibility probability."
+            ),
         )
 
     @torch.no_grad()
@@ -198,8 +207,12 @@ class FinalProjectionFlowSampler:
             name=name,
             family="3.4",
             guarantee_basis="by_construction",
-            required_oracles=("residual", "project"),
-            scope_assumptions=f"Combines constraint-aware flow training with one exact terminal projection onto {type(constraint).__name__}.",
+            required_oracles=("project",),
+            scope_assumptions=(
+                f"Exact projection onto {type(constraint).__name__} enforces only the returned "
+                "sample's feasibility, independent of training. Intermediate states and the "
+                "conditional law are not guaranteed."
+            ),
         )
 
     @torch.no_grad()

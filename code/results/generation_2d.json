@@ -11,21 +11,30 @@
       "scope_assumptions": "Unconstrained baseline; no constraint enforcement."
     },
     "tolerance": 1e-06,
-    "max_violation": 0.8448929786682129,
-    "mean_violation": 0.023969199508428574,
-    "feasible_rate": 0.8337500095367432,
+    "max_violation": 0.6740598946524884,
+    "mean_violation": 0.025061500994976952,
+    "feasible_rate": 0.84375,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.22502420842647552,
-      "angular_std": 1.4846675395965576
+      "sliced_w2": 0.14680183052994214,
+      "angular_std": 1.6041285698119634
     },
-    "train_seconds": 0.1383402079809457,
-    "infer_ms_per_sample": 0.00668833265081048,
+    "train_seconds": 0.16195058287121356,
+    "infer_ms_per_sample": 0.010214427602477372,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -41,21 +50,30 @@
       "scope_assumptions": "Encourages feasible endpoints during training; no sample-wise deployment guarantee."
     },
     "tolerance": 1e-06,
-    "max_violation": 1.227003812789917,
-    "mean_violation": 0.03273886814713478,
-    "feasible_rate": 0.8487499952316284,
+    "max_violation": 0.8690589326870506,
+    "mean_violation": 0.02585897126037081,
+    "feasible_rate": 0.85625,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.2470516711473465,
-      "angular_std": 1.3713593482971191
+      "sliced_w2": 0.1119527204162449,
+      "angular_std": 1.4593830549185878
     },
-    "train_seconds": 0.13873962499201298,
-    "infer_ms_per_sample": 0.0064233323791995645,
+    "train_seconds": 0.17293054121546447,
+    "infer_ms_per_sample": 0.010242968855891377,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -68,7 +86,7 @@
       "required_oracles": [
         "reflect"
       ],
-      "scope_assumptions": "Closed domain Annulus with exact reflection operator at each discrete step."
+      "scope_assumptions": "The Annulus reflection oracle must map into the domain. This enforces the reflected initial state and discrete iterates, not the segments between them or an exact reflected-process law."
     },
     "tolerance": 1e-06,
     "max_violation": 0.0,
@@ -76,16 +94,25 @@
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.09014841169118881,
-      "angular_std": 1.568055272102356
+      "sliced_w2": 0.1903289091447963,
+      "angular_std": 1.5322051928482758
     },
-    "train_seconds": 0.1257814581040293,
-    "infer_ms_per_sample": 0.007616718648932874,
+    "train_seconds": 0.15836308291181922,
+    "infer_ms_per_sample": 0.011263958876952529,
     "oracle_calls_per_sample": 36.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -98,7 +125,7 @@
       "required_oracles": [
         "decode_map"
       ],
-      "scope_assumptions": "Smooth polar-logit bijection onto 2D Annulus."
+      "scope_assumptions": "The polar decoder returns a feasible endpoint; periodic angle makes it many-to-one. The decoded law is not guaranteed."
     },
     "tolerance": 1e-06,
     "max_violation": 0.0,
@@ -106,16 +133,25 @@
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.278970330953598,
-      "angular_std": 1.472243309020996
+      "sliced_w2": 0.15631502531171013,
+      "angular_std": 1.5141158297514443
     },
-    "train_seconds": 0.11945654102601111,
-    "infer_ms_per_sample": 0.006714634946547449,
+    "train_seconds": 0.15301404194906354,
+    "infer_ms_per_sample": 0.010177291405852884,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -131,21 +167,30 @@
       "scope_assumptions": "Differentiable residual guidance; steers trajectories without guaranteeing exact feasibility."
     },
     "tolerance": 1e-06,
-    "max_violation": 0.1573469638824463,
-    "mean_violation": 0.003494171192869544,
-    "feasible_rate": 0.9262499809265137,
+    "max_violation": 0.12286231235550238,
+    "mean_violation": 0.0020422235776270314,
+    "feasible_rate": 0.94875,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.25099384784698486,
-      "angular_std": 1.4884861707687378
+      "sliced_w2": 0.36347491626767825,
+      "angular_std": 1.5705501850565866
     },
-    "train_seconds": 0.1383402079809457,
-    "infer_ms_per_sample": 0.022696041269227862,
+    "train_seconds": 0.16195058287121356,
+    "infer_ms_per_sample": 0.025215103523805737,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -158,24 +203,33 @@
       "required_oracles": [
         "project"
       ],
-      "scope_assumptions": "Exact projection onto Annulus applied during sampling and at termination."
+      "scope_assumptions": "With exact projection onto Annulus, the final state and states after every 1 Euler step(s) are feasible. The initial state must already be feasible to include it; neither unprojected proposals nor the conditional law are guaranteed."
     },
     "tolerance": 1e-06,
-    "max_violation": 0.0,
-    "mean_violation": 0.0,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 5.551115123125783e-19,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.19028107821941376,
-      "angular_std": 1.581622838973999
+      "sliced_w2": 0.1998336720024295,
+      "angular_std": 1.6960420985100477
     },
-    "train_seconds": 0.1383402079809457,
-    "infer_ms_per_sample": 0.007250937633216381,
+    "train_seconds": 0.16195058287121356,
+    "infer_ms_per_sample": 0.011241666215937585,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -183,29 +237,38 @@
     "spec": {
       "name": "SMC Particle Search Flow",
       "family": "3.3.4.4",
-      "guarantee_basis": "probabilistic",
+      "guarantee_basis": "empirical",
       "backward_mode": null,
       "required_oracles": [
         "residual"
       ],
-      "scope_assumptions": "Derivative-free SMC search (6 particles/sample); boosts feasibility without hard guarantee."
+      "scope_assumptions": "Returns the least-violating of 6 particles per sample. No per-sample guarantee or lower bound on feasibility probability."
     },
     "tolerance": 1e-06,
-    "max_violation": 0.5013597011566162,
-    "mean_violation": 0.007881245575845242,
-    "feasible_rate": 0.9237499833106995,
+    "max_violation": 0.3601318014818,
+    "mean_violation": 0.0051074013881949034,
+    "feasible_rate": 0.94625,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.11439303308725357,
-      "angular_std": 1.4902608394622803
+      "sliced_w2": 0.23530734589564412,
+      "angular_std": 1.5754375513242591
     },
-    "train_seconds": 0.1383402079809457,
-    "infer_ms_per_sample": 0.017292760021518916,
+    "train_seconds": 0.16195058287121356,
+    "infer_ms_per_sample": 0.09041427110787481,
     "oracle_calls_per_sample": 30.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   },
   {
     "benchmark": "generation_2d_annulus",
@@ -216,26 +279,34 @@
       "guarantee_basis": "by_construction",
       "backward_mode": null,
       "required_oracles": [
-        "residual",
         "project"
       ],
-      "scope_assumptions": "Combines constraint-aware flow training with one exact terminal projection onto Annulus."
+      "scope_assumptions": "Exact projection onto Annulus enforces only the returned sample's feasibility, independent of training. Intermediate states and the conditional law are not guaranteed."
     },
     "tolerance": 1e-06,
-    "max_violation": 2.384185791015625e-07,
-    "mean_violation": 4.4703482582342247e-10,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 2.0816681711721684e-18,
     "feasible_rate": 1.0,
     "solver_failure_rate": 0.0,
     "utility_metrics": {
-      "sliced_w2": 0.23611889779567719,
-      "angular_std": 1.3713593482971191
+      "sliced_w2": 0.09253581509519591,
+      "angular_std": 1.4593830549185878
     },
-    "train_seconds": 0.13873962499201298,
-    "infer_ms_per_sample": 0.006503229960799217,
+    "train_seconds": 0.17293054121546447,
+    "infer_ms_per_sample": 0.012046613555867225,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
-    "extra": {}
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
   }
 ]

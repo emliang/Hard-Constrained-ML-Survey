@@ -38,7 +38,7 @@ class ConvexCombinationLayer(nn.Module):
 
     def __init__(self, vertices: torch.Tensor) -> None:
         super().__init__()
-        verts = torch.as_tensor(vertices, dtype=torch.float32)
+        verts = torch.as_tensor(vertices, dtype=torch.float64)
         if verts.ndim != 2:
             raise ValueError("vertices must have shape (num_vertices, dim).")
         self.register_buffer("vertices", verts)

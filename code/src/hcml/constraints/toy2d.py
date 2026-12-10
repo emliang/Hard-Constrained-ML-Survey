@@ -31,7 +31,7 @@ class BudgetSimplex(ConstraintSet):
         val = self.budget / (self.dim + 1.0)
         if ref is not None:
             return torch.full((self.dim,), val, dtype=ref.dtype, device=ref.device)
-        return torch.full((self.dim,), val, dtype=torch.float32)
+        return torch.full((self.dim,), val, dtype=torch.float64)
 
     def boundary_distance(self, u: torch.Tensor, x: torch.Tensor | None = None) -> torch.Tensor:
         c = self.interior_point(ref=u)
@@ -65,11 +65,11 @@ class ClippedDisk(ConstraintSet):
         self.dim = 2
         self.radius = float(radius)
         self.offset = float(offset)
-        n = torch.tensor(normal, dtype=torch.float32)
+        n = torch.tensor(normal, dtype=torch.float64)
         n = n / torch.linalg.norm(n)
         self._normal = n
         # Unit tangent orthogonal to normal in R^2
-        self._tangent = torch.tensor([-n[1].item(), n[0].item()], dtype=torch.float32)
+        self._tangent = torch.stack((-n[1], n[0]))
         self._half_chord = math.sqrt(self.radius * self.radius - self.offset * self.offset)
 
     def residual(self, y: torch.Tensor, x: torch.Tensor | None = None) -> torch.Tensor:
@@ -97,7 +97,7 @@ class ClippedDisk(ConstraintSet):
     def interior_point(self, x: torch.Tensor | None = None, *, ref: torch.Tensor | None = None) -> torch.Tensor:
         if ref is not None:
             return torch.zeros(2, dtype=ref.dtype, device=ref.device)
-        return torch.zeros(2, dtype=torch.float32)
+        return torch.zeros(2, dtype=torch.float64)
 
     def boundary_distance(self, u: torch.Tensor, x: torch.Tensor | None = None) -> torch.Tensor:
         n = self._normal.to(dtype=u.dtype, device=u.device)

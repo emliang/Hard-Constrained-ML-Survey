@@ -86,6 +86,15 @@ def test_equality_completion_exact_and_differentiable():
     assert u_free.grad is not None and bool(torch.isfinite(u_free.grad).all())
 
 
+def test_equality_completion_keeps_float64_coefficients():
+    A_free = torch.zeros((1, 1), dtype=torch.float64)
+    A_dep = torch.ones((1, 1), dtype=torch.float64)
+    b = torch.tensor([1.0 + 2.0**-25], dtype=torch.float64)
+    layer = EqualityCompletionLayer(A_free, A_dep, b)
+    y = layer(torch.zeros_like(A_free)).y
+    torch.testing.assert_close(y[:, 1], b, atol=0, rtol=0)
+
+
 def test_convex_combination_stays_in_simplex():
     verts = torch.tensor([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], dtype=torch.float64)
     layer = ConvexCombinationLayer(verts)
@@ -102,7 +111,7 @@ def test_training_losses_and_dual_step():
     y = torch.tensor([[2.0, 2.0]], dtype=torch.float64, requires_grad=True)
     task = (y ** 2).mean()
     sp = SoftPenaltyLoss(weight=10.0)
-    assert float(sp(y, task, c)) > float(task)
+    assert float(sp(y, task, c).detach()) > float(task.detach())
 
     pd = PrimalDualLoss(dual_lr=0.5, rho=2.0, init_lambda=1.0)
     loss, mean_v = pd(y, task, c)
@@ -126,6 +135,14 @@ def test_unrolled_repair_layer_reduces_violation_and_backpropagates():
     with torch.no_grad():
         out_inf = layer(u.detach())
         assert float(c.residual(out_inf.y).max()) < 1e-3
+
+
+def test_unrolled_repair_can_return_before_feasibility():
+    c = ClippedDisk()
+    layer = UnrolledRepairLayer(c, steps=1, step_size=0.1, tol=1e-6)
+    out = layer(torch.tensor([[2.5, 2.5]], dtype=torch.float64))
+    assert not out.converged
+    assert c.residual(out.y).item() > layer.tol
 
 
 @pytest.mark.parametrize(

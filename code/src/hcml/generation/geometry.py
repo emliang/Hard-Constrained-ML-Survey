@@ -11,7 +11,7 @@ from ..spec import GuaranteeSpec
 
 
 class ReflectedFlowSampler:
-    """Section 3.3.2.1: Euler flow integration with exact boundary reflection at every step."""
+    """Section 3.3.2.1: Euler proposals folded back into the domain by a reflection oracle."""
 
     def __init__(self, constraint: ConstraintSet, steps: int = 40) -> None:
         require_oracle(constraint, SupportsReflection, type(self).__name__)
@@ -22,7 +22,11 @@ class ReflectedFlowSampler:
             family="3.3.2.1",
             guarantee_basis="by_construction",
             required_oracles=("reflect",),
-            scope_assumptions=f"Closed domain {type(constraint).__name__} with exact reflection operator at each discrete step.",
+            scope_assumptions=(
+                f"The {type(constraint).__name__} reflection oracle must map into the domain. "
+                "This enforces the reflected initial state and discrete iterates, "
+                "not the segments between them or an exact reflected-process law."
+            ),
         )
 
     @torch.no_grad()

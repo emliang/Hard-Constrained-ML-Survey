@@ -47,9 +47,9 @@ class EqualityCompletionLayer(nn.Module):
 
     def __init__(self, A_free: torch.Tensor, A_dep: torch.Tensor, b: torch.Tensor) -> None:
         super().__init__()
-        self.register_buffer("A_free", torch.as_tensor(A_free, dtype=torch.float32))
-        self.register_buffer("A_dep", torch.as_tensor(A_dep, dtype=torch.float32))
-        self.register_buffer("b", torch.as_tensor(b, dtype=torch.float32))
+        self.register_buffer("A_free", torch.as_tensor(A_free, dtype=torch.float64))
+        self.register_buffer("A_dep", torch.as_tensor(A_dep, dtype=torch.float64))
+        self.register_buffer("b", torch.as_tensor(b, dtype=torch.float64))
         self.spec = GuaranteeSpec(
             name="Linear Equality Completion Layer",
             family="2.2.2",
@@ -89,7 +89,10 @@ class UnrolledRepairLayer(nn.Module):
             guarantee_basis="solver_tolerance",
             backward_mode="unrolled",
             required_oracles=("residual",),
-            scope_assumptions=f"Finite ({self.steps}-step) unrolled residual descent; feasibility depends on convergence within budget.",
+            scope_assumptions=(
+                f"Returns after {self.steps} residual descent steps even if the check fails. "
+                "The output is feasible to tolerance only when its returned residual passes."
+            ),
         )
 
     def forward(self, u: torch.Tensor, x: torch.Tensor | None = None) -> EnforcerOutput:

@@ -31,6 +31,7 @@
     scenarioViews: document.getElementById("scenario-views"),
     scenarioMatches: document.getElementById("scenario-matches"),
     scenarioStart: document.getElementById("scenario-start"),
+    starterNote: document.getElementById("starter-selection-note"),
     constraintCoverage: document.getElementById("constraint-coverage"),
     scenarioGroupLinks: document.getElementById("scenario-group-links"),
     viewAll: document.getElementById("view-all-papers"),
@@ -234,7 +235,7 @@
           ...byId.get(pick.id),
           sections: [section.name],
           section_codes: [section.code],
-          scenarioRole: section.group,
+          scenarioRole: pick.role ?? section.group,
           scenarioNote: pick.note,
         };
       });
@@ -351,6 +352,7 @@
     els.viewByConstraint.setAttribute("aria-current", isScenario ? "page" : "false");
     els.constraintPicker.hidden = !isScenario;
     els.scenarioHeader.hidden = !isScenario;
+    els.starterNote.hidden = !isStart;
     els.constraintCoverage.hidden = !isScenario || isStart || !incomplete;
     els.scenarioGroupLinks.hidden = groups.length < 2;
     els.scenarioGroupLinks.innerHTML = groups.length < 2 ? "" :
