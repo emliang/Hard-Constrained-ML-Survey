@@ -28,4 +28,7 @@ jobs:
           pip install -e "./code[dev]"
 
       - name: Run contract tests
-        run: pytest code/tests -v
+        run: python -m pytest code/tests -v --ignore=code/tests/test_web_examples.py
+
+      - name: Run website examples and verify their outputs
+        run: python -m pytest code/tests/test_web_examples.py -v

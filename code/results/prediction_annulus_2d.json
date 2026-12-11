@@ -1,0 +1,295 @@
+[
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Unconstrained MLP",
+    "spec": {
+      "name": "Unconstrained MLP",
+      "family": "baseline",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1792745437638668,
+    "mean_violation": 0.08142143679201802,
+    "feasible_rate": 0.7175,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.030340781258586958,
+      "mae": 0.10360788974290402
+    },
+    "train_seconds": 0.1567176659591496,
+    "infer_ms_per_sample": 0.0002980197314172983,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Post-Hoc Projection (2.4.2)",
+    "spec": {
+      "name": "Post-Hoc Projection",
+      "family": "2.4.2",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Inference-only Euclidean projection onto Annulus; predictor trained unconstrained."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 2.220446049250313e-16,
+    "mean_violation": 6.522560269672794e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.01567477148594866,
+      "mae": 0.07143275587272231
+    },
+    "train_seconds": 0.1567176659591496,
+    "infer_ms_per_sample": 0.0003182285581715405,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Soft-Penalty Training (2.1.1)",
+    "spec": {
+      "name": "Soft-Penalty Training",
+      "family": "2.1.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Differentiable violation measure; no deployment-time feasibility guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.2796544087695053,
+    "mean_violation": 0.0052696608188154345,
+    "feasible_rate": 0.92625,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.20993528229450006,
+      "mae": 0.31530760826435644
+    },
+    "train_seconds": 0.167966749984771,
+    "infer_ms_per_sample": 0.00029651011573150754,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Soft Penalty + Projection (2.5)",
+    "spec": {
+      "name": "Soft Penalty + Post-Hoc Projection",
+      "family": "2.5",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Reuses the soft-penalty predictor and the post-hoc baseline's projection oracle. Feasibility comes from exact projection."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1102230246251565e-16,
+    "mean_violation": 2.0816681711721684e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.2173764111036582,
+      "mae": 0.31721810529435224
+    },
+    "train_seconds": 0.167966749984771,
+    "infer_ms_per_sample": 0.0003143222420476377,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Unrolled Repair Layer (2.2.3)",
+    "spec": {
+      "name": "Unrolled Gradient Repair Layer",
+      "family": "2.2.3",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "unrolled",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Returns after 12 residual descent steps even if the check fails. The output is feasible to tolerance only when its returned residual passes."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 8.666921402777916e-09,
+    "mean_violation": 9.516383812913088e-10,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.036033029738339384,
+      "mae": 0.11473026895731828
+    },
+    "train_seconds": 0.4404856669716537,
+    "infer_ms_per_sample": 0.0010772401583380997,
+    "oracle_calls_per_sample": 13.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Diff. Projection Layer (2.2.1)",
+    "spec": {
+      "name": "Differentiable Projection (exact_autodiff)",
+      "family": "2.2.1",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Exact ring projection makes the returned point feasible. Autodiff follows the implemented branch at the origin and active-radius transitions."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 1.1102230246251566e-17,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.03603302735722565,
+      "mae": 0.11473024009162763
+    },
+    "train_seconds": 0.1567595419473946,
+    "infer_ms_per_sample": 0.0003156249294988811,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Annulus Polar Head (2.3)",
+    "spec": {
+      "name": "Annulus Polar Head",
+      "family": "2.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "decode_map"
+      ],
+      "scope_assumptions": "The decoded prediction lies in the annulus. Finite radius logits approach, but do not reach, either boundary in exact arithmetic."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.10166089854378171,
+      "mae": 0.1624487936642257
+    },
+    "train_seconds": 0.1522190000396222,
+    "infer_ms_per_sample": 0.00030406255973502994,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  }
+]

@@ -13,6 +13,7 @@ from .basic import (
     SimplexConstraint,
 )
 from .toy2d import Annulus, BudgetSimplex, ClippedDisk
+from .planar import PlanarConvexSet
 
 __all__ = [
     "AffineEqualityConstraint",
@@ -21,6 +22,7 @@ __all__ = [
     "BoxConstraint",
     "BudgetSimplex",
     "ClippedDisk",
+    "PlanarConvexSet",
     "ConstraintSet",
     "HalfspaceConstraint",
     "SimplexConstraint",

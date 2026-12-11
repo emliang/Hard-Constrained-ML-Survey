@@ -7,7 +7,31 @@ from collections.abc import Callable
 import torch
 
 from ..constraints.toy2d import Annulus
+from ..constraints.base import SupportsBoundaryRay
+from ..functional.gauge import gauge_map, inverse_gauge_map, squash_to_ball
 from ..spec import GuaranteeSpec
+from ._validation import validate_steps
+
+
+class InteriorGaugeMap:
+    """Unconstrained latent coordinates for the interior of a bounded radial domain."""
+
+    def __init__(self, constraint: SupportsBoundaryRay) -> None:
+        self.constraint = constraint
+
+    def encode(self, y: torch.Tensor) -> torch.Tensor:
+        ball = inverse_gauge_map(y, self.constraint.interior_point(ref=y),
+                                 self.constraint.boundary_distance, eps=0.)
+        radius = torch.linalg.vector_norm(ball, dim=-1, keepdim=True)
+        # A finite inverse does not exist at the boundary; never clip training data.
+        if not (torch.isfinite(y).all() and torch.all(radius < 1 - 8 * torch.finfo(y.dtype).eps)):
+            raise ValueError("Gauge encoding requires strictly interior targets, separated from the boundary at working precision.")
+        denom = torch.where(radius > 0, radius, torch.ones_like(radius))
+        return ball * torch.where(radius > 0, radius.atanh() / denom, torch.ones_like(radius))
+
+    def decode(self, z: torch.Tensor) -> torch.Tensor:
+        return gauge_map(squash_to_ball(z), self.constraint.interior_point(ref=z),
+                         self.constraint.boundary_distance, eps=0.)
 
 
 class AnnulusPolarMap:
@@ -44,7 +68,7 @@ class ReparamFlowSampler:
 
     def __init__(self, decode_fn: Callable[[torch.Tensor], torch.Tensor], steps: int = 40, scope: str = "") -> None:
         self.decode_fn = decode_fn
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.spec = GuaranteeSpec(
             name="Parameterization Flow Sampling",
             family="3.3.3",

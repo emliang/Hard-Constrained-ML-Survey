@@ -1,0 +1,54 @@
+{
+  "prediction": {
+    "matched": [
+      {
+        "title": "Standard training",
+        "panels": [
+          ["standard-raw", "Unconstrained MLP", "No projection"],
+          ["standard-proj", "Post-Hoc Projection (2.4.2)", "Post-hoc projection"]
+        ]
+      },
+      {
+        "title": "Soft-penalty training",
+        "panels": [
+          ["penalty-raw", "Soft-Penalty Training (2.1.1)", "No projection"],
+          ["penalty-proj", "Soft Penalty + Projection (2.5)", "Post-hoc projection"]
+        ]
+      }
+    ],
+    "other": [
+      ["primal-dual", "Primal-Dual Lagrangian (2.1.2)"],
+      ["primal-dual-proj", "Hybrid Primal-Dual + Proj (2.5)", "Primal-dual + projection"],
+      ["radial", "Radial Repair (2.4.3)"],
+      ["unrolled", "Unrolled Repair Layer (2.2.3)"],
+      ["differentiable", "Diff. Projection Layer (2.2.1)", "Differentiable projection"],
+      ["gauge", "Gauge Parameterization (2.3.3)"]
+    ],
+    "examples_only": [
+      ["polar-head", "Annulus Polar Head (2.3)"]
+    ]
+  },
+  "generation": {
+    "matched": [
+      {
+        "panels": [
+          ["raw", "Unconstrained Flow", "No projection"],
+          ["final", "Final-Only Projection", "Final only"],
+          ["each", "Projected Flow (3.3.4.2)", "Every step"],
+          ["target", null, "Target samples"]
+        ]
+      }
+    ],
+    "other": [
+      ["penalty", "Penalty Flow (3.3.1)"],
+      ["penalty-proj", "Hybrid Penalty + Proj (3.4)", "Penalty flow + projection"],
+      ["reflected", "Reflected Flow (3.3.2.1)"],
+      ["gauge-flow", "Gauge Param. Flow (3.3.3)", "Gauge Flow"],
+      ["guided", "Guided Flow (3.3.4.1)"],
+      ["smc", "SMC Particle Search (3.3.4.4)"]
+    ],
+    "examples_only": [
+      ["polar", "Polar Param. Flow (3.3.3)", "Polar parameterization"]
+    ]
+  }
+}

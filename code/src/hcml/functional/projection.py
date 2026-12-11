@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import torch
 
 
@@ -70,21 +72,33 @@ def project_affine_eq(
     y: torch.Tensor,
     A: torch.Tensor,
     b: torch.Tensor,
-    rcond: float = 1e-8,
+    rcond: float | None = None,
+    *,
+    tol: float = 1e-6,
 ) -> torch.Tensor:
     """Project onto a consistent affine system A z = b using a float64 correction.
 
     The result keeps the input dtype and device. The device must support float64.
+    The default rank cutoff follows the working dtype. Raise if any returned
+    point would violate the original equations by more than the absolute tolerance.
     """
     if not y.is_floating_point():
         raise TypeError("Affine projection expects real floating-point inputs.")
+    if not math.isfinite(tol) or tol < 0:
+        raise ValueError("Affine projection tolerance must be finite and nonnegative.")
     y_work = y.to(torch.float64)
     A_t = A.to(y_work)
     b_t = b.to(y_work)
-    pinv = torch.linalg.pinv(A_t, rcond=rcond)
+    pinv = torch.linalg.pinv(A_t, rtol=rcond)
     # y: (*batch, n), A_t: (m, n), b_t: (m,)
     res = torch.matmul(y_work, A_t.transpose(-1, -2)) - b_t
-    return (y_work - torch.matmul(res, pinv.transpose(-1, -2))).to(y.dtype)
+    projected = (y_work - torch.matmul(res, pinv.transpose(-1, -2))).to(y.dtype)
+    with torch.no_grad():
+        returned_residual = (projected.to(y_work) @ A_t.T - b_t).abs()
+        if not bool((returned_residual <= tol).all()):
+            worst = returned_residual.max().item()
+            raise ValueError(f"Affine projection residual {worst:.3g} exceeds tolerance {tol:.3g}.")
+    return projected
 
 
 def project_dykstra(

@@ -2957,12 +2957,9 @@ def build_blogs(last_updated: str) -> str:
     )
 
 
-def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label: str) -> str:
-    if not json_path.exists():
-        return '<p class="small muted">Benchmark JSON not yet generated.</p>'
-    records = json.loads(json_path.read_text(encoding="utf-8"))
+def _render_bench_table(records: dict, utility_key: str, utility_label: str) -> str:
     rows_html = []
-    for r in records:
+    for r in records.values():
         spec = r["spec"]
         util = r["utility_metrics"][utility_key]
         ms_1k = r["infer_ms_per_sample"] * 1000.0
@@ -2984,115 +2981,252 @@ def _render_bench_table(json_path: pathlib.Path, utility_key: str, utility_label
             "</tr>"
         )
     return (
-        '<div class="table-wrap"><table>'
+        '<div class="table-wrap" role="region" aria-label="Benchmark results table" tabindex="0"><table>'
         f"<thead><tr><th>Method</th><th>Feasibility basis</th><th>Observed feasible @ 1e-6</th><th>Max residual</th><th>{esc(utility_label)}</th><th>Inference (ms/1k)</th></tr></thead>"
         f"<tbody>{''.join(rows_html)}</tbody>"
         "</table></div>"
     )
 
 
+def _bench_records(results: pathlib.Path, stem: str, layout: dict) -> dict:
+    rows = json.loads((results / f"{stem}.json").read_text(encoding="utf-8"))
+    examples_only = {panel[1] for panel in layout["examples_only"]}
+    return {row["method"]: row for row in rows if row["method"] not in examples_only}
+
+
+def _render_bench_study(
+    results: pathlib.Path, task: str, key: str, constraint: str, layout: dict,
+    records: dict, shared: set[str], viewport: dict, context: str,
+) -> str:
+    metric, label = ("mse", "Test MSE ↓") if task == "prediction" else ("sliced_w2", "Sliced W₂ ↓")
+    table = _render_bench_table(records, metric, label)
+    groups = layout["matched"]
+    other = [panel for panel in layout["other"] if panel[1] in records]
+    other.sort(key=lambda panel: panel[1] not in shared)
+    matched = [panel for group in groups for panel in group["panels"]]
+    panels = matched + other
+    methods = [panel[1] for panel in panels]
+    methods = [method for method in methods if method is not None]
+    if len(methods) != len(records) or set(methods) != records.keys():
+        raise ValueError(f"Plot layout must include every {task} method exactly once.")
+
+    utility_label = label.removesuffix(" ↓")
+
+    def render_panel(panel: list) -> str:
+        slug, method, *label_override = panel
+        image_path = results / f"panel-{key}-{slug}.png"
+        image_url = f"../assets/benchmarks/{image_path.name}?v={asset_ver(image_path)}"
+        stats = ""
+        notes = []
+        off_frame = viewport["off_frame"][slug]
+        if off_frame:
+            noun = "point" if off_frame == 1 else "points"
+            notes.append(f"{off_frame} {noun} outside frame")
+        if method is None:
+            label = label_override[0]
+            notes.append("Reference distribution")
+        else:
+            row = records[method]
+            label = method.removesuffix(f" ({row['spec']['family']})")
+            if label_override and panel in other:
+                label = label_override[0]
+            rate_class = ' class="bench-rate-miss"' if row["feasible_rate"] < 1 else ""
+            stats = (
+                '<dl class="bench-panel-stats">'
+                f"<div{rate_class}><dt>Feasible</dt><dd>{row['feasible_rate']:.1%}</dd></div>"
+                f"<div><dt>Max residual</dt><dd>{row['max_violation']:.1e}</dd></div>"
+                f"<div><dt>{esc(utility_label)}</dt><dd>{row['utility_metrics'][metric]:.4f}</dd></div>"
+                "</dl>"
+            )
+            if task == "generation" and panel in matched:
+                calls = int(row["oracle_calls_per_sample"])
+                noun = "projection" if calls == 1 else "projections"
+                notes.append(f"{calls} {noun} / sample")
+            basis = row["spec"]["guarantee_basis"]
+            if slug in {"gauge", "gauge-flow"}:
+                notes.append("Decoder returns an interior point; the boundary is a limit.")
+            elif slug == "radial":
+                notes.append("Same raw MLP. Outside points stop at the ray boundary, not generally the nearest point.")
+            elif slug == "reflected":
+                notes.append("Reflected states are feasible; the paths between them need not be.")
+            elif slug == "each":
+                notes.append("Numerical projection after each step; check residuals." if basis == "solver_tolerance"
+                             else "Feasible after each projected step, not between steps.")
+            elif basis == "empirical":
+                notes.append("No per-output feasibility guarantee.")
+            elif basis == "solver_tolerance":
+                notes.append("Check the returned point's residual.")
+            else:
+                notes.append("Projection makes the returned point feasible.")
+            if "particles_per_output" in row["extra"]:
+                notes.append(f'{row["extra"]["particles_per_output"]} particles per output.')
+            if task == "generation":
+                prior = row["extra"]["prior"]
+                space = row["extra"]["prior_space"]
+                notes.append("Uniform prior on the annulus." if prior == "uniform on the feasible set"
+                             else f"Gaussian prior in {space} coordinates.")
+        panel_note = f'<p class="bench-panel-note">{esc(" · ".join(notes))}</p>' if notes else ""
+        return (
+            '<figure class="bench-panel">'
+            f'<figcaption><strong>{esc(label)}</strong>{stats}</figcaption>'
+            f'<img loading="lazy" src="{image_url}" width="589" height="589" '
+            f'alt="{esc(label)}: scatter plot on the {esc(constraint)}.">'
+            f"{panel_note}</figure>"
+        )
+
+    extra_panels = [panel for panel in panels if panel[1] is not None and panel[1] not in shared] if task == "generation" else []
+    gallery = "".join(render_panel(panel) for panel in panels if panel not in extra_panels)
+    extra_gallery = "".join(render_panel(panel) for panel in extra_panels)
+    extra_section = (
+        '<h4 class="bench-extra-heading">Geometry-specific methods</h4>'
+        f'<div class="bench-grid">{extra_gallery}</div>'
+        if extra_gallery else ""
+    )
+    legacy_anchor = {"prediction-ellipse-polygon": "prediction", "generation-ellipse-polygon": "generation-disk"}.get(key)
+    alias = f' id="compare-{task}"' if legacy_anchor else ""
+    original_anchor = f'<span id="benchmark-{legacy_anchor}"></span>' if legacy_anchor else ""
+    return f"""
+      <section class="bench-study" id="benchmark-{key}" aria-labelledby="bench-{key}-heading">
+        {original_anchor}
+        <div class="bench-study-heading"{alias}>
+          <h3 id="bench-{key}-heading">{esc(constraint.capitalize())} <span>({len(records)} methods)</span></h3>
+        </div>
+        <div class="bench-grid">{gallery}</div>
+        {extra_section}
+        <p class="bench-study-note">Plot window: ±{viewport["limit"]:g}. {esc(context)}</p>
+        <details class="bench-detail">
+          <summary>Results table: {esc(constraint)}</summary>
+          {table}
+        </details>
+      </section>
+"""
+
+
+def _code_trace_description(generation: dict) -> str:
+    states = "; ".join(
+        f"{label}: {', '.join(f'{value:g}' for value in trace['states'])}"
+        for label, trace in generation.items()
+    )
+    return f"Horizontal coordinate at each Euler step. {states}."
+
+
+def _render_code_trace(template: str, generation: dict, shape: str, outer: float, inner: float) -> str:
+    def vertical(x1: float) -> float:
+        return 138 - 36 * x1
+
+    bands = [(-outer, -inner), (inner, outer)] if inner else [(-outer, outer)]
+    band_markup = "".join(
+        f'<rect x="46" y="{vertical(high):g}" width="288" height="{36 * (high - low):g}" fill="#e6f2ed"/>'
+        for low, high in bands
+    )
+    template = template.replace("<!-- feasible-bands -->", band_markup)
+    template = template.replace("<!-- trace-title -->", f"Discrete sampling states on the {esc(shape)}")
+    template = template.replace(
+        "<!-- trace-description -->", esc(_code_trace_description(generation)),
+    )
+    for label, marker, dash, radius in (
+        ("Final only", "<!-- final-only -->", ' stroke-dasharray="5 4"', 5.2),
+        ("Every step", "<!-- every-step -->", "", 3.5),
+    ):
+        states = generation[label]["states"]
+        points = [(46 + 72 * i, vertical(value)) for i, value in enumerate(states)]
+        series = " ".join(f"{x:g},{y:g}" for x, y in points)
+        marks = "".join(
+            f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" stroke-width="1.4"/>' for x, y in points
+        )
+        template = template.replace(
+            marker, f'<polyline points="{series}" fill="none" stroke-width="2"{dash}/>{marks}',
+        )
+    return template
+
+
 def build_code(data: dict) -> str:
     last_updated = data["stats"]["last_updated"]
-    code_dir = ROOT / "code"
-    results = code_dir / "results"
-    pred_table = _render_bench_table(results / "prediction_2d.json", "mse", "Test MSE ↓")
-    gen_table = _render_bench_table(results / "generation_2d.json", "sliced_w2", "Sliced W₂ ↓")
-
-    def example_source(name: str) -> str:
-        return esc((code_dir / "examples" / name).read_text(encoding="utf-8").strip())
+    results = ROOT / "code" / "results"
+    layout = json.loads((ROOT / "code" / "benchmarks" / "plot_layout.json").read_text(encoding="utf-8"))
+    viewports = json.loads((results / "panel_viewports.json").read_text(encoding="utf-8"))
+    studies = (
+        ("prediction", "prediction-ellipse-polygon", "prediction_ellipse_polygon_2d", "convex ellipse–polygon intersection",
+         "A rotated ellipse clipped by linear facets. Numerical projection is assessed by the returned residual; "
+         "the gauge map stays inside the set by construction. Read MSE within the same set."),
+        ("prediction", "prediction-annulus", "prediction_annulus_2d", "nonconvex annulus",
+         "MSE and max residual are within-set metrics. Unlike exact projection, finite unrolled repair "
+         "requires checking the returned residual."),
+        ("generation", "generation-ellipse-polygon", "generation_ellipse_polygon_2d", "convex ellipse–polygon intersection",
+         "Projection schedules, residual guidance, and particle search share the unpenalized flow and Gaussian starting draws."),
+        ("generation", "generation", "generation_2d", "nonconvex annulus",
+         "Two target modes inside the ring. Reflected Flow starts uniformly on the annulus. "
+         "Read sliced W₂ within each set: the reference distributions differ."),
+    )
+    records = {key: _bench_records(results, stem, layout[task]) for task, key, stem, _, _ in studies}
+    shared = {
+        "prediction": records["prediction-ellipse-polygon"].keys() & records["prediction-annulus"].keys(),
+        "generation": records["generation-ellipse-polygon"].keys() & records["generation"].keys(),
+    }
+    benchmarks = {
+        key: _render_bench_study(
+            results, task, key, constraint, layout[task], records[key], shared[task], viewports[key], context,
+        )
+        for task, key, _, constraint, context in studies
+    }
 
     body = f"""
-  <main class="wrap code-page">
-    <section class="page-head">
-      <h1>Minimal Implementations (<code>hcml</code>)</h1>
-      <p class="small muted">Two runnable PyTorch examples. No training required.</p>
-      <nav class="code-links" aria-label="Code sections">
-        <a href="#prediction">Prediction</a>
-        <a href="#generation">Generation</a>
-        <a href="#setup">Setup</a>
-        <a href="#benchmark-results">Benchmark results</a>
-      </nav>
-    </section>
-
-    <section class="code-section" id="prediction" aria-labelledby="code-prediction-heading">
-      <h2 id="code-prediction-heading">Prediction: clipped disk</h2>
-      <p class="code-lead">Repair the same prediction <strong>(1.5, 0.4)</strong> into the unit disk clipped by <var>n</var>ᵀ<var>y</var> ≤ 0.55, with <var>n</var> = (1, 1)/√2.</p>
-      <div class="code-example-grid">
-        <div>
-          <pre class="code-snippet" aria-label="Clipped disk prediction example"><code>{example_source("prediction_clipped_disk.py")}</code></pre>
-          <a class="small" href="../assets/examples/prediction_clipped_disk.py" download>Download Python example ↓</a>
-        </div>
-        <div class="code-outcome">
-          <table class="code-result">
-            <caption>Returned coordinates (rounded)</caption>
-            <thead><tr><th scope="col">Repair</th><th scope="col">Output</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Nearest point</th><td>(0.939, −0.161)</td></tr>
-              <tr><th scope="row">Along the ray</th><td>(0.614, 0.164)</td></tr>
-            </tbody>
-          </table>
-          <p><strong>Guarantee.</strong> Both return feasible predictions with the exact projection or ray limit used here. Both residuals are below 10⁻¹². Only Euclidean projection minimizes distance to the input; radial repair preserves direction from the origin.</p>
-          <ul class="code-equations">
-            <li><var>y</var> = Π<sub>K</sub>(<var>u</var>) · <a href="../formulas/#formula-ellipsoid-projection">Nearest-point formula on an ellipsoid</a></li>
-            <li><var>y</var> = <var>p</var> + min(<var>t</var>, <var>R</var>)<var>d</var> · <a href="../formulas/#formula-rayen">Radial clamp formula</a></li>
-          </ul>
-        </div>
+  <main class="wrap code-page code-bench">
+    <section class="page-head" aria-labelledby="code-package-heading">
+      <h1 id="code-package-heading">Minimal Implementations (hcml)</h1>
+      <p class="small muted">PyTorch reference implementations for hard-constrained prediction and generation.</p>
+      <div class="code-resources" id="setup">
+        <a class="small" href="{REPO_URL}/tree/main/code">Package on GitHub &#8599;</a>
+        <a class="small" href="#benchmark-results">Benchmark results &#8595;</a>
       </div>
     </section>
-
-    <section class="code-section" id="generation" aria-labelledby="code-generation-heading">
-      <h2 id="code-generation-heading">Generation: annulus</h2>
-      <p class="code-lead">Start at <strong>(1.5, 0)</strong> in the ring 1 ≤ ‖<var>x</var>‖₂ ≤ 2. Use the same velocity and four Euler steps; change when projection is applied.</p>
-      <div class="code-example-grid">
-        <div>
-          <pre class="code-snippet" aria-label="Annulus generation example"><code>{example_source("generation_annulus.py")}</code></pre>
-          <a class="small" href="../assets/examples/generation_annulus.py" download>Download Python example ↓</a>
-        </div>
-        <div class="code-outcome">
-          <figure class="code-trace">
-            <img src="../assets/code-annulus-trace.svg" width="368" height="296" alt="Final-only states: 1.5, 0.75, 0, minus 0.75, minus 1.5. Every-step states: 1.5, 1, 1, 1, 1.">
-            <figcaption class="code-legend"><span>Final only</span><span>Every step</span><span>Feasible band</span></figcaption>
-          </figure>
-          <p><strong>Guarantee.</strong> With an exact projector, <a href="../formulas/#formula-final-output-projection">final projection</a> makes only the returned sample feasible. <a href="../formulas/#formula-state-projection">Every-step projection</a> makes each corrected grid state feasible, not the uncorrected proposals. Neither guarantees the target conditional law.</p>
-        </div>
+    <div class="bench-content" id="benchmark-results">
+      <div class="bench-nav-slot">
+        <nav class="bench-jumps" aria-label="Benchmarks">
+          <div class="bench-nav-group">
+            <strong>Prediction</strong>
+            <a href="#benchmark-prediction-ellipse-polygon" aria-label="Prediction: convex ellipse–polygon intersection">Convex intersection</a>
+            <a href="#benchmark-prediction-annulus" aria-label="Prediction: nonconvex annulus">Nonconvex annulus</a>
+          </div>
+          <div class="bench-nav-group">
+            <strong>Generation</strong>
+            <a href="#benchmark-generation-ellipse-polygon" aria-label="Generation: convex ellipse–polygon intersection">Convex intersection</a>
+            <a href="#benchmark-generation" aria-label="Generation: nonconvex annulus">Nonconvex annulus</a>
+          </div>
+        </nav>
       </div>
-    </section>
+      <p class="bench-study-note">Metrics use all 800 outputs per method at a residual tolerance of 10⁻⁶.
+        Plot limits are fixed within each set; counts flag outputs outside the frame.</p>
+      <ul class="bench-keys" aria-label="Plot legend">
+        <li><span class="bench-key-set" aria-hidden="true"></span>Feasible region</li>
+        <li><span class="bench-key-pass" aria-hidden="true"></span>Feasible output</li>
+        <li><span class="bench-key-fail" aria-hidden="true">&#215;</span>Infeasible output</li>
+        <li><span class="bench-key-ref" aria-hidden="true"></span>Reference data</li>
+      </ul>
+      <section class="code-section" id="prediction" aria-labelledby="code-prediction-heading">
+        <h2 id="code-prediction-heading">Prediction</h2>
+        {benchmarks["prediction-ellipse-polygon"]}
+        {benchmarks["prediction-annulus"]}
+      </section>
+      <section class="code-section" id="generation" aria-labelledby="code-generation-heading">
+        <h2 id="code-generation-heading">Generation</h2>
+        <p class="bench-study-note">Feasibility refers to returned samples, not agreement with the target distribution. Compare sliced W₂ within each set.</p>
+        {benchmarks["generation-ellipse-polygon"]}
+        {benchmarks["generation"]}
+      </section>
+    </div>
 
-    <section class="code-section" id="setup" aria-labelledby="code-setup-heading">
-      <h2 id="code-setup-heading">Setup</h2>
-      <pre class="code-snippet"><code>git clone {REPO_URL}.git
-cd Hard-Constrained-ML-Survey/code
-python -m pip install -e .
-python examples/prediction_clipped_disk.py
-python examples/generation_annulus.py</code></pre>
-      <p class="small"><a href="{REPO_URL}/tree/main/code">Package source and tests ↗</a></p>
-    </section>
-
-    <section class="code-section code-bench" id="benchmark-results" aria-labelledby="code-benchmark-heading">
-      <h2 id="code-benchmark-heading">Benchmark results</h2>
-      <p class="code-lead">These are single-seed toy comparisons, not paper reproductions or a ranking. Feasibility rates measure returned outputs at a residual tolerance of 10⁻⁶, not guarantees.</p>
-      <p class="small muted">CPU float64, seed 42, batch of 800. Inference reports the median of 15 timed batches after 3 warmups, normalized per 1,000 outputs. One PyTorch intra-op thread; no training backpropagation during timing.</p>
-      <p><a href="{REPO_URL}/blob/main/code/notebooks/hcml_2d_visual_comparison.ipynb">Open the comparison notebook ↗</a></p>
-
-      <h3>Prediction · 9 pipelines</h3>
-      <figure>
-        <div class="fig-canvas"><img loading="lazy" src="../assets/benchmarks/prediction_2d_comparison.png?v={asset_ver(results / 'prediction_2d_comparison.png')}" alt="Test predictions across nine clipped-disk pipelines."></div>
-        <figcaption>Green points pass the residual check; crosses fail it. Finite unrolled repair can return an infeasible prediction.</figcaption>
-      </figure>
-      {pred_table}
-
-      <h3>Generation · 8 pipelines</h3>
-      <figure>
-        <div class="fig-canvas"><img loading="lazy" src="../assets/benchmarks/generation_2d_comparison.png?v={asset_ver(results / 'generation_2d_comparison.png')}" alt="Final samples across eight annulus flow-matching pipelines."></div>
-        <figcaption>The plots show final samples only. Projection, reflection, and polar decoding cover different states; empirical distribution distance is reported separately.</figcaption>
-      </figure>
-      {gen_table}
-    </section>
+    <div class="bench-footer">
+      <p class="small muted">Single seed (42), CPU float64, one PyTorch thread. Detailed tables report descriptive inference times: the median of 15 batches after 3 warmups, normalized per 1,000 outputs.</p>
+      <div class="code-resources">
+        <a class="small" href="{REPO_URL}/blob/main/code/README.md#reference-benchmarks">Reproduce the benchmarks &#8599;</a>
+      </div>
+    </div>
   </main>
 """
     return page_shell(
-        title="Code",
-        description="Runnable PyTorch examples of constrained prediction on a clipped disk and constrained generation in an annulus, with reference benchmarks.",
+        title="Minimal Implementations (hcml)",
+        description="The hcml PyTorch package and benchmarks of hard-constrained prediction and generation on convex and nonconvex sets.",
         active="code",
         depth=1,
         last_updated=last_updated,
@@ -3115,10 +3249,18 @@ def redirect_page(target: str) -> str:
 def main() -> None:
     data = json.loads((SITE_DIR / "data" / "papers.json").read_text(encoding="utf-8"))
     last_updated = data["stats"]["last_updated"]
+    examples_src = ROOT / "code" / "examples"
+    example_outputs = json.loads((examples_src / "expected.json").read_text(encoding="utf-8"))
 
     ASSETS_DST.mkdir(parents=True, exist_ok=True)
     for asset in WEB_ASSETS_SRC.glob("*"):
-        if asset.is_file():
+        if asset.name == "code-annulus-trace.svg":
+            template = asset.read_text(encoding="utf-8")
+            geometry = example_outputs["geometry"]
+            for shape, inner in (("disk", 0.0), ("annulus", geometry["inner_radius"])):
+                trace = _render_code_trace(template, geometry["generation"][shape], shape, geometry["outer_radius"], inner)
+                (ASSETS_DST / f"code-{shape}-trace.svg").write_text(trace, encoding="utf-8")
+        elif asset.is_file():
             shutil.copy2(asset, ASSETS_DST / asset.name)
 
     FIGURES_DST.mkdir(parents=True, exist_ok=True)
@@ -3134,7 +3276,7 @@ def main() -> None:
 
     examples_dst = ASSETS_DST / "examples"
     examples_dst.mkdir(parents=True, exist_ok=True)
-    for source in (ROOT / "code" / "examples").glob("*.py"):
+    for source in examples_src.glob("*.py"):
         shutil.copy2(source, examples_dst / source.name)
 
     pages: dict[pathlib.Path, str] = {

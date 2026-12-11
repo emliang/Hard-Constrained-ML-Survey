@@ -19,8 +19,8 @@
       "mse": 0.010128782357269857,
       "mae": 0.07030976622596824
     },
-    "train_seconds": 0.1444430409464985,
-    "infer_ms_per_sample": 0.0002835938357748091,
+    "train_seconds": 0.15557270892895758,
+    "infer_ms_per_sample": 0.00027775997295975685,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -58,8 +58,8 @@
       "mse": 0.006004192122040364,
       "mae": 0.055015299887119486
     },
-    "train_seconds": 0.1444430409464985,
-    "infer_ms_per_sample": 0.00032057228963822126,
+    "train_seconds": 0.15557270892895758,
+    "infer_ms_per_sample": 0.0003363538417033851,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -98,8 +98,8 @@
       "mse": 0.006634702670508228,
       "mae": 0.060096367666454764
     },
-    "train_seconds": 0.1444430409464985,
-    "infer_ms_per_sample": 0.0003377598477527499,
+    "train_seconds": 0.15557270892895758,
+    "infer_ms_per_sample": 0.00035010394640266895,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -137,9 +137,49 @@
       "mse": 0.012672067413356674,
       "mae": 0.08503644447330458
     },
-    "train_seconds": 0.15032708388753235,
-    "infer_ms_per_sample": 0.00027312489692121744,
+    "train_seconds": 0.1523640409577638,
+    "infer_ms_per_sample": 0.00029458373319357634,
     "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_clipped_disk",
+    "method": "Soft Penalty + Projection (2.5)",
+    "spec": {
+      "name": "Soft Penalty + Post-Hoc Projection",
+      "family": "2.5",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Reuses the soft-penalty predictor and applies the same exact Euclidean projection as the unconstrained post-hoc baseline. Feasibility comes from projection."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.012171840540136914,
+      "mae": 0.08390606430305418
+    },
+    "train_seconds": 0.1523640409577638,
+    "infer_ms_per_sample": 0.0003414062666706741,
+    "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
     "torch_version": "2.11.0",
@@ -176,8 +216,8 @@
       "mse": 0.012875318820701935,
       "mae": 0.08645982496616388
     },
-    "train_seconds": 0.14855079189874232,
-    "infer_ms_per_sample": 0.0002852611942216754,
+    "train_seconds": 0.15732875000685453,
+    "infer_ms_per_sample": 0.00028463604394346476,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -216,8 +256,8 @@
       "mse": 0.012365285011574058,
       "mae": 0.085347365901651
     },
-    "train_seconds": 0.14855079189874232,
-    "infer_ms_per_sample": 0.0003327088779769838,
+    "train_seconds": 0.15732875000685453,
+    "infer_ms_per_sample": 0.0003385939635336399,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -255,8 +295,8 @@
       "mse": 0.002852900523631091,
       "mae": 0.022756940877175655
     },
-    "train_seconds": 0.4440720409620553,
-    "infer_ms_per_sample": 0.001199166290462017,
+    "train_seconds": 0.47042270889505744,
+    "infer_ms_per_sample": 0.0012189574772492051,
     "oracle_calls_per_sample": 13.0,
     "seed": 42,
     "device": "cpu",
@@ -294,8 +334,8 @@
       "mse": 0.002865827731082249,
       "mae": 0.022007642640539577
     },
-    "train_seconds": 0.15038837492465973,
-    "infer_ms_per_sample": 0.00032911484595388174,
+    "train_seconds": 0.15427116700448096,
+    "infer_ms_per_sample": 0.00033796881325542927,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -334,8 +374,8 @@
       "mse": 0.008016235208221588,
       "mae": 0.06426902341674737
     },
-    "train_seconds": 0.16607508389279246,
-    "infer_ms_per_sample": 0.0003715624916367233,
+    "train_seconds": 0.17455137497745454,
+    "infer_ms_per_sample": 0.00035953125916421413,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",

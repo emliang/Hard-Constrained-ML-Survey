@@ -1,0 +1,33 @@
+{
+  "prediction": {
+    "Post-Hoc Projection": [0.939, -0.161],
+    "Radial Gauge Repair": [0.614, 0.164]
+  },
+  "gradients": {
+    "exact_autodiff": [0.5, -0.5],
+    "straight_through": [1.0, 0.0]
+  },
+  "generation": {
+    "Final only": {"states": [1.5, 0.75, 0.0, -0.75, -1.5], "calls": 1},
+    "Every step": {"states": [1.5, 1.0, 1.0, 1.0, 1.0], "calls": 4}
+  },
+  "geometry": {
+    "outer_radius": 2.0,
+    "inner_radius": 1.0,
+    "prediction": {
+      "inputs": [-0.25, 0.25],
+      "disk": [-0.25, 0.25],
+      "annulus": [-1.0, 1.0]
+    },
+    "generation": {
+      "disk": {
+        "Final only": {"states": [1.5, 0.75, 0.0, -2.5, -1.75], "calls": 1},
+        "Every step": {"states": [1.5, 0.75, 0.0, -2.0, -1.25], "calls": 4}
+      },
+      "annulus": {
+        "Final only": {"states": [1.5, 0.75, 0.0, -2.5, -1.75], "calls": 1},
+        "Every step": {"states": [1.5, 1.0, 1.0, -1.5, -1.0], "calls": 4}
+      }
+    }
+  }
+}

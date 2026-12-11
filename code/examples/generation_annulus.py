@@ -25,4 +25,4 @@ if __name__ == "__main__":
 
     for label, sampler in [("Final only", terminal), ("Every step", stepwise)]:
         states, calls = trace(sampler, x0)
-        print(label, states[:, 0].tolist(), "projection calls:", calls)
+        print(f"{label}: {states.tolist()} (projection calls: {calls})")

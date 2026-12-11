@@ -147,12 +147,13 @@ class HalfspaceConstraint(ConstraintSet):
 class AffineEqualityConstraint(ConstraintSet):
     """Linear equality subspace {y in R^n : A y = b}."""
 
-    def __init__(self, A: torch.Tensor, b: torch.Tensor) -> None:
+    def __init__(self, A: torch.Tensor, b: torch.Tensor, *, tol: float = 1e-6) -> None:
         self._A = torch.as_tensor(A)
         self._b = torch.as_tensor(b)
         if self._A.ndim != 2 or self._b.ndim != 1 or self._A.shape[0] != self._b.shape[0]:
             raise ValueError("Expected A of shape (m, n) and b of shape (m,).")
         self.dim = int(self._A.shape[1])
+        self.tol = tol
 
     @property
     def A(self) -> torch.Tensor:
@@ -170,4 +171,4 @@ class AffineEqualityConstraint(ConstraintSet):
         return res.max(dim=-1).values.to(y.dtype)
 
     def project(self, y: torch.Tensor, x: torch.Tensor | None = None) -> torch.Tensor:
-        return project_affine_eq(y, self._A, self._b)
+        return project_affine_eq(y, self._A, self._b, tol=self.tol)

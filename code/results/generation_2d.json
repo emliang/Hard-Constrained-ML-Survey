@@ -19,8 +19,8 @@
       "sliced_w2": 0.14680183052994214,
       "angular_std": 1.6041285698119634
     },
-    "train_seconds": 0.16195058287121356,
-    "infer_ms_per_sample": 0.010214427602477372,
+    "train_seconds": 0.16315212519839406,
+    "infer_ms_per_sample": 0.010230677726212889,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -33,7 +33,58 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_annulus",
+    "method": "Final-Only Projection",
+    "spec": {
+      "name": "Final-Only Projection",
+      "family": "3.3.4.restriction",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Exact projection onto Annulus enforces only the returned sample's feasibility, independent of training. Intermediate states and the conditional law are not guaranteed."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 4.718447854656916e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.13874382071102745,
+      "angular_std": 1.6041285698119634
+    },
+    "train_seconds": 0.16315212519839406,
+    "infer_ms_per_sample": 0.01020109368255362,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
     }
   },
   {
@@ -58,8 +109,8 @@
       "sliced_w2": 0.1119527204162449,
       "angular_std": 1.4593830549185878
     },
-    "train_seconds": 0.17293054121546447,
-    "infer_ms_per_sample": 0.010242968855891377,
+    "train_seconds": 0.1769022080115974,
+    "infer_ms_per_sample": 0.010298332490492612,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -72,7 +123,13 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
     }
   },
   {
@@ -97,8 +154,8 @@
       "sliced_w2": 0.1903289091447963,
       "angular_std": 1.5322051928482758
     },
-    "train_seconds": 0.15836308291181922,
-    "infer_ms_per_sample": 0.011263958876952529,
+    "train_seconds": 0.15951679204590619,
+    "infer_ms_per_sample": 0.011294582509435713,
     "oracle_calls_per_sample": 36.0,
     "seed": 42,
     "device": "cpu",
@@ -111,7 +168,13 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "uniform on the feasible set",
+      "prior_space": "ambient"
     }
   },
   {
@@ -125,7 +188,7 @@
       "required_oracles": [
         "decode_map"
       ],
-      "scope_assumptions": "The polar decoder returns a feasible endpoint; periodic angle makes it many-to-one. The decoded law is not guaranteed."
+      "scope_assumptions": "Decoded endpoints lie in the annulus; finite logits approach either radius. Angles are periodic. No target-law guarantee."
     },
     "tolerance": 1e-06,
     "max_violation": 0.0,
@@ -136,8 +199,8 @@
       "sliced_w2": 0.15631502531171013,
       "angular_std": 1.5141158297514443
     },
-    "train_seconds": 0.15301404194906354,
-    "infer_ms_per_sample": 0.010177291405852884,
+    "train_seconds": 0.1528612500987947,
+    "infer_ms_per_sample": 0.010383958870079368,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -150,7 +213,14 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "latent",
+      "train_roundtrip_max_abs": 4.440892098500626e-16
     }
   },
   {
@@ -175,8 +245,8 @@
       "sliced_w2": 0.36347491626767825,
       "angular_std": 1.5705501850565866
     },
-    "train_seconds": 0.16195058287121356,
-    "infer_ms_per_sample": 0.025215103523805737,
+    "train_seconds": 0.16315212519839406,
+    "infer_ms_per_sample": 0.0251576051232405,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
@@ -189,7 +259,14 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient",
+      "guidance_scale": 3.0
     }
   },
   {
@@ -214,8 +291,8 @@
       "sliced_w2": 0.1998336720024295,
       "angular_std": 1.6960420985100477
     },
-    "train_seconds": 0.16195058287121356,
-    "infer_ms_per_sample": 0.011241666215937585,
+    "train_seconds": 0.16315212519839406,
+    "infer_ms_per_sample": 0.011289062385912985,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
@@ -228,7 +305,13 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
     }
   },
   {
@@ -253,8 +336,8 @@
       "sliced_w2": 0.23530734589564412,
       "angular_std": 1.5754375513242591
     },
-    "train_seconds": 0.16195058287121356,
-    "infer_ms_per_sample": 0.09041427110787481,
+    "train_seconds": 0.16315212519839406,
+    "infer_ms_per_sample": 0.07979854242876172,
     "oracle_calls_per_sample": 30.0,
     "seed": 42,
     "device": "cpu",
@@ -267,7 +350,18 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient",
+      "particles_per_output": 6,
+      "resample_every": 7,
+      "smc_beta": 15.0,
+      "smc_jitter": 0.03,
+      "smc_seed": 42
     }
   },
   {
@@ -292,8 +386,8 @@
       "sliced_w2": 0.09253581509519591,
       "angular_std": 1.4593830549185878
     },
-    "train_seconds": 0.17293054121546447,
-    "infer_ms_per_sample": 0.012046613555867225,
+    "train_seconds": 0.1769022080115974,
+    "infer_ms_per_sample": 0.01115937513532117,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -306,7 +400,13 @@
       "inference_warmups": 3,
       "inference_repeats": 15,
       "inference_aggregation": "median",
-      "inference_grad_mode": "no_grad (local update gradients when required)"
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two arcs supported in the annulus",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
     }
   }
 ]

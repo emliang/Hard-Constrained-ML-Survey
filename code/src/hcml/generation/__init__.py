@@ -7,11 +7,12 @@ from .inference import (
     SMCSearchFlowSampler,
     UnconstrainedFlowSampler,
 )
-from .parameterization import AnnulusPolarMap, ReparamFlowSampler
+from .parameterization import AnnulusPolarMap, InteriorGaugeMap, ReparamFlowSampler
 from .training import PenaltyFlowLoss
 
 __all__ = [
     "AnnulusPolarMap",
+    "InteriorGaugeMap",
     "FinalProjectionFlowSampler",
     "GuidedFlowSampler",
     "PenaltyFlowLoss",

@@ -1,0 +1,55 @@
+{
+  "prediction-ellipse-polygon": {
+    "limit": 2.3707494661947037,
+    "off_frame": {
+      "standard-raw": 2,
+      "standard-proj": 0,
+      "penalty-raw": 0,
+      "penalty-proj": 0,
+      "radial": 0,
+      "unrolled": 0,
+      "gauge": 0
+    }
+  },
+  "prediction-annulus": {
+    "limit": 2.8,
+    "off_frame": {
+      "standard-raw": 2,
+      "standard-proj": 0,
+      "penalty-raw": 0,
+      "penalty-proj": 0,
+      "unrolled": 0,
+      "differentiable": 0,
+      "polar-head": 0
+    }
+  },
+  "generation": {
+    "limit": 2.8,
+    "off_frame": {
+      "raw": 0,
+      "final": 0,
+      "each": 0,
+      "target": 0,
+      "penalty": 1,
+      "penalty-proj": 0,
+      "reflected": 0,
+      "polar": 0,
+      "guided": 0,
+      "smc": 0
+    }
+  },
+  "generation-ellipse-polygon": {
+    "limit": 2.3707494661947037,
+    "off_frame": {
+      "raw": 0,
+      "final": 0,
+      "each": 0,
+      "target": 0,
+      "penalty": 0,
+      "penalty-proj": 0,
+      "gauge-flow": 0,
+      "guided": 0,
+      "smc": 0
+    }
+  }
+}

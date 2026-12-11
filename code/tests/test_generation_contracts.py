@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 
+import pytest
 import torch
 
 from hcml.constraints import Annulus
@@ -17,8 +18,24 @@ from hcml.generation import (
     ReflectedFlowSampler,
     ReparamFlowSampler,
     SMCSearchFlowSampler,
+    UnconstrainedFlowSampler,
     VelocityMLP,
 )
+
+
+@pytest.mark.parametrize(
+    "sampler",
+    [UnconstrainedFlowSampler, GuidedFlowSampler, ProjectedFlowSampler,
+     ReflectedFlowSampler, ReparamFlowSampler, SMCSearchFlowSampler, FinalProjectionFlowSampler],
+)
+@pytest.mark.parametrize("steps", [0, -1, 1.5, True])
+def test_samplers_reject_invalid_step_counts(sampler, steps):
+    annulus = Annulus()
+    args = () if sampler is UnconstrainedFlowSampler else (annulus,)
+    if sampler is ReparamFlowSampler:
+        args = (AnnulusPolarMap(annulus).decode,)
+    with pytest.raises(ValueError, match="steps must be a positive integer"):
+        sampler(*args, steps=steps)
 
 
 def test_reflected_and_projected_and_reparam_enforce_annulus_feasibility():

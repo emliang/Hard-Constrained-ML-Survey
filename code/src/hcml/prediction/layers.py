@@ -36,7 +36,8 @@ class DifferentiableProjectionLayer(nn.Module):
     def forward(self, u: torch.Tensor, x: torch.Tensor | None = None) -> EnforcerOutput:
         y_proj = self.constraint.project(u, x)  # type: ignore[attr-defined]
         if self.backward_mode == "straight_through":
-            y = u + (y_proj - u).detach()
+            # Form the zero-valued identity-gradient term before adding the projection.
+            y = y_proj.detach() + (u - u.detach())
         else:
             y = y_proj
         return EnforcerOutput(y=y, repaired=True, iters=1, converged=True)

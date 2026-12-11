@@ -1,0 +1,264 @@
+[
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Unconstrained Flow",
+    "spec": {
+      "name": "Unconstrained Flow Matching",
+      "family": "3.3",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline; no constraint enforcement."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.34795611633397305,
+    "mean_violation": 0.005502624056318521,
+    "feasible_rate": 0.94875,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.14680183052994214,
+      "angular_std": 1.6041285698119634
+    },
+    "train_seconds": 0.17103262501768768,
+    "infer_ms_per_sample": 0.010293124942108989,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "standard Gaussian"
+    }
+  },
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Final-Only Projection",
+    "spec": {
+      "name": "Final-Only Projection",
+      "family": "3.3.4.restriction",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Exact projection onto BallConstraint enforces only the returned sample's feasibility, independent of training. Intermediate states and the conditional law are not guaranteed."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.1455029347294159,
+      "angular_std": 1.6041285698119634
+    },
+    "train_seconds": 0.17103262501768768,
+    "infer_ms_per_sample": 0.010656978702172637,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "standard Gaussian"
+    }
+  },
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Penalty Flow (3.3.1)",
+    "spec": {
+      "name": "Penalty-Regularized Flow Matching",
+      "family": "3.3.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Encourages feasible endpoints during training; no sample-wise deployment guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.3592564012039907,
+    "mean_violation": 0.0036095749603607293,
+    "feasible_rate": 0.9675,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.1609971781366213,
+      "angular_std": 1.6051137621639207
+    },
+    "train_seconds": 0.17308604111894965,
+    "infer_ms_per_sample": 0.01050182239850983,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "standard Gaussian"
+    }
+  },
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Reflected Flow (3.3.2.1)",
+    "spec": {
+      "name": "Reflected Flow Sampling",
+      "family": "3.3.2.1",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "reflect"
+      ],
+      "scope_assumptions": "The BallConstraint reflection oracle must map into the domain. This enforces the reflected initial state and discrete iterates, not the segments between them or an exact reflected-process law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.10126395164826776,
+      "angular_std": 1.4998550931371464
+    },
+    "train_seconds": 0.16237645805813372,
+    "infer_ms_per_sample": 0.011108853796031326,
+    "oracle_calls_per_sample": 36.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "uniform on the feasible set"
+    }
+  },
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Projected Flow (3.3.4.2)",
+    "spec": {
+      "name": "Projected Flow Sampling",
+      "family": "3.3.4.2",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "With exact projection onto BallConstraint, the final state and states after every 1 Euler step(s) are feasible. The initial state must already be feasible to include it; neither unprojected proposals nor the conditional law are guaranteed."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.1453555166980693,
+      "angular_std": 1.5908580550891498
+    },
+    "train_seconds": 0.17103262501768768,
+    "infer_ms_per_sample": 0.01099551998777315,
+    "oracle_calls_per_sample": 35.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "standard Gaussian"
+    }
+  },
+  {
+    "benchmark": "generation_2d_disk",
+    "method": "Hybrid Penalty + Proj (3.4)",
+    "spec": {
+      "name": "Hybrid Penalty Flow + Final Projection",
+      "family": "3.4",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Exact projection onto BallConstraint enforces only the returned sample's feasibility, independent of training. Intermediate states and the conditional law are not guaranteed."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 1.1102230246251566e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.1604214875843031,
+      "angular_std": 1.6051137621639207
+    },
+    "train_seconds": 0.17308604111894965,
+    "infer_ms_per_sample": 0.010517447663005441,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "shared two-arc distribution inside the annulus",
+      "prior": "standard Gaussian"
+    }
+  }
+]

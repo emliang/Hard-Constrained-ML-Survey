@@ -7,6 +7,8 @@ import torch.nn as nn
 
 from ..constraints.base import ConstraintSet, SupportsBoundaryRay, require_oracle
 from ..functional.gauge import gauge_map, squash_to_ball
+from ..constraints.toy2d import Annulus
+from ..generation.parameterization import AnnulusPolarMap
 from ..spec import EnforcerOutput, GuaranteeSpec
 
 
@@ -31,6 +33,23 @@ class GaugeParameterization(nn.Module):
         center = self.constraint.interior_point(x, ref=u)  # type: ignore[attr-defined]
         y = gauge_map(z, center, lambda dirs: self.constraint.boundary_distance(dirs, x))  # type: ignore[attr-defined]
         return EnforcerOutput(y=y, repaired=False, iters=1, converged=True)
+
+
+class AnnulusPolarHead(nn.Module):
+    """Predict a radius logit and an angle; fit the decoded point without encoding labels."""
+
+    def __init__(self, annulus: Annulus) -> None:
+        super().__init__()
+        self.polar = AnnulusPolarMap(annulus)
+        self.spec = GuaranteeSpec(
+            name="Annulus Polar Head", family="2.3", guarantee_basis="by_construction",
+            backward_mode="exact_autodiff", required_oracles=("decode_map",),
+            scope_assumptions="The decoded prediction lies in the annulus. Finite radius logits "
+                              "approach, but do not reach, either boundary in exact arithmetic.",
+        )
+
+    def forward(self, u: torch.Tensor) -> EnforcerOutput:
+        return EnforcerOutput(y=self.polar.decode(u), repaired=False, iters=1, converged=True)
 
 
 class ConvexCombinationLayer(nn.Module):

@@ -1,0 +1,297 @@
+[
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Unconstrained MLP",
+    "spec": {
+      "name": "Unconstrained MLP",
+      "family": "baseline",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.6451507369068177,
+    "mean_violation": 0.03785455726524359,
+    "feasible_rate": 0.61375,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.012024017632732168,
+      "mae": 0.0708015654657803
+    },
+    "train_seconds": 0.14628466707654297,
+    "infer_ms_per_sample": 0.00027807254809886217,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Post-Hoc Projection (2.4.2)",
+    "spec": {
+      "name": "Post-Hoc Projection",
+      "family": "2.4.2",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Forward-only numerical projection; check the returned residual."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 7.230327447871332e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.006670790793324693,
+      "mae": 0.05371641282998645
+    },
+    "train_seconds": 0.14628466707654297,
+    "infer_ms_per_sample": 0.0012431250070221722,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Radial Repair (2.4.3)",
+    "spec": {
+      "name": "Radial Gauge Repair",
+      "family": "2.4.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "interior_point",
+        "boundary_distance"
+      ],
+      "scope_assumptions": "Star-shaped / convex PlanarConvexSet with known interior point; non-orthogonal repair."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 2.331468351712829e-16,
+    "mean_violation": 1.3378187446733137e-17,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.007829750590796975,
+      "mae": 0.060250934905950085
+    },
+    "train_seconds": 0.14628466707654297,
+    "infer_ms_per_sample": 0.0003720825770869851,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Soft-Penalty Training (2.1.1)",
+    "spec": {
+      "name": "Soft-Penalty Training",
+      "family": "2.1.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Differentiable violation measure; no deployment-time feasibility guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.7796000417948636,
+    "mean_violation": 0.004778841986069869,
+    "feasible_rate": 0.87625,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.015858463640060046,
+      "mae": 0.0922994540342302
+    },
+    "train_seconds": 0.1593539579771459,
+    "infer_ms_per_sample": 0.0002741150092333555,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Soft Penalty + Projection (2.5)",
+    "spec": {
+      "name": "Soft Penalty + Post-Hoc Projection",
+      "family": "2.5",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Reuses the soft-penalty predictor and the post-hoc baseline's projection oracle. Check the returned residual."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.440892098500626e-16,
+    "mean_violation": 1.249000902703301e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.01506204624553469,
+      "mae": 0.09101691480968373
+    },
+    "train_seconds": 0.1593539579771459,
+    "infer_ms_per_sample": 0.0012632287689484656,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Unrolled Repair Layer (2.2.3)",
+    "spec": {
+      "name": "Unrolled Gradient Repair Layer",
+      "family": "2.2.3",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "unrolled",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Returns after 12 residual descent steps even if the check fails. The output is feasible to tolerance only when its returned residual passes."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0001724689168882687,
+    "mean_violation": 6.431292407807112e-06,
+    "feasible_rate": 0.90125,
+    "solver_failure_rate": 0.09875,
+    "utility_metrics": {
+      "mse": 0.005639029581237009,
+      "mae": 0.031990476102056006
+    },
+    "train_seconds": 0.7005953330080956,
+    "infer_ms_per_sample": 0.0019829688244499266,
+    "oracle_calls_per_sample": 13.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_ellipse_polygon",
+    "method": "Gauge Parameterization (2.3.3)",
+    "spec": {
+      "name": "Gauge Feasible-Set Parameterization",
+      "family": "2.3.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "interior_point",
+        "boundary_distance"
+      ],
+      "scope_assumptions": "Star-shaped / convex compact PlanarConvexSet with known interior point."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.014644794190102207,
+      "mae": 0.08433611470544385
+    },
+    "train_seconds": 0.22625608299858868,
+    "infer_ms_per_sample": 0.0003908851067535579,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  }
+]

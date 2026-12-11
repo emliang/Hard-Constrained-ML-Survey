@@ -3,7 +3,11 @@
 import torch
 
 from hcml.constraints import ClippedDisk
-from hcml.prediction import PostHocProjection, RadialRepairPostProcess
+from hcml.prediction import (
+    DifferentiableProjectionLayer,
+    PostHocProjection,
+    RadialRepairPostProcess,
+)
 
 
 if __name__ == "__main__":
@@ -12,4 +16,11 @@ if __name__ == "__main__":
 
     for repair in (PostHocProjection(K), RadialRepairPostProcess(K)):
         y = repair(u).y
-        print(repair.spec.name, y.tolist(), K.residual(y).item())
+        print(f"{repair.spec.name}: {y[0].tolist()} (residual: {K.residual(y).item():.3g})")
+
+    u.requires_grad_()
+    for mode in ("exact_autodiff", "straight_through"):
+        layer = DifferentiableProjectionLayer(K, backward_mode=mode)
+        y = layer(u).y
+        (grad,) = torch.autograd.grad(y[0, 0], u)
+        print(f"{mode}: {y[0].tolist()} -> {grad[0].tolist()}")

@@ -1,0 +1,367 @@
+[
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Unconstrained Flow",
+    "spec": {
+      "name": "Unconstrained Flow Matching",
+      "family": "3.3",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [],
+      "scope_assumptions": "Unconstrained baseline; no constraint enforcement."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.47207535833392633,
+    "mean_violation": 0.009755074742056905,
+    "feasible_rate": 0.90625,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.08696560913160416,
+      "angular_std": 1.5082789755717814
+    },
+    "train_seconds": 0.16480774991214275,
+    "infer_ms_per_sample": 0.010246093734167516,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Final-Only Projection",
+    "spec": {
+      "name": "Final-Only Projection",
+      "family": "3.3.4.restriction",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Numerical projection at the selected steps. Check the returned residual; does not guarantee the conditional law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 6.661338147750939e-16,
+    "mean_violation": 2.7755575615628915e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.08335422566975671,
+      "angular_std": 1.5094676179869544
+    },
+    "train_seconds": 0.16480774991214275,
+    "infer_ms_per_sample": 0.011455468775238842,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Penalty Flow (3.3.1)",
+    "spec": {
+      "name": "Penalty-Regularized Flow Matching",
+      "family": "3.3.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Encourages feasible endpoints during training; no sample-wise deployment guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.44530509296340903,
+    "mean_violation": 0.009502903044638753,
+    "feasible_rate": 0.91,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.09873439085413145,
+      "angular_std": 1.4973159587141642
+    },
+    "train_seconds": 0.19375662505626678,
+    "infer_ms_per_sample": 0.010465886152815074,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Gauge Param. Flow (3.3.3)",
+    "spec": {
+      "name": "Parameterization Flow Sampling",
+      "family": "3.3.3",
+      "guarantee_basis": "by_construction",
+      "backward_mode": null,
+      "required_oracles": [
+        "decode_map"
+      ],
+      "scope_assumptions": "Decoded endpoints lie in the convex set using its exact boundary rays. Finite latents approach its boundary. No target-law guarantee."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.1374740390044634,
+      "angular_std": 1.555011545139319
+    },
+    "train_seconds": 0.156315749976784,
+    "infer_ms_per_sample": 0.010437968885526061,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "latent",
+      "train_roundtrip_max_abs": 6.661338147750939e-16
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Guided Flow (3.3.4.1)",
+    "spec": {
+      "name": "Continuous Guidance Flow",
+      "family": "3.3.4.1",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Differentiable residual guidance; steers trajectories without guaranteeing exact feasibility."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.14027230617525066,
+    "mean_violation": 0.003643026196632625,
+    "feasible_rate": 0.90625,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.08405476142708375,
+      "angular_std": 1.5091145815957219
+    },
+    "train_seconds": 0.16480774991214275,
+    "infer_ms_per_sample": 0.028128332633059472,
+    "oracle_calls_per_sample": 35.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient",
+      "guidance_scale": 3.0
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Projected Flow (3.3.4.2)",
+    "spec": {
+      "name": "Projected Flow Sampling",
+      "family": "3.3.4.2",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Numerical projection at the selected steps. Check the returned residual; does not guarantee the conditional law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.10494463105997777,
+      "angular_std": 1.4992360729644023
+    },
+    "train_seconds": 0.16480774991214275,
+    "infer_ms_per_sample": 0.012955729907844216,
+    "oracle_calls_per_sample": 35.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "SMC Particle Search (3.3.4.4)",
+    "spec": {
+      "name": "SMC Particle Search Flow",
+      "family": "3.3.4.4",
+      "guarantee_basis": "empirical",
+      "backward_mode": null,
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Returns the least-violating of 6 particles per sample. No per-sample guarantee or lower bound on feasibility probability."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.45212538714501505,
+    "mean_violation": 0.007612676836237746,
+    "feasible_rate": 0.91625,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.09715833893156281,
+      "angular_std": 1.510547568743563
+    },
+    "train_seconds": 0.16480774991214275,
+    "infer_ms_per_sample": 0.07825000007869676,
+    "oracle_calls_per_sample": 30.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient",
+      "particles_per_output": 6,
+      "resample_every": 7,
+      "smc_beta": 15.0,
+      "smc_jitter": 0.03,
+      "smc_seed": 42
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Hybrid Penalty + Proj (3.4)",
+    "spec": {
+      "name": "Hybrid Penalty Flow + Final Projection",
+      "family": "3.4",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Numerical projection at the selected steps. Check the returned residual; does not guarantee the conditional law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 6.661338147750939e-16,
+    "mean_violation": 4.163336342344337e-18,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.0960115251005282,
+      "angular_std": 1.4984107133182887
+    },
+    "train_seconds": 0.19375662505626678,
+    "infer_ms_per_sample": 0.011989896302111447,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  }
+]

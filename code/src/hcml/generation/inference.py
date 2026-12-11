@@ -8,13 +8,14 @@ import torch
 
 from ..constraints.base import ConstraintSet, SupportsProjection, require_oracle
 from ..spec import GuaranteeSpec
+from ._validation import validate_steps
 
 
 class UnconstrainedFlowSampler:
     """Baseline unconstrained Euler flow sampler (for controlled single-variable comparison)."""
 
     def __init__(self, steps: int = 40) -> None:
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.spec = GuaranteeSpec(
             name="Unconstrained Flow Matching",
             family="3.3",
@@ -43,7 +44,7 @@ class GuidedFlowSampler:
     def __init__(self, constraint: ConstraintSet, guidance_scale: float = 2.0, steps: int = 40) -> None:
         self.constraint = constraint
         self.guidance_scale = float(guidance_scale)
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.spec = GuaranteeSpec(
             name="Continuous Guidance Flow",
             family="3.3.4.1",
@@ -85,7 +86,7 @@ class ProjectedFlowSampler:
     ) -> None:
         require_oracle(constraint, SupportsProjection, type(self).__name__)
         self.constraint = constraint
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.project_every = max(1, int(project_every))
         self.spec = GuaranteeSpec(
             name="Projected Flow Sampling",
@@ -136,7 +137,7 @@ class SMCSearchFlowSampler:
         seed: int = 0,
     ) -> None:
         self.constraint = constraint
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.num_particles = int(num_particles)
         self.beta = float(beta)
         self.resample_every = max(1, int(resample_every))
@@ -202,7 +203,7 @@ class FinalProjectionFlowSampler:
     def __init__(self, constraint: ConstraintSet, steps: int = 40, name: str = "Hybrid Flow + Final Projection") -> None:
         require_oracle(constraint, SupportsProjection, type(self).__name__)
         self.constraint = constraint
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.spec = GuaranteeSpec(
             name=name,
             family="3.4",

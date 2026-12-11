@@ -8,6 +8,7 @@ import torch
 
 from ..constraints.base import ConstraintSet, SupportsReflection, require_oracle
 from ..spec import GuaranteeSpec
+from ._validation import validate_steps
 
 
 class ReflectedFlowSampler:
@@ -16,7 +17,7 @@ class ReflectedFlowSampler:
     def __init__(self, constraint: ConstraintSet, steps: int = 40) -> None:
         require_oracle(constraint, SupportsReflection, type(self).__name__)
         self.constraint = constraint
-        self.steps = int(steps)
+        self.steps = validate_steps(steps)
         self.spec = GuaranteeSpec(
             name="Reflected Flow Sampling",
             family="3.3.2.1",

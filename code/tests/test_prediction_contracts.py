@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from hcml.constraints import AffineEqualityConstraint, BudgetSimplex, ClippedDisk
+from hcml.constraints import AffineEqualityConstraint, BoxConstraint, BudgetSimplex, ClippedDisk
 from hcml.prediction import (
     ConvexCombinationLayer,
     DifferentiableProjectionLayer,
@@ -40,6 +40,25 @@ def test_differentiable_projection_ood_feasibility_and_grad(constraint, mode):
     loss.backward()
     assert u.grad is not None
     assert bool(torch.isfinite(u.grad).all()), "Found NaN/Inf gradient at boundary or OOD point"
+
+
+def test_straight_through_preserves_projection_even_for_large_inputs():
+    constraint = BoxConstraint([1.0], [2.0])
+    u = torch.tensor([[2.0**56]], dtype=torch.float64, requires_grad=True)
+    layer = DifferentiableProjectionLayer(constraint, backward_mode="straight_through")
+    y = layer(u).y
+    assert torch.equal(y, constraint.project(u))
+    assert bool(constraint.is_feasible(y).all())
+    (grad,) = torch.autograd.grad(y.sum(), u)
+    assert torch.equal(grad, torch.ones_like(u))
+
+
+@pytest.mark.parametrize("layer", [PostHocProjection, DifferentiableProjectionLayer])
+def test_projection_layers_do_not_report_success_for_inconsistent_equalities(layer):
+    A = torch.ones((2, 1), dtype=torch.float64)
+    b = torch.tensor([0.0, 1.0], dtype=torch.float64)
+    with pytest.raises(ValueError, match="Affine projection residual.*exceeds tolerance"):
+        layer(AffineEqualityConstraint(A, b))(torch.zeros((1, 1), dtype=torch.float64))
 
 
 @pytest.mark.parametrize(

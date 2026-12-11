@@ -7,70 +7,98 @@
   letter-spacing: 0;
 }
 
-.code-page .page-head p { margin: 0; }
-.code-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 15px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.code-section { padding: 25px 0; scroll-margin-top: 20px; }
-.code-section + .code-section { border-top: 1px solid var(--rule); }
-.code-section h2 { margin: 0 0 8px; font-size: 1.5rem; }
-.code-section h3 { margin: 25px 0 10px; }
-.code-lead { max-width: 78ch; margin: 0 0 15px; }
-.code-example-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px 24px;
-  align-items: start;
-}
-.code-snippet {
-  margin: 0 0 8px;
-  padding: 14px 16px;
-  overflow: auto;
-  background: #fff;
-  border: 1px solid var(--rule);
-  font-size: 0.83rem;
-  line-height: 1.5;
-}
-.code-snippet code { font-family: var(--mono); }
-.code-outcome p { margin: 12px 0; }
-.code-result caption {
-  padding-bottom: 7px;
-  text-align: left;
-  font-weight: 600;
-}
-.code-result :is(th, td) { padding: 6px 8px; }
-.code-result td { font-family: var(--mono); }
-.code-equations { margin: 0; padding-left: 1.15em; font-size: 0.9rem; }
-.code-equations li + li { margin-top: 4px; }
-.code-trace, .code-bench figure { margin: 0; }
-.code-trace img { display: block; max-width: 100%; height: auto; }
-.code-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  color: var(--muted);
-  font-size: 0.83rem;
-}
-.code-legend span::before {
-  content: "";
-  display: inline-block;
-  width: 1.05em;
-  margin-right: 0.35em;
-  vertical-align: 0.26em;
-  border-top: 2px dashed #a13d2b;
-}
-.code-legend span:nth-child(2)::before { border-top: 2px solid #20635a; }
-.code-legend span:nth-child(3)::before { border-top: 0.55em solid #e6f2ed; }
-.code-bench figcaption { margin-top: 7px; color: var(--muted); font-size: 0.88rem; }
+.code-page .page-head { padding-block: 28px 13px; }
+.code-page .page-head p { max-width: 78ch; margin: 0 0 10px; }
+.bench-content { position: relative; padding-top: 14px; scroll-margin-top: 12px; }
+.code-section { padding: 20px 0; scroll-margin-top: 20px; }
+.code-section + .code-section { border-top: 1px solid var(--rule-strong); }
+.code-section h2 { margin: 0; font-size: 1.5rem; }
+.code-resources { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .code-bench .table-wrap { margin-top: 14px; }
 .code-bench table { min-width: 660px; }
-@media (max-width: 850px) {
-  .code-example-grid { grid-template-columns: minmax(0, 1fr); }
+.bench-study { margin-top: 18px; scroll-margin-top: 20px; }
+.bench-study + .bench-study { border-top: 1px solid var(--rule); padding-top: 20px; }
+.bench-study-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 10px;
+}
+.code-section .bench-study-heading h3 { margin: 0; font-size: 1.23rem; }
+.bench-study-heading h3 span { color: var(--muted); font-size: 0.85rem; font-weight: 400; white-space: nowrap; }
+.bench-jumps, .bench-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 17px;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.bench-jumps a { text-decoration: underline; text-underline-offset: 4px; }
+.bench-nav-group { display: flex; flex-wrap: wrap; gap: 4px 11px; }
+.bench-nav-group strong { min-width: 64px; }
+.bench-study-note { margin: 9px 0 0; max-width: 75ch; color: var(--muted); font-size: 0.88rem; }
+.bench-content > .bench-study-note { margin: 0 0 7px; }
+.bench-keys { list-style: none; color: var(--muted); }
+.bench-keys li { display: inline-flex; align-items: center; gap: 6px; }
+.bench-key-set { width: 10px; height: 8px; border: 1px solid #548478; background: #e6f2ed; }
+.bench-key-pass { width: 8px; height: 8px; border-radius: 50%; background: #176961; }
+.bench-key-fail { color: #aa422b; font-size: 1rem; font-weight: 700; line-height: 1; }
+.bench-key-ref { width: 8px; height: 8px; border-radius: 50%; background: #969d98; }
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 18px;
+  padding: 7px 12px 12px;
+  border-block: 1px solid var(--rule);
+  background: #fff;
+}
+.bench-panel { min-width: 0; }
+.bench-extra-heading { margin: 15px 0 6px; font-size: 0.94rem; }
+.bench-panel figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 3.4rem;
+  margin: 0 0 2px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.bench-panel img { aspect-ratio: 1; }
+.bench-panel-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  margin: 3px 0 0;
+  font-size: 0.73rem;
+  line-height: 1.25;
+}
+.bench-panel-stats div { display: inline-flex; gap: 3px; align-items: baseline; }
+.bench-panel-stats dt { color: var(--muted); }
+.bench-panel-stats dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.bench-panel-stats .bench-rate-miss dd { color: #9b3d29; }
+.bench-panel-note { margin: 0; color: var(--muted); font-size: 0.73rem; line-height: 1.3; }
+.bench-detail { margin-top: 16px; padding-block: 8px; border-block: 1px solid var(--rule); }
+.bench-detail summary { width: fit-content; color: var(--link); cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.bench-detail summary:focus-visible, .bench-detail .table-wrap:focus-visible, .bench-study-heading a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.bench-footer { margin-top: 16px; }
+.bench-footer p { margin: 0 0 5px; }
+@media (max-width: 725px) {
+  .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding-inline: 6px; }
+  .bench-panel figcaption { min-height: 5.5rem; }
+}
+@media (min-width: 1240px) {
+  .bench-nav-slot { position: absolute; inset: 14px calc(100% + 18px) 0 auto; width: 124px; }
+  .bench-jumps { position: sticky; top: 18px; display: grid; gap: 13px; margin: 0; }
+  .bench-nav-group { display: grid; gap: 3px; }
+  .bench-nav-group a { text-decoration: none; }
+  .bench-nav-group a:hover { text-decoration: underline; }
 }
 
 .guide-layout :is(a, summary):focus-visible,

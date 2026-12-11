@@ -19,6 +19,7 @@ from hcml.constraints import (
     SupportsReflection,
     require_oracle,
 )
+from hcml.functional import project_affine_eq
 
 
 ALL_PROJECTABLE = [
@@ -91,6 +92,32 @@ def test_affine_constraint_preserves_float64_coefficients():
     torch.testing.assert_close(y[:, 0], b / A[0, 0], atol=1e-12, rtol=0.0)
     torch.testing.assert_close(y[:, 1], u[:, 1])
     assert float((y @ A.T - b).abs().max()) <= 1e-12
+
+
+def test_affine_projection_keeps_a_small_but_resolvable_constraint():
+    A = torch.diag(torch.tensor([1.0, 1e-9], dtype=torch.float64))
+    b = torch.ones(2, dtype=torch.float64)
+    u = torch.zeros((1, 2), dtype=torch.float64)
+    y = project_affine_eq(u, A, b)
+    torch.testing.assert_close(y @ A.T, b.unsqueeze(0), atol=1e-12, rtol=0)
+    with pytest.raises(ValueError, match="Affine projection residual.*exceeds tolerance"):
+        project_affine_eq(u, A, b, rcond=1e-8)
+
+
+def test_affine_projection_checks_residual_after_output_cast():
+    A = torch.ones((1, 1), dtype=torch.float64)
+    b = torch.tensor([1.0 + 2.0**-25], dtype=torch.float64)
+    constraint = AffineEqualityConstraint(A, b, tol=1e-9)
+    torch.testing.assert_close(constraint.project(torch.zeros_like(b)), b, atol=0, rtol=0)
+    with pytest.raises(ValueError, match="Affine projection residual.*exceeds tolerance"):
+        constraint.project(torch.zeros(1, dtype=torch.float32))
+
+
+def test_affine_projection_allows_consistent_redundant_rows():
+    A = torch.tensor([[1.0, 1.0], [2.0, 2.0]], dtype=torch.float64)
+    b = torch.tensor([1.0, 2.0], dtype=torch.float64)
+    y = project_affine_eq(torch.zeros(2, dtype=torch.float64), A, b)
+    torch.testing.assert_close(y, torch.full_like(y, 0.5))
 
 
 @pytest.mark.parametrize(
