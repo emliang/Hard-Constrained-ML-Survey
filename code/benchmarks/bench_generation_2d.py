@@ -11,10 +11,9 @@ from dataclasses import replace
 
 import torch
 
-from hcml.constraints import Annulus, ConstraintSet, PlanarConvexSet
+from hcml.constraints import Annulus, AnnulusPolarMap, ConstraintSet, PlanarConvexSet
 from hcml.eval import evaluate_generation, render_markdown_table, save_records_json
 from hcml.generation import (
-    AnnulusPolarMap,
     FinalProjectionFlowSampler,
     GuidedFlowSampler,
     InteriorGaugeMap,

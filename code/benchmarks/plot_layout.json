@@ -1,20 +1,24 @@
 {
   "prediction": {
-    "matched": [
-      {
-        "title": "Standard training",
-        "panels": [
-          ["standard-raw", "Unconstrained MLP", "No projection"],
-          ["standard-proj", "Post-Hoc Projection (2.4.2)", "Post-hoc projection"]
-        ]
+    "studies": {
+      "prediction-ellipse-polygon": {
+        "stem": "prediction_ellipse_polygon_2d",
+        "constraint": "convex ellipse–polygon intersection",
+        "nav": "Convex intersection",
+        "note": "A rotated ellipse clipped by linear facets. Numerical projection is assessed by the returned residual; the gauge map stays inside the set by construction. Read MSE within the same set."
       },
-      {
-        "title": "Soft-penalty training",
-        "panels": [
-          ["penalty-raw", "Soft-Penalty Training (2.1.1)", "No projection"],
-          ["penalty-proj", "Soft Penalty + Projection (2.5)", "Post-hoc projection"]
-        ]
+      "prediction-annulus": {
+        "stem": "prediction_annulus_2d",
+        "constraint": "nonconvex annulus",
+        "nav": "Nonconvex annulus",
+        "note": "MSE and max residual are within-set metrics. Unlike exact projection, finite unrolled repair requires checking the returned residual."
       }
+    },
+    "matched": [
+      ["standard-raw", "Unconstrained MLP"],
+      ["standard-proj", "Post-Hoc Projection (2.4.2)"],
+      ["penalty-raw", "Soft-Penalty Training (2.1.1)"],
+      ["penalty-proj", "Soft Penalty + Projection (2.5)"]
     ],
     "other": [
       ["primal-dual", "Primal-Dual Lagrangian (2.1.2)"],
@@ -29,15 +33,25 @@
     ]
   },
   "generation": {
-    "matched": [
-      {
-        "panels": [
-          ["raw", "Unconstrained Flow", "No projection"],
-          ["final", "Final-Only Projection", "Final only"],
-          ["each", "Projected Flow (3.3.4.2)", "Every step"],
-          ["target", null, "Target samples"]
-        ]
+    "studies": {
+      "generation-ellipse-polygon": {
+        "stem": "generation_ellipse_polygon_2d",
+        "constraint": "convex ellipse–polygon intersection",
+        "nav": "Convex intersection",
+        "note": "Projection schedules, residual guidance, and particle search share the unpenalized flow and Gaussian starting draws."
+      },
+      "generation": {
+        "stem": "generation_2d",
+        "constraint": "nonconvex annulus",
+        "nav": "Nonconvex annulus",
+        "note": "Two target modes inside the ring. Reflected Flow starts uniformly on the annulus. Read sliced W₂ within each set: the reference distributions differ."
       }
+    },
+    "matched": [
+      ["raw", "Unconstrained Flow"],
+      ["final", "Final-Only Projection"],
+      ["each", "Projected Flow (3.3.4.2)"],
+      ["target", null, "Target samples"]
     ],
     "other": [
       ["penalty", "Penalty Flow (3.3.1)"],

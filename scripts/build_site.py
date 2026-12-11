@@ -3000,10 +3000,9 @@ def _render_bench_study(
 ) -> str:
     metric, label = ("mse", "Test MSE ↓") if task == "prediction" else ("sliced_w2", "Sliced W₂ ↓")
     table = _render_bench_table(records, metric, label)
-    groups = layout["matched"]
+    matched = layout["matched"]
     other = [panel for panel in layout["other"] if panel[1] in records]
     other.sort(key=lambda panel: panel[1] not in shared)
-    matched = [panel for group in groups for panel in group["panels"]]
     panels = matched + other
     methods = [panel[1] for panel in panels]
     methods = [method for method in methods if method is not None]
@@ -3028,7 +3027,7 @@ def _render_bench_study(
         else:
             row = records[method]
             label = method.removesuffix(f" ({row['spec']['family']})")
-            if label_override and panel in other:
+            if label_override:
                 label = label_override[0]
             rate_class = ' class="bench-rate-miss"' if row["feasible_rate"] < 1 else ""
             stats = (
@@ -3145,30 +3144,21 @@ def build_code(data: dict) -> str:
     results = ROOT / "code" / "results"
     layout = json.loads((ROOT / "code" / "benchmarks" / "plot_layout.json").read_text(encoding="utf-8"))
     viewports = json.loads((results / "panel_viewports.json").read_text(encoding="utf-8"))
-    studies = (
-        ("prediction", "prediction-ellipse-polygon", "prediction_ellipse_polygon_2d", "convex ellipse–polygon intersection",
-         "A rotated ellipse clipped by linear facets. Numerical projection is assessed by the returned residual; "
-         "the gauge map stays inside the set by construction. Read MSE within the same set."),
-        ("prediction", "prediction-annulus", "prediction_annulus_2d", "nonconvex annulus",
-         "MSE and max residual are within-set metrics. Unlike exact projection, finite unrolled repair "
-         "requires checking the returned residual."),
-        ("generation", "generation-ellipse-polygon", "generation_ellipse_polygon_2d", "convex ellipse–polygon intersection",
-         "Projection schedules, residual guidance, and particle search share the unpenalized flow and Gaussian starting draws."),
-        ("generation", "generation", "generation_2d", "nonconvex annulus",
-         "Two target modes inside the ring. Reflected Flow starts uniformly on the annulus. "
-         "Read sliced W₂ within each set: the reference distributions differ."),
-    )
-    records = {key: _bench_records(results, stem, layout[task]) for task, key, stem, _, _ in studies}
-    shared = {
-        "prediction": records["prediction-ellipse-polygon"].keys() & records["prediction-annulus"].keys(),
-        "generation": records["generation-ellipse-polygon"].keys() & records["generation"].keys(),
-    }
-    benchmarks = {
-        key: _render_bench_study(
-            results, task, key, constraint, layout[task], records[key], shared[task], viewports[key], context,
+    benchmarks, jumps = {}, {}
+    for task, config in layout.items():
+        studies = config["studies"]
+        records = {key: _bench_records(results, study["stem"], config) for key, study in studies.items()}
+        shared = set.intersection(*(set(rows) for rows in records.values()))
+        jumps[task] = "\n            ".join(
+            f'<a href="#benchmark-{esc(key)}" aria-label="{task.capitalize()}: {esc(study["constraint"])}">{esc(study["nav"])}</a>'
+            for key, study in studies.items()
         )
-        for task, key, _, constraint, context in studies
-    }
+        benchmarks[task] = "\n        ".join(
+            _render_bench_study(
+                results, task, key, study["constraint"], config, records[key], shared, viewports[key], study["note"],
+            )
+            for key, study in studies.items()
+        )
 
     body = f"""
   <main class="wrap code-page code-bench">
@@ -3185,13 +3175,11 @@ def build_code(data: dict) -> str:
         <nav class="bench-jumps" aria-label="Benchmarks">
           <div class="bench-nav-group">
             <strong>Prediction</strong>
-            <a href="#benchmark-prediction-ellipse-polygon" aria-label="Prediction: convex ellipse–polygon intersection">Convex intersection</a>
-            <a href="#benchmark-prediction-annulus" aria-label="Prediction: nonconvex annulus">Nonconvex annulus</a>
+            {jumps["prediction"]}
           </div>
           <div class="bench-nav-group">
             <strong>Generation</strong>
-            <a href="#benchmark-generation-ellipse-polygon" aria-label="Generation: convex ellipse–polygon intersection">Convex intersection</a>
-            <a href="#benchmark-generation" aria-label="Generation: nonconvex annulus">Nonconvex annulus</a>
+            {jumps["generation"]}
           </div>
         </nav>
       </div>
@@ -3205,13 +3193,11 @@ def build_code(data: dict) -> str:
       </ul>
       <section class="code-section" id="prediction" aria-labelledby="code-prediction-heading">
         <h2 id="code-prediction-heading">Prediction</h2>
-        {benchmarks["prediction-ellipse-polygon"]}
-        {benchmarks["prediction-annulus"]}
+        {benchmarks["prediction"]}
       </section>
       <section class="code-section" id="generation" aria-labelledby="code-generation-heading">
         <h2 id="code-generation-heading">Generation</h2>
         <p class="bench-study-note">Feasibility refers to returned samples, not agreement with the target distribution. Compare sliced W₂ within each set.</p>
-        {benchmarks["generation-ellipse-polygon"]}
         {benchmarks["generation"]}
       </section>
     </div>

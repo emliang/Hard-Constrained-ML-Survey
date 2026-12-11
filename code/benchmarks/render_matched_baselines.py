@@ -56,7 +56,8 @@ def render_panel(path, values, passed, limit, regions, *, target=None, reference
     return int((~inside).sum())
 
 
-def render_group(task, stem, asset_key, tensor_group, target_key, layout):
+def render_group(task, stem, asset_key, layout):
+    tensor_group, target_key = ("predictions", "y_true") if task == "prediction" else ("samples", "target")
     data = torch.load(RESULTS / f"{stem}_outputs.pt", map_location="cpu", weights_only=True)
     records = {
         row["method"]: row
@@ -104,7 +105,7 @@ def render_group(task, stem, asset_key, tensor_group, target_key, layout):
     else:
         raise ValueError(f"Unsupported plot geometry: {constraint_type}")
 
-    panels = [panel[:2] for group in layout["matched"] for panel in group["panels"]]
+    panels = [panel[:2] for panel in layout["matched"]]
     for group in ("other", "examples_only"):
         panels.extend(panel[:2] for panel in layout[group] if panel[1] in records)
     expected = [method for _, method in panels if method is not None]
@@ -131,11 +132,7 @@ def render_group(task, stem, asset_key, tensor_group, target_key, layout):
 if __name__ == "__main__":
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     viewports = {}
-    for task, stem, key, tensor_group, target_key in (
-        ("prediction", "prediction_ellipse_polygon_2d", "prediction-ellipse-polygon", "predictions", "y_true"),
-        ("prediction", "prediction_annulus_2d", "prediction-annulus", "predictions", "y_true"),
-        ("generation", "generation_2d", "generation", "samples", "target"),
-        ("generation", "generation_ellipse_polygon_2d", "generation-ellipse-polygon", "samples", "target"),
-    ):
-        viewports[key] = render_group(task, stem, key, tensor_group, target_key, layout[task])
+    for task, config in layout.items():
+        for key, study in config["studies"].items():
+            viewports[key] = render_group(task, study["stem"], key, config)
     (RESULTS / "panel_viewports.json").write_text(json.dumps(viewports, indent=2) + "\n", encoding="utf-8")

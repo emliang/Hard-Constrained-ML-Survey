@@ -6,9 +6,9 @@ import torch
 import torch.nn as nn
 
 from ..constraints.base import ConstraintSet, SupportsBoundaryRay, require_oracle
-from ..functional.gauge import gauge_map, squash_to_ball
+from ..constraints.polar import AnnulusPolarMap
 from ..constraints.toy2d import Annulus
-from ..generation.parameterization import AnnulusPolarMap
+from ..functional.gauge import gauge_map, squash_to_ball
 from ..spec import EnforcerOutput, GuaranteeSpec
 
 

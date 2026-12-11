@@ -14,10 +14,12 @@ from .basic import (
 )
 from .toy2d import Annulus, BudgetSimplex, ClippedDisk
 from .planar import PlanarConvexSet
+from .polar import AnnulusPolarMap
 
 __all__ = [
     "AffineEqualityConstraint",
     "Annulus",
+    "AnnulusPolarMap",
     "BallConstraint",
     "BoxConstraint",
     "BudgetSimplex",

@@ -9,6 +9,7 @@ cd code
 python -m pip install -e .
 python examples/prediction_clipped_disk.py
 python examples/generation_annulus.py
+python examples/convex_nonconvex.py
 python examples/annulus_polar.py
 ```
 
@@ -20,6 +21,8 @@ python examples/annulus_polar.py
   start at the same feasible point and use the same velocity. Final projection
   constrains the returned sample only. Projecting every update constrains the
   corrected discrete states. Neither guarantees a target conditional law.
+- [Disk vs. annulus](examples/convex_nonconvex.py). Compare the same prediction
+  inputs and Euler updates on both sets without training a model.
 - [Annulus-only polar coordinates](examples/annulus_polar.py). Run the polar
   prediction head and latent flow sampler without training. The two annulus
   benchmark commands below also run the trained versions. Both polar methods
@@ -31,11 +34,6 @@ rounding it to float32 does not recover lost precision.
 Affine projection checks the returned point against the original equations
 after casting, and raises on a residual above its absolute tolerance
 (`1e-6` by default). Use the constraint's `tol` to state a different tolerance.
-
-The Code page and the example tests share [expected outputs](examples/expected.json).
-[Disk vs. annulus](examples/convex_nonconvex.py) isolates geometry by reusing the
-same prediction inputs and Euler updates on both sets. It does not train a model
-or add a benchmark.
 
 ## Reference benchmarks
 
@@ -70,8 +68,8 @@ The no-projection, final-only, and every-step runs share the same
 unpenalized flow, Gaussian starts, and 35 Euler steps with Guided Flow and
 SMC particle search. Guidance and search do not guarantee feasibility;
 the SMC setting uses six particles per output. Gauge Flow (convex set) and
-the example-only Polar Flow (annulus)
-verify a training-data encode/decode round trip before fitting a separate
+the example-only Polar Flow (annulus) verify a training-data encode/decode
+round trip before fitting a separate
 flow to encoded targets. Both start from a standard Gaussian in **latent**
 coordinates and decode once at the end. Gauge encoding requires strictly
 interior targets. The endpoint is feasible; the decoded law is not guaranteed.
@@ -94,10 +92,13 @@ The [original comparison notebook](notebooks/hcml_2d_visual_comparison.ipynb) co
 clipped-disk prediction and annulus generation. It reads
 the saved JSON and tensor outputs by default, and regenerates the plots without
 retraining. The Code page uses individual plots so method labels stay readable
-at different screen widths. After updating saved benchmark records, update
-[`plot_layout.json`](benchmarks/plot_layout.json) for any new methods and run
-`python benchmarks/render_matched_baselines.py` with Matplotlib installed
-to refresh plots for all four benchmarks. Plots share a window within each
+at different screen widths. The page and plot script share
+[`plot_layout.json`](benchmarks/plot_layout.json): `studies` lists the displayed
+scenarios and their result files in reading order; `examples_only` keeps a
+method runnable without listing it in the main comparison. After updating
+saved benchmark outputs, run `python benchmarks/render_matched_baselines.py`
+with Matplotlib installed to refresh the plots without retraining.
+Plots share a window within each
 set; the page reports the number of outputs outside that window. Numerical
 metrics still use every output.
 

@@ -2,8 +2,8 @@
 
 import torch
 
-from hcml.constraints import Annulus
-from hcml.generation import AnnulusPolarMap, ReparamFlowSampler
+from hcml.constraints import Annulus, AnnulusPolarMap
+from hcml.generation import ReparamFlowSampler
 from hcml.prediction import AnnulusPolarHead
 
 

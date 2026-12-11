@@ -1,4 +1,4 @@
-"""Run the displayed scripts against the values rendered on the Code page."""
+"""Run the package examples and check their numerical outputs."""
 
 import ast
 import json
@@ -42,6 +42,15 @@ def test_annulus_web_example():
         states, calls = output[method].split(" (projection calls: ")
         assert ast.literal_eval(states) == [[x1, 0.0] for x1 in expected["states"]]
         assert int(calls.removesuffix(")")) == expected["calls"]
+
+
+def test_annulus_polar_example():
+    output = run_example("annulus_polar.py")
+    predicted = ast.literal_eval(output["Prediction radii"])
+    generated = ast.literal_eval(output["Generation radii"])
+    assert predicted == pytest.approx([1.5, 1.731058578630005])
+    assert len(generated) == 4
+    assert all(1.0 < radius < 2.0 for radius in generated)
 
 
 def test_convex_nonconvex_web_example():
