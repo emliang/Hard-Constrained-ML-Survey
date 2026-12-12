@@ -3,20 +3,23 @@
 
 [Home](../../README.md) · [Docs Index](../index.md) · [Guarantee Terminology](guarantee-terminology.md)
 
-Hard-constraint claims should be reported along four axes.
+Evaluate the result after all correction, decoding and selection steps.
 
 ## 1. Constraint satisfaction
 
-Report the guarantee type, residuals, tolerances, violation rates, and recovery failures.
+State whether the requirement concerns individual outputs or a distribution. Give tolerances, residuals and the share of outputs with any violation.
 
-## 2. Output utility
+<a name="2-output-utility"></a>
+## 2. Output quality
 
-Report task accuracy, objective gap, sample quality, downstream success, diversity, or application-specific utility.
+Compare prediction error or objective gap on jointly solved cases. For generation, check target fidelity or the diversity and value of retained designs.
 
-## 3. Training and inference cost
+<a name="3-training-and-inference-cost"></a>
+## 3. Computational cost
 
-Report training overhead, inference latency, solver or sampler calls, iteration counts, and memory use.
+Separate training, verification and setup from online latency and memory. Charge rejected samples and failed repairs to the cost per valid output.
 
-## 4. Scope and assumptions
+<a name="4-scope-and-assumptions"></a>
+## 4. Applicability and assumptions
 
-Report the supported constraint class, domain, solver/oracle/map validity conditions, and discretization assumptions.
+State the constraint geometry and input domain. Identify required solvers, oracles or feasible starting points and any discretization limits.

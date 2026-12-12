@@ -3,7 +3,7 @@
 
 [Home](../../README.md) · [Docs Index](../index.md) · [Guarantee Terminology](../evaluation/guarantee-terminology.md)
 
-When a paper says that a method satisfies hard constraints, read the claim as a contract. The contract has a mechanism, evidence, cost, and scope.
+Start with what reaches the user. Is it a raw prediction, a corrected decision, a completed sample or a distribution? A guarantee about an intermediate step may not cover that result.
 
 ## 1. Identify the enforcement mechanism
 
@@ -28,13 +28,14 @@ Then ask why the output should be feasible.
 | By construction | Is the map valid, and does it cover the intended feasible set? |
 | Solver tolerance | What tolerance, termination rule, and solver failure mode are reported? |
 | Certificate | What input/output region is certified, and how tight is the relaxation? |
-| Convergence | What assumptions are required, and is finite-time behavior reported? |
-| Probabilistic | What probability statement is made, and under which distribution? |
+| Finite-step or asymptotic | Does the analysis cover the actual stopping point or only the limit? |
+| Probabilistic | Is the probability over the algorithm's randomness or the uncertainty in the task? |
 | Empirical | Are residuals, violation rates, and stress tests reported? |
 
-## 3. Check output utility
+<a name="3-check-output-utility"></a>
+## 3. Check output quality
 
-Feasibility alone is not enough. A repaired prediction, constrained sample, or decoded sequence may satisfy the constraint while losing task quality.
+Judge quality after repair or selection. A completed sample may be valid even when the generator puts too much mass on the boundary. An expected score can conceal individual violations.
 
 Look for:
 
@@ -45,22 +46,24 @@ Look for:
 - downstream success,
 - application-specific utility.
 
-## 4. Check enforcement cost
+<a name="4-check-enforcement-cost"></a>
+## 4. Check computational cost
 
-The cost may move from training to inference.
+Separate reusable setup and training from the work needed to return one valid output.
 
 Report or look for:
 
 - extra loss terms or dual updates,
 - verifier or solver calls,
 - projection or repair iterations,
-- sampler steps,
+- sampler steps, rejected candidates and failed corrections,
 - decoding overhead,
 - memory use,
 - latency under deployment conditions.
 
-## 5. Check scope
+<a name="5-check-scope"></a>
+## 5. Check applicability and assumptions
 
 A hard-constraint claim may apply only under a specific geometry, bounded input region, oracle, discretization, or solver condition.
 
-The most useful papers state this scope explicitly. When the scope is hidden, treat the claim cautiously.
+Can you supply the projection, feasible starting point or certificate for each new instance? Check which parts must be recomputed when the constraints change.

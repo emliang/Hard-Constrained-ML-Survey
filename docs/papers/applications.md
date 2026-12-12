@@ -10,11 +10,11 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 - [6.1 AI for Optimization and Control](#61-ai-for-optimization-and-control)
   - [6.1.1 Optimal Power Flow](#611-optimal-power-flow)
-  - [6.1.2 Trajectory Optimization](#612-trajectory-optimization)
+  - [6.1.2 Trajectory Planning and Control](#612-trajectory-planning-and-control)
 - [6.2 Scientific Computing and Discovery](#62-scientific-computing-and-discovery)
   - [6.2.1 Physics-Informed Learning](#621-physics-informed-learning)
   - [6.2.2 Molecular and Material Design](#622-molecular-and-material-design)
-- [6.3 Structured and Evaluator-Guided Generation](#63-structured-and-evaluator-guided-generation)
+- [6.3 Evaluating Generated Content](#63-evaluating-generated-content)
 - [6.4 Cross-Domain Evaluation Guidance](#64-cross-domain-evaluation-guidance)
 
 <a name="41-ai-for-optimization-and-control"></a>
@@ -47,14 +47,20 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 <a name="412-trajectory-optimization"></a>
 
-### 6.1.2 Trajectory Optimization
+<a name="412-trajectory-planning-and-control"></a>
+
+<a name="612-trajectory-optimization"></a>
+
+### 6.1.2 Trajectory Planning and Control
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
 | 1 | training-accounted invariant-set projection | [Approximating Explicit Model Predictive Control Using Constrained Neural Networks](https://erl.ucsd.edu/ref/Chen_DeepMPC_ACC18.pdf) | ACC | 2018 |
 | 2 | adaptive CBF-QP safety filter | [Adaptive Safety with Control Barrier Functions](https://arxiv.org/pdf/1910.00555) | ACC | 2020 |
 | 3 | differentiable CBF-QP safety layer | [BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control](https://doi.org/10.1109/TRO.2023.3249564) | IEEE T-RO | 2023 |
-| 4 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
+| 4 | projected diffusion sampling | [Constrained Synthesis with Projected Diffusion Models](https://openreview.net/forum?id=FsdB3I9Y24) | NeurIPS | 2024 |
+| 5 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
+| 6 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -70,13 +76,20 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 |---:|---|---|---|---:|
 | 1 | analytic conservation completion layer | [Enforcing Analytic Constraints in Neural Networks Emulating Physical Systems](https://arxiv.org/abs/1909.00912) | arXiv | 2019 |
 | 2 | linear-operator parameterization | [Linearly Constrained Neural Networks](https://arxiv.org/abs/2002.01600) | arXiv | 2020 |
-| 3 | training-side constrained optimization | [Physics-Informed Neural Networks with Hard Constraints for Inverse Design](https://arxiv.org/abs/2102.04626) | arXiv | 2021 |
-| 4 | distance-function boundary construction | [Exact imposition of boundary conditions with distance functions in physics-informed deep neural networks](https://doi.org/10.1016/j.cma.2021.114333) | Comput. Methods Appl. Mech. Eng. | 2022 |
-| 5 | space-time divergence-free parameterization | [Neural Conservation Laws: A Divergence-Free Perspective](https://arxiv.org/abs/2210.01741) | NeurIPS | 2022 |
-| 6 | hard-constrained neural fields | [Neural Fields with Hard Constraints of Arbitrary Differential Order](https://openreview.net/forum?id=oO1IreC6Sd) | NeurIPS | 2023 |
-| 7 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
-| 8 | flux-divergence conservation architecture | [Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs](https://arxiv.org/abs/2608.18148) | arXiv | 2026 |
-| 9 | autoregressive neural operators on solver manifolds | [Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds](https://arxiv.org/abs/2611.19753) | arXiv | 2026 |
+| 3 | physics-informed ML overview | [Physics-informed machine learning](https://doi.org/10.1038/s42254-021-00314-5) | Nat. Rev. Phys. | 2021 |
+| 4 | training-side constrained optimization | [Physics-Informed Neural Networks with Hard Constraints for Inverse Design](https://arxiv.org/abs/2102.04626) | arXiv | 2021 |
+| 5 | distance-function boundary construction | [Exact imposition of boundary conditions with distance functions in physics-informed deep neural networks](https://doi.org/10.1016/j.cma.2021.114333) | Comput. Methods Appl. Mech. Eng. | 2022 |
+| 6 | space-time divergence-free parameterization | [Neural Conservation Laws: A Divergence-Free Perspective](https://arxiv.org/abs/2210.01741) | NeurIPS | 2022 |
+| 7 | PIML problems / methods / applications | [Physics-informed machine learning: A survey on problems, methods and applications](https://arxiv.org/pdf/2211.08064) | arXiv | 2022 |
+| 8 | hard-constrained neural fields | [Neural Fields with Hard Constraints of Arbitrary Differential Order](https://openreview.net/forum?id=oO1IreC6Sd) | NeurIPS | 2023 |
+| 9 | physics-informed computer vision | [Physics-informed computer vision: A review and perspectives](https://dl.acm.org/doi/10.1145/3689037) | ACM CSUR | 2024 |
+| 10 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
+| 11 | PINN techniques and trends | [Understanding physics-informed neural networks: techniques, applications, trends, and challenges](https://doi.org/10.3390/ai5030074) | AI | 2024 |
+| 12 | physics-constrained flow fine-tuning | [Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems](https://arxiv.org/pdf/2508.09156) | arXiv | 2025 |
+| 13 | physics-informed diffusion training | [Physics-Informed Diffusion Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html) | ICLR | 2025 |
+| 14 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
+| 15 | flux-divergence conservation architecture | [Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs](https://arxiv.org/abs/2608.18148) | arXiv | 2026 |
+| 16 | autoregressive neural operators on solver manifolds | [Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds](https://arxiv.org/abs/2611.19753) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -86,33 +99,29 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | Riemannian diffusion | [Riemannian diffusion models](https://proceedings.neurips.cc/paper_files/paper/2022/hash/123d3e814e257e0781e5d328232ead9b-Abstract-Conference.html) | NeurIPS | 2022 |
-| 2 | Riemannian Schrodinger bridge | [Riemannian Diffusion Schrödinger Bridge](https://arxiv.org/pdf/2207.03024) | arXiv | 2022 |
-| 3 | manifold score model | [Riemannian score-based generative modelling](https://proceedings.neurips.cc/paper_files/paper/2022/hash/105112d52254f86d5854f3da734a52b4-Abstract-Conference.html) | NeurIPS | 2022 |
-| 4 | scalable Riemannian diffusion | [Scaling riemannian diffusion models](https://openreview.net/forum?id=FLTg8uA5xI) | NeurIPS | 2023 |
-| 5 | SE(3) protein diffusion | [SE(3) diffusion model with application to protein backbone generation](https://arxiv.org/pdf/2302.02277) | arXiv | 2023 |
-| 6 | AlphaFold 3 structure prediction | [Accurate structure prediction of biomolecular interactions with AlphaFold 3](https://doi.org/10.1038/s41586-024-07487-w) | Nature | 2024 |
-| 7 | Riemannian / general-geometry flow matching | [Flow Matching on General Geometries](https://openreview.net/forum?id=g7ohDlTITL) | ICLR | 2024 |
-| 8 | Riemannian flow matching for materials | [FlowMM: Generating materials with Riemannian flow matching](https://arxiv.org/pdf/2406.04713) | arXiv | 2024 |
-| 9 | Metric / geodesic flow matching | [Metric flow matching for smooth interpolations on the data manifold](https://openreview.net/forum?id=fE3RqiF4Nx) | NeurIPS | 2024 |
-| 10 | inorganic material generation | [A generative model for inorganic materials design](https://doi.org/10.1038/s41586-025-08628-5) | Nature | 2025 |
-| 11 | defect-structure relaxation | [Constrained Diffusion for Accelerated Structure Relaxation of Inorganic Solids with Point Defects](https://openreview.net/forum?id=L3LYjJJoL5) | NeurIPS AI4Mat Workshop | 2025 |
-| 12 | Neural SHAKE manifold projection | [Neural SHAKE: Geometric Constraints in Neural Differential Equations](https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w) | Journal of Cheminformatics | 2025 |
-| 13 | stochastic proximal constrained diffusion with consensus ADMM | [Constrained Diffusion for Protein Design with Hard Structural Constraints](https://openreview.net/forum?id=kkvqVRu2Zy) | ICLR | 2026 |
-| 14 | Gauss-Seidel biomolecular projection | [Physically Valid Biomolecular Interaction Modeling with Gauss-Seidel Projection](https://openreview.net/forum?id=sJABnBEYeh) | ICLR | 2026 |
+| 1 | SE(3) protein diffusion | [SE(3) diffusion model with application to protein backbone generation](https://arxiv.org/pdf/2302.02277) | arXiv | 2023 |
+| 2 | Riemannian flow matching for materials | [FlowMM: Generating materials with Riemannian flow matching](https://arxiv.org/pdf/2406.04713) | arXiv | 2024 |
+| 3 | inorganic material generation | [A generative model for inorganic materials design](https://doi.org/10.1038/s41586-025-08628-5) | Nature | 2025 |
+| 4 | defect-structure relaxation | [Constrained Diffusion for Accelerated Structure Relaxation of Inorganic Solids with Point Defects](https://openreview.net/forum?id=L3LYjJJoL5) | NeurIPS AI4Mat Workshop | 2025 |
+| 5 | Neural SHAKE manifold projection | [Neural SHAKE: Geometric Constraints in Neural Differential Equations](https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w) | Journal of Cheminformatics | 2025 |
+| 6 | stochastic proximal constrained diffusion with consensus ADMM | [Constrained Diffusion for Protein Design with Hard Structural Constraints](https://openreview.net/forum?id=kkvqVRu2Zy) | ICLR | 2026 |
+| 7 | Gauss-Seidel biomolecular projection | [Physically Valid Biomolecular Interaction Modeling with Gauss-Seidel Projection](https://openreview.net/forum?id=sJABnBEYeh) | ICLR | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
+<a name="43-evaluating-generated-content"></a>
+
 <a name="43-structured-and-evaluator-guided-generation"></a>
 
-## 6.3 Structured and Evaluator-Guided Generation
+<a name="63-structured-and-evaluator-guided-generation"></a>
+
+## 6.3 Evaluating Generated Content
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | shortcut DDPM fine-tuning | [Optimizing ddpm sampling with shortcut fine-tuning](https://arxiv.org/pdf/2301.13362) | arXiv | 2023 |
-| 2 | adjoint-matching fine-tuning | [Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control](https://arxiv.org/pdf/2409.08861) | arXiv | 2024 |
-| 3 | entropy-regularized diffusion control | [Fine-tuning of continuous-time diffusion models as entropy-regularized control](https://arxiv.org/pdf/2402.15194) | arXiv | 2024 |
-| 4 | generative calibration | [Calibrating Generative Models](https://arxiv.org/pdf/2510.10020) | arXiv | 2025 |
+| 1 | adjoint-matching fine-tuning | [Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control](https://arxiv.org/pdf/2409.08861) | arXiv | 2024 |
+| 2 | entropy-regularized diffusion control | [Fine-tuning of continuous-time diffusion models as entropy-regularized control](https://arxiv.org/pdf/2402.15194) | arXiv | 2024 |
+| 3 | generative calibration | [Calibrating Generative Models](https://arxiv.org/pdf/2510.10020) | arXiv | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -123,6 +132,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
 | 1 | shared benchmark for logical label constraints | [ROAD-R: the autonomous driving dataset with logical requirements](https://doi.org/10.1007/s10994-023-06322-z) | Machine Learning | 2023 |
+| 2 | DDAT training projection with fixed inference | [DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories](https://www.roboticsproceedings.org/rss21/p078.html) | RSS | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

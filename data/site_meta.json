@@ -1,6 +1,6 @@
 {
   "title": "Hard-Constrained Machine Learning",
-  "subtitle": "From Constrained Prediction to Constrained Generation",
+  "subtitle": "From Prediction to Generation",
   "repo_title": "Awesome Hard-Constrained Machine Learning",
   "authors": [
     "Enming Liang",
@@ -11,6 +11,7 @@
   "visual_guide_url": "https://emliang.github.io/blog/hard-constrained-machine-learning/",
   "homeo_blog_url": "https://emliang.github.io/blog/homeomorphism-methods/",
   "preprint": {
+    "title": "Machine Learning with Hard Constraints: From Prediction to Generation",
     "status": "Survey preprint available soon",
     "url": "",
     "pdf_url": "",

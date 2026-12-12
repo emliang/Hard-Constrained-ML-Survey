@@ -126,7 +126,7 @@ def sync_readme(rows: list[dict], taxonomy: dict, meta: dict) -> None:
         )
     else:
         cite_md = (
-            "The survey citation will be added when the preprint is available.\n\n"
+            f"The citation for *{pre['title']}* will be added when the preprint is available.\n\n"
             "<details>\n<summary>Repository BibTeX</summary>\n\n"
             f"```bibtex\n{meta.get('repo_bibtex', '').strip()}\n```\n\n</details>"
         )
@@ -289,8 +289,8 @@ def render_table(papers: list[dict]) -> list[str]:
     return lines
 
 
-def legacy_heading_anchors(code: str, heading: str, aliases: dict[str, list[str]]) -> list[str]:
-    names = list(aliases.get(code, []))
+def legacy_heading_anchors(code: str, heading: str, names: list[str]) -> list[str]:
+    names = list(names)
     if re.fullmatch(r"\d+(?:\.\d+)*", code):
         title = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", heading)
         names.append(f"{code} {title}")
@@ -305,7 +305,9 @@ def render_section_nodes(
     for node in nodes:
         if not is_single_root:
             hashes = "#" * node["level"]
-            lines.extend(legacy_heading_anchors(node["code"], node["name"], aliases))
+            code = node["code"]
+            names = aliases.get(code, []) + node.get("previous_names", [])
+            lines.extend(legacy_heading_anchors(code, node["name"], names))
             lines.append(f"{hashes} {node['name']}")
             lines.append("")
         if node.get("leaf"):
@@ -340,7 +342,7 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
 
         is_single_root = len(grp["sections"]) == 1 and grp["sections"][0].get("leaf", False)
         out: list[str] = [
-            *legacy_heading_anchors(grp["id"], grp["title"], aliases),
+            *legacy_heading_anchors(grp["id"], grp["title"], aliases.get(grp["id"], [])),
             f"# {grp['title']}",
             "",
             nav_line,

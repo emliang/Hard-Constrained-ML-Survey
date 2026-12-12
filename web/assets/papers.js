@@ -90,6 +90,7 @@
         const section = {
           code,
           name,
+          previousNames: node.previous_names ?? [],
           group: group.slug,
           isGroup: code === group.id,
           number: ownNumber ?? parent?.number,
@@ -121,7 +122,8 @@
     state.group = groupLabels.has(group) ? group : "all";
     const section = filters.get("section");
     const code = section?.split(/\s/, 1)[0];
-    const match = sections.get(section) ?? [...sections.values()].find((s) => s.name === section || s.label === section)
+    const match = sections.get(section) ?? [...sections.values()].find((s) =>
+      s.name === section || s.label === section || s.previousNames.includes(section))
       ?? sections.get(state.data.section_aliases?.[code] ?? code);
     state.section = match?.code ?? "all";
     state.venue = filters.get("venue") || "all";

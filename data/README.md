@@ -10,4 +10,4 @@
 
 A paper can appear in more than one section when it combines mechanisms or illustrates an application. These files contain public reference information only.
 
-Section names follow the preprint. Taxonomy `code` values are stable web filter IDs, not displayed section numbers; `section_aliases` preserves links when an indexed subsection changes.
+Section names follow the preprint. Taxonomy `code` values are stable web filter IDs, not displayed section numbers. Keep renamed headings in `previous_names` for old bookmarks and Markdown links. Use `section_aliases` when a filter ID changes.

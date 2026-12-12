@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="975" height="336" viewBox="0 0 840 290" role="img" aria-labelledby="title desc">
   <title id="title">Four evaluation dimensions for hard-constrained machine learning</title>
-  <desc id="desc">Four axes for evaluating hard-constrained methods: Constraint satisfaction, Output utility, Training and inference cost, and Scope and assumptions.</desc>
+  <desc id="desc">Four axes for evaluating hard-constrained methods: Constraint satisfaction, Output quality, Computational cost, and Applicability and assumptions.</desc>
   <style>
     .paper { fill: #fff; }
     .card { fill: #f8faf9; stroke: #d5dfdb; stroke-width: 1.25; }
@@ -46,45 +46,45 @@
     <circle class="badge" cx="28" cy="27" r="11"/>
     <text class="badge-text" x="28" y="31">1</text>
     <text class="heading" x="48" y="32">Constraint satisfaction</text>
-    <text class="sub" x="18" y="54">What supports feasibility?</text>
+    <text class="sub" x="18" y="54">What constraint satisfaction is established?</text>
     <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
-    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Guarantee basis (construction, certified, solver, empirical)</text>
-    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Maximum and mean violation residuals &amp; tolerances</text>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Individual outputs or a distribution; exact or within tolerance</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Construction, verification, residuals or empirical tests</text>
   </g>
 
-  <!-- 2. Output utility -->
+  <!-- 2. Output quality -->
   <g transform="translate(428 14)">
     <rect class="card-blue" width="398" height="124" rx="8"/>
     <circle class="badge-blue" cx="28" cy="27" r="11"/>
     <text class="badge-text" x="28" y="31">2</text>
-    <text class="heading" x="48" y="32">Output utility</text>
-    <text class="sub sub-blue" x="18" y="54">Does the feasible output still solve the task?</text>
+    <text class="heading" x="48" y="32">Output quality</text>
+    <text class="sub sub-blue" x="18" y="54">How useful is the final output?</text>
     <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
-    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Task accuracy, objective gap, or control performance</text>
-    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Sample fidelity, diversity, coverage, and downstream utility</text>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Prediction accuracy, objective value or task performance</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Sample fidelity, diversity and coverage</text>
   </g>
 
-  <!-- 3. Training and inference cost -->
+  <!-- 3. Computational cost -->
   <g transform="translate(14 152)">
     <rect class="card-warm" width="398" height="124" rx="8"/>
     <circle class="badge-warm" cx="28" cy="27" r="11"/>
     <text class="badge-text" x="28" y="31">3</text>
-    <text class="heading" x="48" y="32">Training and inference cost</text>
-    <text class="sub sub-warm" x="18" y="54">What is paid for enforcement?</text>
+    <text class="heading" x="48" y="32">Computational cost</text>
+    <text class="sub sub-warm" x="18" y="54">What does the complete pipeline cost?</text>
     <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
-    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Training overhead, dual updates, or verification loops</text>
-    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Inference latency, solver/sampler calls, and memory use</text>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Training, offline preparation, latency and memory</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Sampling, checking, correction and rejection costs</text>
   </g>
 
-  <!-- 4. Scope and assumptions -->
+  <!-- 4. Applicability and assumptions -->
   <g transform="translate(428 152)">
     <rect class="card" width="398" height="124" rx="8"/>
     <circle class="badge-slate" cx="28" cy="27" r="11"/>
     <text class="badge-text" x="28" y="31">4</text>
-    <text class="heading" x="48" y="32">Scope and assumptions</text>
-    <text class="sub sub-slate" x="18" y="54">Where does the claim remain valid?</text>
+    <text class="heading" x="48" y="32">Applicability and assumptions</text>
+    <text class="sub sub-slate" x="18" y="54">When can the method be used?</text>
     <line class="rule" x1="18" y1="63" x2="380" y2="63"/>
-    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Constraint class, input/sample domain, and regularity</text>
-    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Solver, oracle, map validity, and discretization limits</text>
+    <circle class="dot" cx="24" cy="81" r="2.2"/><text class="item" x="34" y="85">Constraint class, output domain and regularity</text>
+    <circle class="dot" cx="24" cy="103" r="2.2"/><text class="item" x="34" y="107">Representation, solver, reference point and discretization</text>
   </g>
 </svg>

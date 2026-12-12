@@ -26,9 +26,9 @@
 
 ## Applications and Evaluation
 
-- [Optimization applications](applications/optimization.md)
-- [Science applications](applications/science.md)
-- [Constrained synthesis](applications/constrained-synthesis.md)
+- [AI for optimization and control](applications/optimization.md)
+- [Scientific computing and discovery](applications/science.md)
+- [Evaluating generated content](applications/constrained-synthesis.md)
 - [Guarantee terminology](evaluation/guarantee-terminology.md)
 - [Reporting dimensions](evaluation/reporting-dimensions.md)
 - [Method-selection checklist](evaluation/method-selection-checklist.md)

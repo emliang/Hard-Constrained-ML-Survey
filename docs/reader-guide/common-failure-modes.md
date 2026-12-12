@@ -3,15 +3,16 @@
 
 [Home](../../README.md) · [Docs Index](../index.md) · [Reporting Dimensions](../evaluation/reporting-dimensions.md)
 
-Hard-constrained ML papers are easiest to compare when their claims separate feasibility, utility, cost, and scope. The following failure modes make comparison difficult.
+Check what the method returns, how well it performs, what it costs and which assumptions it needs.
 
 ## Treating penalties as guarantees
 
 A penalty can reduce violations without proving that all outputs are feasible. Look for residuals, violation rates, or an additional certificate.
 
-## Reporting validity without utility
+<a name="reporting-validity-without-utility"></a>
+## Reporting validity without output quality
 
-A method can make outputs valid by collapsing diversity, becoming conservative, or hurting objective quality. Validity should be read together with task performance.
+A filter can return only valid samples while rejecting most attempts or removing whole families of solutions. Compare coverage and quality at the same budget.
 
 ## Hiding solver dependence
 

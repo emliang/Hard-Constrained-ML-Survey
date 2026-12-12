@@ -702,7 +702,7 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   .prose ul.compact-cols { grid-template-columns: 1fr; }
 }
 
-/* Guarantee Strength Ladder */
+/* Evidence for feasibility */
 .guarantee-ladder {
   margin: 18px 0 26px;
   border-top: 1.5px solid var(--ink);
@@ -727,19 +727,6 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   font-weight: 600;
   color: var(--ink);
 }
-.guarantee-bar {
-  height: 3px;
-  width: 100%;
-  background: var(--rule);
-  margin-top: 7px;
-  overflow: hidden;
-}
-.guarantee-bar span {
-  display: block;
-  height: 100%;
-  background: #1f5c57;
-}
-.guarantee-row.is-weak .guarantee-bar span { background: #8c3a2b; }
 .guarantee-desc {
   font-size: 0.91rem;
   line-height: 1.58;

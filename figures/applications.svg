@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="975" height="244" viewBox="0 0 840 210" role="img" aria-labelledby="title desc">
   <title id="title">Application domains of hard-constrained machine learning</title>
-  <desc id="desc">Five representative application areas organized in Section 4: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.</desc>
+  <desc id="desc">Five representative application areas organized in Section 6: Optimal Power Flow, Trajectory Planning and Control, Physics-Informed Learning, Molecular and Material Design, and Evaluating Generated Content.</desc>
   <style>
     .paper { fill: #fff; }
     .card { fill: #f8faf9; stroke: #d5dfdb; stroke-width: 1.2; }
@@ -45,14 +45,14 @@
       <circle class="icon-fill" cx="4" cy="14" r="2.5"/>
       <circle class="icon-fill" cx="32" cy="14" r="2.5"/>
     </g>
-    <text class="kicker" x="16" y="70">4.1.1 · OPTIMIZATION</text>
+    <text class="kicker" x="16" y="70">6.1.1 · OPTIMIZATION</text>
     <text class="heading" x="16" y="92">Optimal Power</text>
     <text class="heading" x="16" y="110">Flow</text>
     <text class="body" x="16" y="134">AC/DC grid balance,</text>
     <text class="body" x="16" y="151">voltage &amp; thermal limits</text>
   </g>
 
-  <!-- 2. Trajectory Optimization -->
+  <!-- 2. Trajectory Planning and Control -->
   <g transform="translate(178 16)">
     <rect class="card" width="154" height="178" rx="8"/>
     <g transform="translate(16 18)">
@@ -61,11 +61,11 @@
       <circle class="icon-fill" cx="3" cy="28" r="2.5"/>
       <circle class="icon-fill" cx="34" cy="6" r="2.5"/>
     </g>
-    <text class="kicker" x="16" y="70">4.1.2 · CONTROL</text>
+    <text class="kicker" x="16" y="70">6.1.2 · CONTROL</text>
     <text class="heading" x="16" y="92">Trajectory</text>
-    <text class="heading" x="16" y="110">Optimization</text>
-    <text class="body" x="16" y="134">Safety barriers, MPC,</text>
-    <text class="body" x="16" y="151">admissible robot paths</text>
+    <text class="heading" x="16" y="110">Planning &amp; Control</text>
+    <text class="body" x="16" y="134">Collision avoidance,</text>
+    <text class="body" x="16" y="151">action safety filters</text>
   </g>
 
   <!-- 3. Physics-Informed Learning -->
@@ -75,11 +75,11 @@
       <rect class="icon-fill-blue" x="4" y="6" width="28" height="20" rx="2"/>
       <path class="icon-blue" d="M4 16 C11 9, 17 23, 24 14 C27 11, 30 13, 32 16"/>
     </g>
-    <text class="kicker kicker-blue" x="16" y="70">4.2.1 · SCIENCE</text>
+    <text class="kicker kicker-blue" x="16" y="70">6.2.1 · SCIENCE</text>
     <text class="heading" x="16" y="92">Physics-Informed</text>
     <text class="heading" x="16" y="110">Learning</text>
     <text class="body" x="16" y="134">Conservation laws &amp;</text>
-    <text class="body" x="16" y="151">exact PDE boundaries</text>
+    <text class="body" x="16" y="151">boundary conditions</text>
   </g>
 
   <!-- 4. Molecular & Material Design -->
@@ -91,14 +91,14 @@
       <circle class="icon-fill" cx="29" cy="22" r="2.5"/>
       <circle class="icon-fill" cx="7" cy="22" r="2.5"/>
     </g>
-    <text class="kicker kicker-blue" x="16" y="70">4.2.2 · DISCOVERY</text>
+    <text class="kicker kicker-blue" x="16" y="70">6.2.2 · DISCOVERY</text>
     <text class="heading" x="16" y="92">Molecular &amp;</text>
     <text class="heading" x="16" y="110">Material Design</text>
-    <text class="body" x="16" y="134">Valency, SE(3) symmetry,</text>
-    <text class="body" x="16" y="151">manifold crystal graphs</text>
+    <text class="body" x="16" y="134">Validity and diversity</text>
+    <text class="body" x="16" y="151">after relaxation</text>
   </g>
 
-  <!-- 5. Structured & Evaluator-Guided -->
+  <!-- 5. Evaluating Generated Content -->
   <g transform="translate(676 16)">
     <rect class="card-warm" width="152" height="178" rx="8"/>
     <g transform="translate(16 18)">
@@ -107,10 +107,10 @@
       <rect class="icon-fill-warm" x="12" y="20" width="12" height="8" rx="2"/>
       <path class="icon-warm" d="M10 14 V17 H26 V14 M18 17 V20"/>
     </g>
-    <text class="kicker kicker-warm" x="16" y="70">4.3 · SYNTHESIS</text>
-    <text class="heading" x="16" y="92">Structured &amp;</text>
-    <text class="heading" x="16" y="110">Evaluator-Guided</text>
-    <text class="body" x="16" y="134">Grammars, logic rules,</text>
-    <text class="body" x="16" y="151">calibrated fine-tuning</text>
+    <text class="kicker kicker-warm" x="16" y="70">6.3 · EVALUATION</text>
+    <text class="heading" x="16" y="92">Evaluating</text>
+    <text class="heading" x="16" y="110">Generated Content</text>
+    <text class="body" x="16" y="134">Syntax, task tests,</text>
+    <text class="body" x="16" y="151">evaluator reliability</text>
   </g>
 </svg>

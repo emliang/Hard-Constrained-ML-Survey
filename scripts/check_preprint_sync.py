@@ -126,6 +126,7 @@ def extract_preprint_citations(preprint_dir: pathlib.Path) -> dict[str, dict]:
             continue
         for tf in d.rglob("*.tex"):
             txt = tf.read_text(encoding="utf-8", errors="replace")
+            txt = re.sub(r"(?<!\\)%[^\n]*", "", txt)
             for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]+)\}", txt):
                 for k in m.group(1).split(","):
                     if k.strip():
@@ -137,7 +138,7 @@ def extract_preprint_citations(preprint_dir: pathlib.Path) -> dict[str, dict]:
 
     cited_by_norm: dict[str, dict] = {}
     for entry in entries:
-        km = re.match(r"@\w+\{([^,\s]+),", entry)
+        km = re.match(r"@\w+\{\s*([^,\s]+),", entry)
         if not km:
             continue
         key = km.group(1)

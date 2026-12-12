@@ -78,7 +78,7 @@ GUIDE_CHAPTERS = [
         "subitems": [
             ("Optimization", "optimization"),
             ("Science", "science"),
-            ("Constrained synthesis", "constrained-synthesis"),
+            ("Evaluating generated content", "constrained-synthesis"),
             ("Cross-domain evaluation", "cross-domain-evaluation"),
         ],
     },
@@ -310,6 +310,10 @@ def render_markdown_doc(
         if seen_first_heading and stripped.startswith("[Home](") and "·" in stripped:
             i += 1
             continue
+        # Legacy GitHub anchors are separate from the Guide's stable heading IDs.
+        if re.fullmatch(r'<a name="[\w-]+"></a>', stripped):
+            i += 1
+            continue
 
         hm = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if hm:
@@ -482,7 +486,7 @@ def build_home(data: dict) -> str:
         cite_lead = "If you use this survey or literature index, please cite:"
         bibtex = paper_bib
     else:
-        cite_lead = "The full survey paper citation will be added when the preprint is available. To reference this companion index:"
+        cite_lead = f"The citation for {pre['title']} will be added when the preprint is available. To reference this companion index:"
         bibtex = meta.get("repo_bibtex", "").strip()
 
     body = f"""
@@ -490,13 +494,13 @@ def build_home(data: dict) -> str:
     <section class="frontispiece">
       <div class="frontispiece-text">
         <h1>Hard-Constrained Machine Learning</h1>
-        <p class="frontispiece-sub">From Constrained Prediction to Constrained Generation</p>
+        <p class="frontispiece-sub">{esc(meta['subtitle'])}</p>
         <p class="byline">
           <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · {preprint_byline}</span>
           <span class="byline-row">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) · <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
         </p>
         <p class="abstract">
-          A mechanism-first survey of machine learning methods whose outputs must satisfy physical, geometric, or symbolic constraints before deployment—organizing prediction by intervention stage, generation by sampling procedure, and claims by guarantee basis, utility, cost, and scope.
+          How can a model return a feasible decision or generate valid samples? Compare where methods enforce constraints, what they guarantee about the final output, and how they affect decision quality, sample distributions and computational cost.
         </p>
         <div class="front-links">
           <a href="papers/">Browse {s['unique_papers']} papers →</a>
@@ -545,7 +549,7 @@ def build_home(data: dict) -> str:
             </picture>
           </div>
           <figcaption>
-            <strong>Figure 2. Hard-Constrained Generation.</strong> Under a condition, all generated samples must lie within the feasible support without collapsing diversity. <a href="papers/?group=generation">View {gc.get('generation', 0)} papers →</a>
+            <strong>Figure 2. Hard-Constrained Generation.</strong> Every sample lies in the ring. Whether the samples follow the target distribution is a separate question. <a href="papers/?group=generation">View {gc.get('generation', 0)} papers →</a>
           </figcaption>
         </figure>
       </div>
@@ -627,7 +631,7 @@ def build_home(data: dict) -> str:
           <div>
             <h3>Reading a Claim</h3>
             <p>Treat every hard-constraint paper as a contract: guarantee terminology, reporting dimensions, and common failure modes.</p>
-            <span class="guide-entry-meta">Claim contract &amp; guarantee ladder →</span>
+            <span class="guide-entry-meta">Guarantees &amp; evaluation dimensions →</span>
           </div>
         </a>
 
@@ -803,39 +807,18 @@ def _render_subsection_coverage(prefix_code: str, filter_href: str, heading: str
     )
 
 
-def _render_guarantee_ladder(section_html: str) -> str:
+def _render_guarantee_rows(section_html: str) -> str:
     row_matches = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", section_html, flags=re.S)
     if not row_matches:
         return section_html
-    spec_by_key = [
-        ("by construction", 1, 100, False),
-        ("certified", 2, 86, False),
-        ("solver tolerance", 3, 74, False),
-        ("convergence", 4, 56, False),
-        ("probabilistic", 5, 38, True),
-        ("empirical", 6, 22, True),
-    ]
-    ladder_items = []
-    for idx_g, (g_name, g_desc) in enumerate(row_matches):
-        clean_name = re.sub(r"</?strong>", "", g_name).strip()
-        lname = clean_name.lower()
-        order, w, is_weak = 99, 40, False
-        for key, ord_num, bar_w, weak_flag in spec_by_key:
-            if key in lname:
-                order, w, is_weak = ord_num, bar_w, weak_flag
-                break
-        weak_cls = " is-weak" if is_weak else ""
-        row_html = (
-            f'<div class="guarantee-row{weak_cls}">'
-            f'<div><div class="guarantee-name">{clean_name}</div>'
-            f'<div class="guarantee-bar" aria-hidden="true"><span style="width:{w}%"></span></div></div>'
-            f'<div class="guarantee-desc">{g_desc}</div>'
-            '</div>'
-        )
-        ladder_items.append((order, idx_g, row_html))
-    ladder_items.sort(key=lambda t: (t[0], t[1]))
-    ladder_html = f'<div class="guarantee-ladder" aria-label="Guarantee strength hierarchy">{"".join(t[2] for t in ladder_items)}</div>'
-    return re.sub(r'<div class="table-wrap">.*?</div>', ladder_html, section_html, count=1, flags=re.S)
+    # These forms of evidence apply to different objects, not a single strength scale.
+    rows = "".join(
+        f'<div class="guarantee-row" role="listitem"><div class="guarantee-name">{name}</div>'
+        f'<div class="guarantee-desc">{description}</div></div>'
+        for name, description in row_matches
+    )
+    html = f'<div class="guarantee-ladder" role="list" aria-label="Evidence for feasibility">{rows}</div>'
+    return re.sub(r'<div class="table-wrap">.*?</div>', lambda _: html, section_html, count=1, flags=re.S)
 
 
 def _render_editorial_subgrid(section_html: str, card_cls: str) -> str:
@@ -2585,7 +2568,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             first_heading_id="guarantee-terminology",
             allow_lead=False,
         )
-        guar_html = _render_guarantee_ladder(guar_md)
+        guar_html = _render_guarantee_rows(guar_md)
 
         rep_md = render_markdown_doc(
             ROOT / "docs/evaluation/reporting-dimensions.md",
@@ -2597,7 +2580,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
         )
         rep_html = _render_editorial_subgrid(rep_md, "is-axis") + "\n" + _render_figure(
             "evaluation-dimensions",
-            "Four reporting axes separating constraint satisfaction, utility, cost, and scope.",
+            "Constraint satisfaction, output quality, computational cost, and applicability and assumptions.",
             site_prefix,
         )
 
@@ -2682,9 +2665,10 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
         return "\n".join([ov_md, con_html, pred_html, gen_html, app_link])
 
     if slug == "applications":
+        sections = {node["code"]: node["name"] for node in _find_subtree_by_prefix(data["taxonomy"], "4")}
         intro = (
             "<h1>6. Applications and Evaluation</h1>"
-            '<p class="guide-lead">Domain benchmarks share the same underlying constraint mechanisms while emphasizing domain-specific utility, latency, and verification standards.</p>'
+            '<p class="guide-lead">What does the application use: a decision, a starting point for a solver, or a set of candidates? Check feasibility and quality at that stage.</p>'
             + _render_figure(
                 "applications",
                 "Five recurring application areas in the preprint.",
@@ -2697,7 +2681,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             site_prefix,
             demote_headings=1,
             first_heading_id="optimization",
-            first_heading_override="6.1 AI for Optimization and Control",
+            first_heading_override=sections["4.1"],
             allow_lead=False,
         )
         opt_html = opt_md + "\n" + _render_subsection_coverage("4.1", "papers/?section=4.1", "Indexed subsections", data, site_prefix, rep_limit=4)
@@ -2708,7 +2692,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             site_prefix,
             demote_headings=1,
             first_heading_id="science",
-            first_heading_override="6.2 Scientific Computing and Discovery",
+            first_heading_override=sections["4.2"],
             allow_lead=False,
         )
         sci_html = sci_md + "\n" + _render_subsection_coverage("4.2", "papers/?section=4.2", "Indexed subsections", data, site_prefix, rep_limit=4)
@@ -2719,14 +2703,17 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             site_prefix,
             demote_headings=1,
             first_heading_id="constrained-synthesis",
-            first_heading_override="6.3 Structured and Evaluator-Guided Generation",
+            first_heading_override=sections["4.3"],
             allow_lead=False,
         )
         syn_html = syn_md + "\n" + _render_subsection_coverage("4.3", "papers/?section=4.3", "Indexed subsection", data, site_prefix, rep_limit=4)
         evaluation = (
-            '<h2 id="cross-domain-evaluation">6.4 Cross-Domain Evaluation Guidance</h2>'
-            '<p>Compare the outputs actually used by the application, under matched constraints, tolerances, '
-            'test conditions, and budgets. Count failed attempts and corrections in cost per valid output.</p>'
+            f'<h2 id="cross-domain-evaluation">{esc(sections["4.4"])}</h2>'
+            '<p>Fix the constraints, tolerances and time budget. Report success over all test cases, then compare quality on cases both methods solve. '
+            'If every prediction violates one of 100 constraints, 99% of checks pass but no prediction is feasible.</p>'
+            '<p>For generation, report both the fraction of valid returns and the fraction of attempts that yield a valid sample. '
+            'Include failed corrections and rejected candidates in cost per valid sample.</p>'
+            '<p>To isolate one stage, hold the others fixed. DDAT compared training with and without projection while keeping projection during denoising in both runs.</p>'
             f'<p><a href="{site_prefix}papers/?section=4.4">Benchmark papers →</a> '
             f'· <a href="{site_prefix}guide/reading-a-claim/#reporting-dimensions">Evaluation dimensions →</a></p>'
         )

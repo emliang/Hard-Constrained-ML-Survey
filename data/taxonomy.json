@@ -274,7 +274,7 @@
       "title": "6. Applications and Evaluation",
       "short_title": "Applications and Evaluation",
       "file": "docs/papers/applications.md",
-      "description": "Explore representative benchmarks and domain studies across optimization, control, scientific discovery, and structured synthesis.",
+      "description": "Compare decisions, scientific predictions and generated content under application-specific checks.",
       "intro": "Paper lists follow the companion survey. Papers may appear in multiple categories.",
       "sections": [
         {
@@ -282,21 +282,22 @@
           "name": "6.1 AI for Optimization and Control",
           "level": 2,
           "leaf": false,
-          "summary": "High-stakes operational decisions where constraint violations invalidate deployment.",
+          "summary": "Distinguish a solver initialization or nominal plan from a dispatch or action used directly.",
           "children": [
             {
               "code": "4.1.1",
               "name": "6.1.1 Optimal Power Flow",
               "level": 3,
               "leaf": true,
-              "summary": "AC and DC power-flow proxies respecting network equations, thermal limits, and voltage bounds."
+              "summary": "Compare feasible dispatches and solver warm starts under the same network model and operating limits."
             },
             {
               "code": "4.1.2",
-              "name": "6.1.2 Trajectory Optimization",
+              "name": "6.1.2 Trajectory Planning and Control",
+              "previous_names": ["6.1.2 Trajectory Optimization", "4.1.2 Trajectory Optimization"],
               "level": 3,
               "leaf": true,
-              "summary": "Control barrier functions, MPC approximations, and dynamically admissible robot trajectories."
+              "summary": "Check collision avoidance and coordination in planned paths, then action feasibility and safety under feedback."
             }
           ]
         },
@@ -312,30 +313,31 @@
               "name": "6.2.1 Physics-Informed Learning",
               "level": 3,
               "leaf": true,
-              "summary": "Exact boundary conditions, conservation laws, and PDE-constrained neural operators."
+              "summary": "Check physical laws on each predicted or sampled field, including locations outside the enforcement grid."
             },
             {
               "code": "4.2.2",
               "name": "6.2.2 Molecular and Material Design",
               "level": 3,
               "leaf": true,
-              "summary": "Riemannian, symmetry-aware, and structurally constrained generation for molecules, proteins, and crystals."
+              "summary": "Assess structural validity, target properties and diversity after correction or physical relaxation."
             }
           ]
         },
         {
           "code": "4.3",
-          "name": "6.3 Structured and Evaluator-Guided Generation",
+          "name": "6.3 Evaluating Generated Content",
+          "previous_names": ["6.3 Structured and Evaluator-Guided Generation", "4.3 Structured and Evaluator-Guided Generation"],
           "level": 2,
           "leaf": true,
-          "summary": "Fine-tuning, control, and calibration of generative models under external evaluators and structural constraints."
+          "summary": "Separate formal validity from task correctness and check learned evaluators against independent evidence."
         },
         {
           "code": "4.4",
           "name": "6.4 Cross-Domain Evaluation Guidance",
           "level": 2,
           "leaf": true,
-          "summary": "Compare methods on returned outputs under matched constraint definitions, tolerances, and test conditions."
+          "summary": "Compare success within budget, quality on shared successes and total cost per valid output."
         }
       ]
     }

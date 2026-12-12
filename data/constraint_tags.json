@@ -249,7 +249,6 @@
     "zhu2026convexskm": {"prediction": ["affine-equalities", "boxes-polyhedra", "cones-ellipsoids", "general-convex-sets"]}
   },
   "no_match": [
-    "abramson2024accurate",
     "alesiani2026logdiff",
     "amos2022tutorial",
     "babiker2025opf",

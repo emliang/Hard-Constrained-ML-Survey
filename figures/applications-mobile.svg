@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="440" viewBox="0 0 380 440" role="img" aria-labelledby="title desc">
   <title id="title">Application domains of hard-constrained machine learning</title>
-  <desc id="desc">Five representative application areas organized in Section 4: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.</desc>
+  <desc id="desc">Five representative application areas organized in Section 6: Optimal Power Flow, Trajectory Planning and Control, Physics-Informed Learning, Molecular and Material Design, and Evaluating Generated Content.</desc>
   <style>
     .paper { fill: #fff; }
     .card { fill: #f8faf9; stroke: #d5dfdb; stroke-width: 1.2; }
@@ -26,32 +26,32 @@
   <rect class="paper" width="100%" height="100%"/>
   <g transform="translate(14 14)">
     <rect class="card" width="352" height="74" rx="8"/>
-    <text class="kicker" x="16" y="23">4.1.1 · OPTIMIZATION</text>
+    <text class="kicker" x="16" y="23">6.1.1 · OPTIMIZATION</text>
     <text class="heading" x="16" y="44">Optimal Power Flow</text>
     <text class="body" x="16" y="62">AC/DC grid balance, voltage &amp; thermal limits</text>
   </g>
   <g transform="translate(14 98)">
     <rect class="card" width="352" height="74" rx="8"/>
-    <text class="kicker" x="16" y="23">4.1.2 · CONTROL</text>
-    <text class="heading" x="16" y="44">Trajectory Optimization</text>
-    <text class="body" x="16" y="62">Safety barriers, MPC, dynamically admissible paths</text>
+    <text class="kicker" x="16" y="23">6.1.2 · CONTROL</text>
+    <text class="heading" x="16" y="44">Trajectory Planning and Control</text>
+    <text class="body" x="16" y="62">Collision avoidance and action safety filters</text>
   </g>
   <g transform="translate(14 182)">
     <rect class="card-blue" width="352" height="74" rx="8"/>
-    <text class="kicker kicker-blue" x="16" y="23">4.2.1 · SCIENCE</text>
+    <text class="kicker kicker-blue" x="16" y="23">6.2.1 · SCIENCE</text>
     <text class="heading" x="16" y="44">Physics-Informed Learning</text>
-    <text class="body" x="16" y="62">Conservation laws &amp; exact PDE boundary conditions</text>
+    <text class="body" x="16" y="62">Conservation laws and boundary conditions</text>
   </g>
   <g transform="translate(14 266)">
     <rect class="card-blue" width="352" height="74" rx="8"/>
-    <text class="kicker kicker-blue" x="16" y="23">4.2.2 · DISCOVERY</text>
+    <text class="kicker kicker-blue" x="16" y="23">6.2.2 · DISCOVERY</text>
     <text class="heading" x="16" y="44">Molecular &amp; Material Design</text>
-    <text class="body" x="16" y="62">Valency, SE(3) symmetry, manifold crystal graphs</text>
+    <text class="body" x="16" y="62">Validity and diversity after physical relaxation</text>
   </g>
   <g transform="translate(14 350)">
     <rect class="card-warm" width="352" height="74" rx="8"/>
-    <text class="kicker kicker-warm" x="16" y="23">4.3 · SYNTHESIS</text>
-    <text class="heading" x="16" y="44">Structured &amp; Evaluator-Guided</text>
-    <text class="body" x="16" y="62">Grammars, logic rules, calibrated fine-tuning</text>
+    <text class="kicker kicker-warm" x="16" y="23">6.3 · EVALUATION</text>
+    <text class="heading" x="16" y="44">Evaluating Generated Content</text>
+    <text class="body" x="16" y="62">Syntax, task tests and evaluator reliability</text>
   </g>
 </svg>

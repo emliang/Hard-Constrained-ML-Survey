@@ -1,6 +1,6 @@
 # Awesome Hard-Constrained Machine Learning
 
-Browse **394 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
+Browse **393 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) <!-- AUTO:PREPRINT_STATUS -->**Survey preprint available soon.**<!-- /AUTO:PREPRINT_STATUS --> Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
 
@@ -10,7 +10,7 @@ Browse **394 papers on hard-constrained machine learning**, where predictions an
 | --- | --- |
 | Find a feasible decision for a given input | **[4. Hard-Constrained Prediction](docs/papers/prediction.md)** · 158 papers |
 | Generate samples that satisfy constraints | **[5. Hard-Constrained Generation](docs/papers/generation.md)** · 186 papers |
-| Explore optimization, control, and scientific discovery | **[6. Applications and Evaluation](docs/papers/applications.md)** · 47 papers |
+| Compare decisions, scientific models, and generated content | **[6. Applications and Evaluation](docs/papers/applications.md)** · 49 papers |
 | Surveys on constrained optimization and physics-informed learning | **[Related Surveys](docs/papers/surveys.md)** · 21 papers |
 
 Section numbers follow the preprint. For the shared comparison framework (Section 3), start with the [Survey Map](https://emliang.github.io/Hard-Constrained-ML-Survey/guide/taxonomy/) or the [reading guide](docs/start-here.md). Papers can appear in more than one list.
@@ -48,12 +48,12 @@ Sampling-time methods: [guidance and control](docs/papers/generation.md#guidance
 
 ### [6. Applications and Evaluation](docs/papers/applications.md)
 
-Find papers on [optimal power flow](docs/papers/applications.md#611-optimal-power-flow), [trajectory optimization](docs/papers/applications.md#612-trajectory-optimization), [physics-informed learning](docs/papers/applications.md#621-physics-informed-learning), and [molecular and material design](docs/papers/applications.md#622-molecular-and-material-design). See also [structured and evaluator-guided generation](docs/papers/applications.md#63-structured-and-evaluator-guided-generation) and [cross-domain evaluation](docs/papers/applications.md#64-cross-domain-evaluation-guidance).
+Find papers on [optimal power flow](docs/papers/applications.md#611-optimal-power-flow), [trajectory planning and control](docs/papers/applications.md#612-trajectory-planning-and-control), [physics-informed learning](docs/papers/applications.md#621-physics-informed-learning), and [molecular and material design](docs/papers/applications.md#622-molecular-and-material-design). See also [evaluating generated content](docs/papers/applications.md#63-evaluating-generated-content) and [cross-domain evaluation](docs/papers/applications.md#64-cross-domain-evaluation-guidance).
 
 <a href="docs/papers/applications.md">
 <picture>
   <source media="(max-width: 560px)" srcset="figures/applications-mobile.svg">
-  <img src="figures/applications.svg" alt="Five application areas covered in Section 6: Optimal Power Flow, Trajectory Optimization, Physics-Informed Learning, Molecular and Material Design, and Structured and Evaluator-Guided Generation.">
+  <img src="figures/applications.svg" alt="Five application areas covered in Section 6: Optimal Power Flow, Trajectory Planning and Control, Physics-Informed Learning, Molecular and Material Design, and Evaluating Generated Content.">
 </picture>
 </a>
 
@@ -86,7 +86,7 @@ These are examples of feasible sets, not model families. On the binary cube, the
 
 <picture>
   <source media="(max-width: 560px)" srcset="figures/evaluation-dimensions-mobile.svg">
-  <img src="figures/evaluation-dimensions.svg" alt="Four evaluation dimensions: constraint satisfaction, output utility, training and inference cost, and scope and assumptions.">
+  <img src="figures/evaluation-dimensions.svg" alt="Four evaluation dimensions: constraint satisfaction, output quality, computational cost, and applicability and assumptions.">
 </picture>
 
 </details>
@@ -104,7 +104,7 @@ Missing a paper or found a correction? Open an [issue](https://github.com/emlian
 ## Citation
 
 <!-- AUTO:CITATION -->
-The survey citation will be added when the preprint is available.
+The citation for *Machine Learning with Hard Constraints: From Prediction to Generation* will be added when the preprint is available.
 
 <details>
 <summary>Repository BibTeX</summary>

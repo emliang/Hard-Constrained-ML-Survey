@@ -50,7 +50,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 3 | Metropolis-Hastings constrained text sampling | [CGMH: Constrained Sentence Generation by Metropolis-Hastings Sampling](https://arxiv.org/abs/1811.10996) | AAAI | 2019 |
 | 4 | gradient-guided language generation | [Plug and play language models: A simple approach to controlled text generation](https://arxiv.org/pdf/1912.02164) | arXiv | 2019 |
 | 5 | predicate-logic constrained decoding | [NeuroLogic Decoding: (Un)supervised Neural Text Generation with Predicate Logic Constraints](https://arxiv.org/abs/2010.12884) | NAACL | 2021 |
-| 6 | gradient-based constrained LM sampling | [Gradient-Based Constrained Sampling from Language Models](https://arxiv.org/abs/2205.12558) | arXiv | 2022 |
+| 6 | gradient-based constrained LM sampling | [Gradient-Based Constrained Sampling from Language Models](https://arxiv.org/abs/2205.12558) | EMNLP | 2022 |
 | 7 | grammar-constrained decoding | [Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning](https://arxiv.org/abs/2305.13971) | EMNLP | 2023 |
 | 8 | grammar-aligned unbiased LLM decoding | [Grammar-Aligned Decoding](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bdc2267c3d7d01523e2e17ac0a754f3-Abstract-Conference.html) | NeurIPS | 2024 |
 | 9 | MCMC constrained LM sampling | [Constrained Sampling for Language Models Should Be Easy: An MCMC Perspective](https://proceedings.neurips.cc/paper_files/paper/2025/hash/5681251fa039cf49d6d11b906eded1b3-Abstract-Conference.html) | NeurIPS | 2025 |
@@ -118,11 +118,11 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | barrier/reflected diffusion | [Diffusion models for constrained domains](https://arxiv.org/pdf/2304.05364) | arXiv | 2023 |
-| 2 | reflection-based diffusion | [Reflected diffusion models](https://proceedings.mlr.press/v202/lou23a.html) | ICML | 2023 |
-| 3 | Metropolis constrained sampling | [Metropolis sampling for constrained diffusion models](https://openreview.net/forum?id=jzseUq55eP) | NeurIPS | 2024 |
-| 4 | Reflected flow matching | [Reflected Flow Matching](https://arxiv.org/pdf/2405.16577) | arXiv | 2024 |
-| 5 | reflected Schrodinger bridge | [Reflected Schrödinger Bridge for Constrained Generative Modeling](https://arxiv.org/pdf/2401.03228) | arXiv | 2024 |
+| 1 | barrier/reflected diffusion | [Diffusion Models for Constrained Domains](https://arxiv.org/pdf/2304.05364) | TMLR | 2023 |
+| 2 | Metropolis constrained sampling | [Metropolis Sampling for Constrained Diffusion Models](https://openreview.net/forum?id=jzseUq55eP) | NeurIPS | 2023 |
+| 3 | reflection-based diffusion | [Reflected diffusion models](https://proceedings.mlr.press/v202/lou23a.html) | ICML | 2023 |
+| 4 | Reflected flow matching | [Reflected Flow Matching](https://arxiv.org/pdf/2405.16577) | ICML | 2024 |
+| 5 | reflected Schrodinger bridge | [Reflected Schrödinger Bridge for Constrained Generative Modeling](https://arxiv.org/pdf/2401.03228) | UAI | 2024 |
 | 6 | specular reflected Langevin | [Score-based constrained generative modeling via Langevin diffusions with boundary conditions](https://arxiv.org/pdf/2510.23985) | arXiv | 2025 |
 | 7 | intrinsic-dimension adaptation in reflected diffusion | [Reflected diffusion models adapt to low-dimensional data](https://arxiv.org/abs/2603.24495) | arXiv | 2026 |
 | 8 | confined probability-flow ODEs | [Reflected diffusion, no-flux continuity equations and confined Lagrangian flows in bounded domains](https://arxiv.org/abs/2607.28344) | arXiv | 2026 |
@@ -166,16 +166,16 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | mirror diffusion | [Mirror diffusion models for constrained and watermarked generation](https://openreview.net/forum?id=XPWEtXzlLy) | NeurIPS | 2024 |
+| 1 | mirror diffusion | [Mirror Diffusion Models for Constrained and Watermarked Generation](https://openreview.net/forum?id=XPWEtXzlLy) | NeurIPS | 2023 |
 | 2 | NAMM learned mirror map | [Neural Approximate Mirror Maps for Constrained Diffusion Models](https://arxiv.org/pdf/2406.12816) | arXiv | 2024 |
 | 3 | Variational flow matching for graphs | [Variational flow matching for graph generation](https://proceedings.neurips.cc/paper_files/paper/2024/hash/15b780350b302a1bf9a3bd273f5c15a4-Abstract-Conference.html) | NeurIPS | 2024 |
 | 4 | polytope flow via ball homeomorphism | [Flows on convex polytopes](https://arxiv.org/pdf/2503.10232) | arXiv | 2025 |
 | 5 | heavy-tailed mirror flow | [Mirror flow matching with heavy-tailed priors for generative modeling on convex domains](https://arxiv.org/pdf/2510.08929) | arXiv | 2025 |
 | 6 | DiffeoCFM pullback-metric coordinate transport | [Riemannian Flow Matching for Brain Connectivity Matrices via Pullback Geometry](https://proceedings.neurips.cc/paper_files/paper/2025/file/5616112a0120c15bf7d47a6bccc21bc3-Paper-Conference.pdf) | NeurIPS | 2025 |
-| 7 | simplex-to-Euclidean map | [Simplex-to-Euclidean Bijections for Categorical Flow Matching](https://arxiv.org/pdf/2510.27480) | arXiv | 2025 |
-| 8 | categorical endpoint flow maps | [Categorical Flow Maps](https://arxiv.org/pdf/2602.12233) | arXiv | 2026 |
-| 9 | gauge flow matching | [Gauge Flow Matching: Efficient Constrained Generative Modeling over General Convex Set and Beyond](https://openreview.net/forum?id=vxq1OnaAMq) | ICLR | 2026 |
-| 10 | PolyFlow feasible convex-combination updates | [PolyFlow: Safe and Efficient Polytope-Constrained Flow Matching with Constraint Embedding and Projection-free Update](https://proceedings.mlr.press/v306/ma26ar.html) | ICML | 2026 |
+| 7 | categorical endpoint flow maps | [Categorical Flow Maps](https://arxiv.org/pdf/2602.12233) | arXiv | 2026 |
+| 8 | gauge flow matching | [Gauge Flow Matching: Efficient Constrained Generative Modeling over General Convex Set and Beyond](https://openreview.net/forum?id=vxq1OnaAMq) | ICLR | 2026 |
+| 9 | PolyFlow feasible convex-combination updates | [PolyFlow: Safe and Efficient Polytope-Constrained Flow Matching with Constraint Embedding and Projection-free Update](https://proceedings.mlr.press/v306/ma26ar.html) | ICML | 2026 |
+| 10 | simplex-to-Euclidean map | [Simplex-to-Euclidean Bijections for Categorical Flow Matching](https://arxiv.org/pdf/2510.27480) | AISTATS | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -196,25 +196,25 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 1 | first-hitting feasible-set absorption | [First Hitting Diffusion Models for Generating Manifold, Graph and Categorical Data](https://proceedings.neurips.cc/paper_files/paper/2022/file/ae87d80f5a0f3ee5c5643448f9599d1b-Paper-Conference.pdf) | NeurIPS | 2022 |
 | 2 | MCG manifold-constraint gradient guidance | [Improving diffusion models for inverse problems using manifold constraints](https://proceedings.neurips.cc/paper_files/paper/2022/hash/a48e5877c7bf86a513950ab23b360498-Abstract-Conference.html) | NeurIPS | 2022 |
 | 3 | FlowGrad generative-ODE gradient control | [FlowGrad: Controlling the Output of Generative ODEs with Gradients](https://openaccess.thecvf.com/content/CVPR2023/html/Liu_FlowGrad_Controlling_the_Output_of_Generative_ODEs_With_Gradients_CVPR_2023_paper.html) | CVPR | 2023 |
-| 4 | FreeDoM energy-guided conditional sampling | [FreeDoM: Training-Free Energy-Guided Conditional Diffusion Model](https://arxiv.org/abs/2303.09833) | arXiv | 2023 |
+| 4 | FreeDoM energy-guided conditional sampling | [FreeDoM: Training-Free Energy-Guided Conditional Diffusion Model](https://arxiv.org/abs/2303.09833) | ICCV | 2023 |
 | 5 | constrained diffusion bridge | [Learning Diffusion Bridges on Constrained Domains](https://openreview.net/forum?id=WH1yCa0TbB) | ICLR | 2023 |
 | 6 | SE(3)-DiffusionFields learned pose costs | [Se (3)-diffusionfields: Learning smooth cost functions for joint grasp and motion optimization through diffusion](https://doi.org/10.1109/ICRA48891.2023.10161569) | ICRA | 2023 |
-| 7 | universal guidance | [Universal Guidance for Diffusion Models](https://arxiv.org/abs/2302.07121) | arXiv | 2023 |
-| 8 | trust sampling | [Constrained Diffusion with Trust Sampling](https://openreview.net/forum?id=dJUb9XRoZI) | NeurIPS | 2024 |
-| 9 | D-Flow differentiation through sampling flows | [D-Flow: Differentiating through Flows for Controlled Generation](https://arxiv.org/abs/2402.14017) | ICML | 2024 |
+| 7 | trust sampling | [Constrained Diffusion with Trust Sampling](https://openreview.net/forum?id=dJUb9XRoZI) | NeurIPS | 2024 |
+| 8 | D-Flow differentiation through sampling flows | [D-Flow: Differentiating through Flows for Controlled Generation](https://arxiv.org/abs/2402.14017) | ICML | 2024 |
+| 9 | universal guidance | [Universal Guidance for Diffusion Models](https://arxiv.org/abs/2302.07121) | ICLR | 2024 |
 | 10 | gradient guidance for chance-constrained programming | [A Gradient Guided Diffusion Framework for Chance Constrained Programming](https://openreview.net/forum?id=Flntl1YwZg) | NeurIPS | 2025 |
 | 11 | manually bridged diffusion | [Constrained generative modeling with manually bridged diffusion models](https://ojs.aaai.org/index.php/AAAI/article/view/34159) | AAAI | 2025 |
-| 12 | terminal constrained trajectory optimization | [HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization](https://arxiv.org/pdf/2511.08425) | arXiv | 2025 |
-| 13 | discrete diffusion guidance | [Simple Guidance Mechanisms for Discrete Diffusion Models](https://arxiv.org/abs/2412.10193) | ICLR | 2025 |
-| 14 | TFG-Flow coordinate gradients / categorical Monte Carlo | [TFG-Flow: Training-free Guidance in Multimodal Generative Flow](https://proceedings.iclr.cc/paper_files/paper/2025/file/aca042ae71283d25b3d063fc011db9e8-Paper-Conference.pdf) | ICLR | 2025 |
-| 15 | likelihood-ratio discrete jump-rate guidance | [Unlocking Guidance for Discrete State-Space Diffusion and Flow Models](https://proceedings.iclr.cc/paper_files/paper/2025/file/597254dc45be8c166d3ccf0ba2d56325-Paper-Conference.pdf) | ICLR | 2025 |
-| 16 | adaptive dual guidance for discrete diffusion | [AdaDual: Adaptive Dual Guidance for Constrained Discrete Diffusion](https://arxiv.org/abs/2612.00816) | arXiv | 2026 |
-| 17 | stochastic-analysis hard-constrained diffusion bridge | [Conditional Diffusion Guidance under Hard Constraint: A Stochastic Analysis Approach](https://arxiv.org/abs/2602.05533) | arXiv | 2026 |
-| 18 | conic inference-time flow optimal control | [ConicFlow: Constrained Inference-Time Optimal Control for Flow Matching Models](https://arxiv.org/abs/2610.14307) | arXiv | 2026 |
-| 19 | binary-evaluation learned Doob h-function diffusion | [Constrained Diffusion from Binary Evaluations via Learned Doob h-Functions](https://arxiv.org/abs/2611.29779) | arXiv | 2026 |
-| 20 | Lagrangian dual flows for residual correction | [Constrained Flow Matching via Lagrangian Dual Flows](https://arxiv.org/abs/2607.04513) | arXiv | 2026 |
-| 21 | formal-syntax constrained continuous diffusion | [Continuous Diffusion Models Can Obey Formal Syntax](https://proceedings.mlr.press/v306/kim26b.html) | ICML | 2026 |
-| 22 | structural-statistic multiplier guidance | [Feasible Flow Matching for Graph Reconstruction via Within-Sampling Primal-Dual Guidance](https://arxiv.org/abs/2609.32980) | arXiv | 2026 |
+| 12 | discrete diffusion guidance | [Simple Guidance Mechanisms for Discrete Diffusion Models](https://arxiv.org/abs/2412.10193) | ICLR | 2025 |
+| 13 | TFG-Flow coordinate gradients / categorical Monte Carlo | [TFG-Flow: Training-free Guidance in Multimodal Generative Flow](https://proceedings.iclr.cc/paper_files/paper/2025/file/aca042ae71283d25b3d063fc011db9e8-Paper-Conference.pdf) | ICLR | 2025 |
+| 14 | likelihood-ratio discrete jump-rate guidance | [Unlocking Guidance for Discrete State-Space Diffusion and Flow Models](https://proceedings.iclr.cc/paper_files/paper/2025/file/597254dc45be8c166d3ccf0ba2d56325-Paper-Conference.pdf) | ICLR | 2025 |
+| 15 | adaptive dual guidance for discrete diffusion | [AdaDual: Adaptive Dual Guidance for Constrained Discrete Diffusion](https://arxiv.org/abs/2612.00816) | arXiv | 2026 |
+| 16 | stochastic-analysis hard-constrained diffusion bridge | [Conditional Diffusion Guidance under Hard Constraint: A Stochastic Analysis Approach](https://arxiv.org/abs/2602.05533) | arXiv | 2026 |
+| 17 | conic inference-time flow optimal control | [ConicFlow: Constrained Inference-Time Optimal Control for Flow Matching Models](https://arxiv.org/abs/2610.14307) | arXiv | 2026 |
+| 18 | binary-evaluation learned Doob h-function diffusion | [Constrained Diffusion from Binary Evaluations via Learned Doob h-Functions](https://arxiv.org/abs/2611.29779) | arXiv | 2026 |
+| 19 | Lagrangian dual flows for residual correction | [Constrained Flow Matching via Lagrangian Dual Flows](https://arxiv.org/abs/2607.04513) | arXiv | 2026 |
+| 20 | formal-syntax constrained continuous diffusion | [Continuous Diffusion Models Can Obey Formal Syntax](https://proceedings.mlr.press/v306/kim26b.html) | ICML | 2026 |
+| 21 | structural-statistic multiplier guidance | [Feasible Flow Matching for Graph Reconstruction via Within-Sampling Primal-Dual Guidance](https://arxiv.org/abs/2609.32980) | arXiv | 2026 |
+| 22 | terminal constrained trajectory optimization | [HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization](https://arxiv.org/pdf/2511.08425) | IEEE TPAMI | 2026 |
 | 23 | flow-map terminal reward guidance | [How to Guide Your Flow: Few-Step Alignment via Flow Map Reward Guidance](https://proceedings.mlr.press/v306/huang26ae.html) | ICML | 2026 |
 | 24 | LOGDIFF Boolean-circuit score composition | [Logical Guidance for the Exact Composition of Diffusion Models](https://proceedings.mlr.press/v306/alesiani26a.html) | ICML | 2026 |
 | 25 | primal-dual expected token-budget guidance | [Primal-Dual Guided Decoding for Constrained Discrete Diffusion](https://arxiv.org/abs/2605.09749) | arXiv | 2026 |
@@ -233,29 +233,29 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 2 | SafeDiffuser barrier constraints during sampling | [SafeDiffuser: Safe Planning with Diffusion Probabilistic Models](https://arxiv.org/abs/2306.00148) | arXiv | 2023 |
 | 3 | projected diffusion sampling | [Constrained Synthesis with Projected Diffusion Models](https://openreview.net/forum?id=FsdB3I9Y24) | NeurIPS | 2024 |
 | 4 | structurally constrained discrete graph diffusion | [Generative Modelling of Structurally Constrained Graphs](https://proceedings.neurips.cc/paper_files/paper/2024/hash/f82385b8804009f9a81e1a30f1ff14e3-Abstract-Conference.html) | NeurIPS | 2024 |
-| 5 | ECI extrapolation-correction-interpolation | [Gradient-free generation for hard-constrained systems](https://arxiv.org/pdf/2412.01786) | arXiv | 2024 |
-| 6 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
-| 7 | CCFM probabilistic noisy-state correction | [Chance-constrained Flow Matching for High-Fidelity Constraint-aware Generation](https://arxiv.org/pdf/2509.25157) | arXiv | 2025 |
-| 8 | CoCoGen physical-residual gradient correction | [CoCoGen: Physically Consistent and Conditioned Score-Based Generative Models for Forward and Inverse Problems](https://doi.org/10.1137/24m1636071) | SIAM J. Sci. Comput. | 2025 |
-| 9 | CDD constrained discrete sampling | [Constrained discrete diffusion](https://arxiv.org/pdf/2503.09790) | arXiv | 2025 |
-| 10 | CPS time-weighted posterior-mean penalty | [Constrained Posterior Sampling: Time Series Generation with Hard Constraints](https://proceedings.neurips.cc/paper_files/paper/2025/file/9b01c4a7d3fc49875dad3c13848bcd9e-Paper-Conference.pdf) | NeurIPS | 2025 |
-| 11 | CTDF mixed-type constraint correction | [Constrained Tabular Diffusion for Finance](https://doi.org/10.1145/3768292.3770358) | ICAIF | 2025 |
-| 12 | DDAT training / denoising trajectory projection | [DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories](https://www.roboticsproceedings.org/rss21/p078.html) | RSS | 2025 |
-| 13 | DP constrained inference for diffusion LLMs | [DINGO: Constrained Inference for Diffusion LLMs](https://proceedings.neurips.cc/paper_files/paper/2025/hash/eb17a2030d1bd4a1bd29531bcd626705-Abstract-Conference.html) | NeurIPS | 2025 |
-| 14 | fast constrained sampling | [Fast constrained sampling in pre-trained diffusion models](https://openreview.net/forum?id=3kVM0m60Q5) | NeurIPS | 2025 |
-| 15 | LLE inverse-algorithm extrapolation | [Improving Diffusion-based Inverse Algorithms under Few-Step Constraint via Linear Extrapolation](https://openreview.net/forum?id=EGYwfs4XhI) | NeurIPS | 2025 |
-| 16 | CDIM constrained update | [Linearly Constrained Diffusion Implicit Models](https://openreview.net/forum?id=TYGDG9zEML) | NeurIPS | 2025 |
-| 17 | LoMAP local projection | [Local Manifold Approximation and Projection for Manifold-Aware Diffusion Planning](https://openreview.net/forum?id=EHG5Iv1mmb) | ICML | 2025 |
-| 18 | Neural SHAKE manifold projection | [Neural SHAKE: Geometric Constraints in Neural Differential Equations](https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w) | Journal of Cheminformatics | 2025 |
-| 19 | Euclidean / KL neuro-symbolic correction | [Neuro-Symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation](https://proceedings.mlr.press/v288/christopher25a.html) | NeuS | 2025 |
-| 20 | PCFM physics correction | [Physics-Constrained Flow Matching: Sampling Generative Models with Hard Constraints](https://openreview.net/forum?id=cf4etwjY7n) | NeurIPS | 2025 |
-| 21 | projected multi-robot diffusion | [Simultaneous multi-robot motion planning with projected diffusion models](https://arxiv.org/pdf/2502.03607) | arXiv | 2025 |
-| 22 | latent proximal correction | [Training-Free Constrained Generation With Stable Diffusion Models](https://openreview.net/forum?id=TrNB08KuHK) | NeurIPS | 2025 |
-| 23 | training-aligned flow-matching safety enforcement | [ActSafeGuard: Differentiable and Training-Aligned Constraint Enforcement for Flow-Matching Policies](https://arxiv.org/abs/2609.11697) | arXiv | 2026 |
-| 24 | MeanFlow arbitrary-step CBF safe planning | [ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions](https://arxiv.org/abs/2611.41794) | arXiv | 2026 |
-| 25 | collision correction with noise interpolation | [CCFM: Collision-Constrained Flow Matching for Safety-Critical Scenario Generation](https://eccv.ecva.net/virtual/2026/poster/5969) | ECCV | 2026 |
-| 26 | masked discrete diffusion for integer programming | [CGMD-IP: Masked Discrete Diffusion over Partial Assignments for Integer Programming](https://arxiv.org/abs/2612.04722) | arXiv | 2026 |
-| 27 | localized feedback for diffusion code repair | [Constrained Code Generation with Discrete Diffusion](https://arxiv.org/abs/2605.16829) | arXiv | 2026 |
+| 5 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
+| 6 | CoCoGen physical-residual gradient correction | [CoCoGen: Physically Consistent and Conditioned Score-Based Generative Models for Forward and Inverse Problems](https://doi.org/10.1137/24m1636071) | SIAM J. Sci. Comput. | 2025 |
+| 7 | CDD constrained discrete sampling | [Constrained Discrete Diffusion](https://arxiv.org/pdf/2503.09790) | NeurIPS | 2025 |
+| 8 | CPS time-weighted posterior-mean penalty | [Constrained Posterior Sampling: Time Series Generation with Hard Constraints](https://proceedings.neurips.cc/paper_files/paper/2025/file/9b01c4a7d3fc49875dad3c13848bcd9e-Paper-Conference.pdf) | NeurIPS | 2025 |
+| 9 | CTDF mixed-type constraint correction | [Constrained Tabular Diffusion for Finance](https://doi.org/10.1145/3768292.3770358) | ICAIF | 2025 |
+| 10 | DDAT training / denoising trajectory projection | [DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories](https://www.roboticsproceedings.org/rss21/p078.html) | RSS | 2025 |
+| 11 | DP constrained inference for diffusion LLMs | [DINGO: Constrained Inference for Diffusion LLMs](https://proceedings.neurips.cc/paper_files/paper/2025/hash/eb17a2030d1bd4a1bd29531bcd626705-Abstract-Conference.html) | NeurIPS | 2025 |
+| 12 | fast constrained sampling | [Fast constrained sampling in pre-trained diffusion models](https://openreview.net/forum?id=3kVM0m60Q5) | NeurIPS | 2025 |
+| 13 | ECI extrapolation-correction-interpolation | [Gradient-Free Generation for Hard-Constrained Systems](https://arxiv.org/pdf/2412.01786) | ICLR | 2025 |
+| 14 | LLE inverse-algorithm extrapolation | [Improving Diffusion-based Inverse Algorithms under Few-Step Constraint via Linear Extrapolation](https://openreview.net/forum?id=EGYwfs4XhI) | NeurIPS | 2025 |
+| 15 | CDIM constrained update | [Linearly Constrained Diffusion Implicit Models](https://openreview.net/forum?id=TYGDG9zEML) | NeurIPS | 2025 |
+| 16 | LoMAP local projection | [Local Manifold Approximation and Projection for Manifold-Aware Diffusion Planning](https://openreview.net/forum?id=EHG5Iv1mmb) | ICML | 2025 |
+| 17 | Neural SHAKE manifold projection | [Neural SHAKE: Geometric Constraints in Neural Differential Equations](https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w) | Journal of Cheminformatics | 2025 |
+| 18 | Euclidean / KL neuro-symbolic correction | [Neuro-Symbolic Generative Diffusion Models for Physically Grounded, Robust, and Safe Generation](https://proceedings.mlr.press/v288/christopher25a.html) | NeuS | 2025 |
+| 19 | PCFM physics correction | [Physics-Constrained Flow Matching: Sampling Generative Models with Hard Constraints](https://openreview.net/forum?id=cf4etwjY7n) | NeurIPS | 2025 |
+| 20 | projected multi-robot diffusion | [Simultaneous Multi-Robot Motion Planning with Projected Diffusion Models](https://arxiv.org/pdf/2502.03607) | ICML | 2025 |
+| 21 | latent proximal correction | [Training-Free Constrained Generation With Stable Diffusion Models](https://openreview.net/forum?id=TrNB08KuHK) | NeurIPS | 2025 |
+| 22 | training-aligned flow-matching safety enforcement | [ActSafeGuard: Differentiable and Training-Aligned Constraint Enforcement for Flow-Matching Policies](https://arxiv.org/abs/2609.11697) | arXiv | 2026 |
+| 23 | MeanFlow arbitrary-step CBF safe planning | [ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions](https://arxiv.org/abs/2611.41794) | arXiv | 2026 |
+| 24 | collision correction with noise interpolation | [CCFM: Collision-Constrained Flow Matching for Safety-Critical Scenario Generation](https://eccv.ecva.net/virtual/2026/poster/5969) | ECCV | 2026 |
+| 25 | masked discrete diffusion for integer programming | [CGMD-IP: Masked Discrete Diffusion over Partial Assignments for Integer Programming](https://arxiv.org/abs/2612.04722) | arXiv | 2026 |
+| 26 | CCFM probabilistic noisy-state correction | [Chance-constrained Flow Matching for High-Fidelity Constraint-aware Generation](https://arxiv.org/pdf/2509.25157) | NeurIPS | 2026 |
+| 27 | localized feedback for diffusion code repair | [Constrained Code Generation with Diffusion Language Models](https://arxiv.org/abs/2605.16829) | arXiv | 2026 |
 | 28 | finite-automata constrained diffusion LM decoding | [Constrained Decoding for Diffusion Language Models via Efficient Inference over Finite Automata](https://arxiv.org/abs/2607.07026) | arXiv | 2026 |
 | 29 | grammar-constrained masked diffusion decoding | [Constrained Decoding of Diffusion LLMs with Context-Free Grammars](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a1622fc2f8e37ea5fc696d1c13861c36-Abstract-Conference.html) | ICLR | 2026 |
 | 30 | stochastic proximal constrained diffusion with consensus ADMM | [Constrained Diffusion for Protein Design with Hard Structural Constraints](https://openreview.net/forum?id=kkvqVRu2Zy) | ICLR | 2026 |
