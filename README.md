@@ -10,7 +10,7 @@ Browse **393 papers on hard-constrained machine learning**, where predictions an
 | --- | --- |
 | Find a feasible decision for a given input | **[4. Hard-Constrained Prediction](docs/papers/prediction.md)** · 158 papers |
 | Generate samples that satisfy constraints | **[5. Hard-Constrained Generation](docs/papers/generation.md)** · 186 papers |
-| Compare decisions, scientific models, and generated content | **[6. Applications and Evaluation](docs/papers/applications.md)** · 49 papers |
+| Compare decisions, scientific models, and generated content | **[6. Applications and Evaluation](docs/papers/applications.md)** · 50 papers |
 | Surveys on constrained optimization and physics-informed learning | **[Related Surveys](docs/papers/surveys.md)** · 21 papers |
 
 Section numbers follow the preprint. For the shared comparison framework (Section 3), start with the [Survey Map](https://emliang.github.io/Hard-Constrained-ML-Survey/guide/taxonomy/) or the [reading guide](docs/start-here.md). Papers can appear in more than one list.

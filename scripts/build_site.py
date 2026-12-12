@@ -831,11 +831,27 @@ def _render_editorial_subgrid(section_html: str, card_cls: str) -> str:
     return head + f'<div class="editorial-grid">{"".join(cards)}</div>'
 
 
+def _section_names(data: dict) -> dict[str, str]:
+    section_names: dict[str, str] = {}
+    nodes = [node for group in data["taxonomy"] for node in group["sections"]]
+    while nodes:
+        node = nodes.pop()
+        section_names[node["code"]] = node["name"]
+        nodes.extend(node.get("children", []))
+    return section_names
+
+
+def _section_number(code: str, section_names: dict[str, str]) -> str:
+    number, _ = section_heading_parts(section_names[code])
+    if not number:
+        # Unnumbered paragraphs share the parent section's printed number.
+        number, _ = section_heading_parts(section_names[code.rsplit(".", 1)[0]])
+    return number
+
+
 def _sec_tag(code: str, site_prefix: str, section_names: dict[str, str]) -> str:
     title = section_names[code]
-    number, _ = section_heading_parts(title)
-    if not number:
-        number, _ = section_heading_parts(section_names[code.rsplit(".", 1)[0]])
+    number = _section_number(code, section_names)
     return f'<a class="f-sec" href="{site_prefix}papers/?section={esc(code)}" title="{esc(title)}">§{esc(number)}</a>'
 
 
@@ -941,12 +957,7 @@ def build_formulas(data: dict) -> str:
         if pre.get("appendix_page"):
             pdf += f"#page={pre['appendix_page']}"
         appendices = f'<a href="{esc(pdf)}" target="_blank" rel="noopener noreferrer">survey appendices (PDF) ↗</a>'
-    section_names: dict[str, str] = {}
-    nodes = [node for group in data["taxonomy"] for node in group["sections"]]
-    while nodes:
-        node = nodes.pop()
-        section_names[node["code"]] = node["name"]
-        nodes.extend(node.get("children", []))
+    section_names = _section_names(data)
     optimization_section, _ = section_heading_parts(section_names["2.2.3"])
     markdown_url = f"{REPO_URL}/blob/main/docs/reference/core-mechanisms.md"
     sparsemax_paper = "https://proceedings.mlr.press/v48/martins16.pdf#page=2"
@@ -1019,7 +1030,7 @@ def build_formulas(data: dict) -> str:
         (
             "linear-inequalities", "Linear inequalities",
             r"For bounds on $A\mathbf y_L$, box projection clips coordinates ($A=I$); HardNet-Aff clips measurements and lifts the change;"
-            r" CAffNet selects among feasible candidates. Vertex and ray combinations construct an output; T-SKM-Net corrects one sampled row at a time.",
+            r" CAffNet selects among feasible candidates. Vertex and ray combinations construct an output; T-SKM-Net corrects the most violated row in a random subset.",
             [
                 Formula(
                     "box-projection", "Box projection", "2.2.1",
@@ -1063,7 +1074,7 @@ def build_formulas(data: dict) -> str:
                     _formula_ref("Zhao et al.", "https://arxiv.org/html/2605.24437v2#S3.SS2", "Eq. 7, Lemma 3.3 and Thm. 3.4; adapted"),
                 ),
                 Formula(
-                    "t-skm-net", "Sample one affine row (T-SKM-Net)", "2.2.3",
+                    "t-skm-net", "Correct one sampled affine row (T-SKM-Net)", "2.2.3",
                     r"$r_i(\mathbf w)=\mathbf a_i^\top\mathbf w-b_i$<br>"
                     r"$i^\star\in\arg\max_{i\in S}[r_i(\mathbf w)]_+$<br>"
                     r"$\mathbf w^+=\mathbf w-\eta\,\dfrac{[r_{i^\star}(\mathbf w)]_+}{\|\mathbf a_{i^\star}\|_2^2}\mathbf a_{i^\star}$",
@@ -1131,7 +1142,7 @@ def build_formulas(data: dict) -> str:
                     r"$\mathbf r_B=U_B\mathbf w-\boldsymbol\beta_B$<br>"
                     r"$\boldsymbol\lambda^{j+1}=[\boldsymbol\lambda^j+(\mathbf r_B-U_BU_B^\top\boldsymbol\lambda^j)/L_B]_+$<br>"
                     r"$\mathbf w^+=\mathbf w-U_B^\top\boldsymbol\lambda^J$",
-                    "The linearizations contain the feasible set. The method ranks normalized violations and approximates a joint projection onto a block. Small block residuals do not certify the original nonlinear inequalities.",
+                    "Each supporting halfspace contains the feasible set. A fixed number of dual steps approximates projection onto the block with the largest normalized violations. Convergence of the outer iterates does not certify feasibility after a fixed number of steps.",
                     skm_coordinates + r" Use convex $g_i$ in the reduced coordinates. $U_B,\boldsymbol\beta_B$ are the normalized selected rows and offsets; start the Euclidean dual block at $\boldsymbol\lambda^0=0$."
                     r" Use $0<\lambda_{\max}(U_BU_B^\top)\le L_B\le\bar L$ for nonzero blocks; skip zero blocks."
                     r" Uncapped convergence assumes exact arithmetic, a nonempty feasible set and bounded violated-row subgradients. Check the original residuals at a finite stop."
@@ -1403,7 +1414,7 @@ def build_formulas(data: dict) -> str:
                     r"$p(\mathbf y\mid\mathbf x)=\dfrac{q_\theta(\mathbf y\mid\mathbf x)\mathbf1\{\mathbf y\in\mathcal K_{\mathbf x}\}}{Z(\mathbf x)}$<br>"
                     r"$Z(\mathbf x)=\int_{\mathcal K_{\mathbf x}}q_\theta(\mathbf s\mid\mathbf x)\,\mathrm d\mathbf s$",
                     "The law is supported on the algebraically feasible region. Unlike SPL, normalization integrates a continuous density rather than summing discrete assignments.",
-                    "The region uses Boolean combinations of linear inequalities; the weight is nonnegative and piecewise polynomial on the integration domain. The weighted integral must be finite and positive.",
+                    "Use a nonnegative piecewise polynomial density on a region defined by Boolean combinations of linear inequalities. For a fixed region and basis, reuse the monomial integrals. Their coefficient-weighted sum must be finite and positive.",
                     _formula_ref("Kurscheidt et al.", "https://arxiv.org/html/2503.19466v2#S3", "PAL density and WMI normalizer"),
                 ),
             ],
@@ -1693,7 +1704,7 @@ def build_formulas(data: dict) -> str:
         (
             "endpoint-correction", "Clean endpoint estimates and terminal control",
             r"Correcting a clean estimate $\widehat{\mathbf x}_{T\mid k}$ is not the same as projecting the noisy state."
-            r" ECI re-interpolates from the starting noise. DiRecT returns its last constrained clean solve."
+            r" ECI interpolates from the starting noise. DiRecT and HardFlow solve for a feasible endpoint and add a scaled displacement to the proposal. Only the final successful solve returns the endpoint itself."
             r" MintFlow perturbs an earlier state using the remaining flow's sensitivity, then integrates the unchanged flow.",
             [
                 Formula(
@@ -1722,7 +1733,7 @@ def build_formulas(data: dict) -> str:
                     r"Intermediate noisy proposals need not be feasible. The sampler returns the final $\mathbf y^\star$ directly, not the latent correction, so final feasibility requires a successful final solve.",
                     r"$\widehat{\mathbf x}_{T\mid k+1}$ is the denoised estimate of the noisy proposal $\widetilde{\mathbf x}_{k+1}$."
                     r" Use proposal-time diffusion scaling $\alpha$ and $g^2\Delta t>0$. Check the residual of a numerical solve.",
-                    _formula_ref("DiRecT", "https://arxiv.org/html/2606.15359v1#S4.SS2", "Alg. 1, lines 7–12; survey Appendix B indexing"),
+                    _formula_ref("DiRecT", "https://arxiv.org/html/2606.15359v1#S4.SS2", "Alg. 1, Prop. 1; survey Appendix B, Eq. 64"),
                 ),
                 Formula(
                     "mintflow-intervention", "Minimum-norm state intervention (MintFlow)", "3.3.4.restriction",
@@ -1735,7 +1746,7 @@ def build_formulas(data: dict) -> str:
                     _formula_ref("MintFlow", "https://arxiv.org/html/2610.02260v2#S3.SS2", "Eqs. 4–7, Thm. A.1; survey Appendix B, Eq. 65"),
                 ),
                 Formula(
-                    "hardflow-terminal-control", "Hard terminal control (HardFlow)", "3.3.4.guidance",
+                    "hardflow-terminal-control", "Constrained endpoint correction (HardFlow)", "3.3.4.restriction",
                     r"$\mathbf{y}^\star\in\arg\min_{\mathbf{y}\in\mathcal K_{\mathbf{c}}}"
                     r"\big[C(\mathbf{y})+\frac{\lambda a_i^2}{2\Delta t_i}\|\mathbf{y}-\bar{\mathbf{y}}\|_2^2\big]$<br>"
                     r"$\mathbf{x}_{i+1}=\bar{\mathbf{x}}_{i+1}+a_i(\mathbf{y}^\star-\bar{\mathbf{y}})$",
@@ -2026,7 +2037,7 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "soft-generation-methods", "Guidance, candidate selection, and reward weighting",
-            "Guidance alters an update, candidate search keeps a high-scoring proposal, and reward weighting favors some outcomes. Improving a score alone does not certify a sample.",
+            "Guidance changes an update. Search can rank proposals, sample one by score or retain several paths. A higher reward alone does not certify feasibility.",
             [
                 Formula(
                     "additive-endpoint-guidance", "Add guidance to a proposed state", "3.3.4.guidance",
@@ -2263,8 +2274,8 @@ def build_formulas(data: dict) -> str:
                     "awrs-smc", "Adaptive weighted rejection (AWRS-SMC)", "3.2",
                     r"$w_i=w_{i-1}\widehat{Z}_i,\quad"
                     r"\widehat{Z}_i=\frac{1-\psi_0}{n_0+n_1+1}$",
-                    "The weight corrects the first accepted draw from the exact local masked proposal, including EOS. Finite particles approximate the conditional sequence law.",
-                    r"Retained local mass must be positive; do not prune valid base paths. Remove newly rejected tokens across both traces; leave accepts eligible. $n_0,n_1$ count new rejects before each acceptance; $\psi_0$ is the initially removed base mass.",
+                    "The first acceptance supplies the next token. Both rejection counts enter the unbiased estimate of allowed mass used for weighting. A finite particle pool only approximates the conditional sequence law.",
+                    r"Retained local mass must be positive; do not prune valid base paths. Remove newly rejected tokens across both traces; leave accepts eligible. $n_0,n_1$ count new rejects before each acceptance; $\psi_0$ is the base mass removed before the first acceptance.",
                     _formula_ref("AWRS-SMC", "https://arxiv.org/html/2504.05410v1#S3.SS2", "Def. 2, App. A Alg. 2, App. D Prop. 10"),
                     code="https://arxiv.org/html/2504.05410v1#A5",
                 ),
@@ -2309,8 +2320,8 @@ def build_formulas(data: dict) -> str:
         <details class="formula-support" id="row-block-corrections" tabindex="-1">
           <summary>Compare single-row and block correction</summary>
           <div class="formula-note">
-            <p><a href="#formula-t-skm-net">T-SKM-Net</a> ranks raw violations of the original affine rows.
-            <a href="#formula-convex-skm-net">Convex-SKM-Net</a> ranks normalized supporting halfspaces of convex inequalities and corrects a block.</p>
+            <p><a href="#formula-t-skm-net">T-SKM-Net</a> selects the largest raw violation in a random subset of affine rows.
+            <a href="#formula-convex-skm-net">Convex-SKM-Net</a> ranks all supporting halfspaces by normalized violation and corrects the most violated block.</p>
             <p>For the same nonzero affine row, one dual step from zero with $J=1$ and $L_B=1$ matches the T-SKM-Net step with $\eta=1$. The selection rules still differ. Neither step certifies all the original inequalities.</p>
           </div>
         </details>""",
@@ -2538,12 +2549,13 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             site_prefix,
             first_heading_override="Choosing a Method",
         )
+        section_names = _section_names(data)
         regime_links = [
-            [("2.2.1", "Explicit Layers"), ("2.2.2", "Equality Completion"), ("2.3", "Constraint Parameterization"), ("3.3.3", "Gen. Parameterization")],
-            [("2.2.3", "Optimization Layers"), ("2.4", "Post-Processing"), ("3.3.4.restriction", "Proposal Restriction and Correction")],
-            [("2.2.2", "Equality Completion"), ("2.3.3", "Global Feasible-Set Maps"), ("3.3.2", "Geometry-Aware Sampling"), ("3.3.4", "Guidance & Correction")],
-            [("3.2", "Autoregressive Decoding"), ("3.3.4.restriction", "Proposal Restriction and Correction"), ("4.3", "Structured Generation")],
-            [("2.1.3", "Verification-Guided"), ("2.1.2", "Lagrangian Training"), ("2.5", "Hybrid Pipelines")],
+            ("2.2.1", "2.2.2", "2.3", "3.3.3"),
+            ("2.2.3", "2.4", "3.3.4.restriction"),
+            ("2.2.2", "2.3.3", "3.3.2", "3.3.4"),
+            ("3.2", "3.3.4.restriction", "4.3"),
+            ("2.1.3", "2.1.2", "2.5"),
         ]
         parts = re.split(r"(?=<h2\b)", main_md)
         head = parts[0] + '<h2 id="by-regime">By constraint regime</h2>'
@@ -2553,11 +2565,13 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             blk_h3 = re.sub(r"<h2[^>]*>(.*?)</h2>", r"<h3>\1</h3>", blk, count=1, flags=re.S)
             if idx_r < len(regime_links):
                 links = []
-                for scode, slabel in regime_links[idx_r]:
+                for scode in regime_links[idx_r]:
+                    number = _section_number(scode, section_names)
+                    _, slabel = section_heading_parts(section_names[scode])
                     cnt = _count_papers_for_prefix(papers, scode)
                     links.append(
                         f'<a class="regime-sec-link" href="{site_prefix}papers/?section={esc(scode)}">'
-                        f'{esc(scode)} {esc(slabel)} <span class="regime-sec-count">({cnt})</span></a>'
+                        f'{esc(number)} {esc(slabel)} <span class="regime-sec-count">({cnt})</span></a>'
                     )
                 blk_h3 += '<div class="regime-sections"><span class="regime-sections-label">Related sections:</span>' + "".join(links) + "</div>"
             regimes_out.append(blk_h3)
@@ -2743,8 +2757,8 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             '<p>Fix the constraints, tolerances and time budget. Report success over all test cases, then compare quality on cases both methods solve. '
             'If every prediction violates one of 100 constraints, 99% of checks pass but no prediction is feasible.</p>'
             '<p>For generation, report both the fraction of valid returns and the fraction of attempts that yield a valid sample. '
-            'Include failed corrections and rejected candidates in cost per valid sample.</p>'
-            '<p>To isolate one stage, hold the others fixed. DDAT compared training with and without projection while keeping projection during denoising in both runs.</p>'
+            'Include failed corrections and rejected candidates in cost per valid sample. For distribution matching, compare regional probabilities. For design, count distinct high-quality solutions under the same budget.</p>'
+            '<p>On Hopper and Walker, adding projection during DDAT training changed admissibility errors little when the denoising projector stayed fixed. Open-loop fall rates varied more with the choice of projector.</p>'
             f'<p><a href="{site_prefix}papers/?section=4.4">Benchmark papers →</a> '
             f'· <a href="{site_prefix}guide/reading-a-claim/#reporting-dimensions">Evaluation dimensions →</a></p>'
         )

@@ -43,7 +43,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 5 | iterative constrained regression supervision | [Iterative Supervised Learning for Regression with Constraints](https://arxiv.org/abs/2201.06529) | arXiv | 2022 |
 | 6 | worst-case violation training | [Minimizing worst-case violations of neural networks](https://arxiv.org/pdf/2212.10930) | arXiv | 2022 |
 | 7 | violation-driven data enrichment | [Enriching neural network training dataset to improve worst-case performance guarantees](https://doi.org/10.1109/PowerTech55446.2023.10202770) | PowerTech | 2023 |
-| 8 | worst-case AC-OPF guarantees | [Neural Networks for AC Optimal Power Flow: Improving Worst-Case Guarantees during Training](https://arxiv.org/pdf/2510.23196) | arXiv | 2025 |
+| 8 | alpha-CROWN penalty on worst-case violation bounds | [Neural Networks for AC Optimal Power Flow: Improving Worst-Case Guarantees during Training](https://arxiv.org/pdf/2510.23196) | arXiv | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -125,7 +125,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 13 | adaptive constraint correction | [Adaptive Correction for Ensuring Conservation Laws in Neural Operators](https://arxiv.org/abs/2505.24579v2) | arXiv | 2025 |
 | 14 | compiled disjunctive-constraint correction | [Beyond the Convexity Assumption: Realistic Tabular Data Generation under Quantifier-Free Real Linear Constraints](https://proceedings.iclr.cc/paper_files/paper/2025/hash/47360925c45a166c96f652589265dee9-Abstract-Conference.html) | ICLR | 2025 |
 | 15 | safe-network decision rules | [Enforcing Hard Linear Constraints in Deep Learning Models with Decision Rules](https://papers.neurips.cc/paper_files/paper/2025/hash/975a1a8e86e72c148aa2152243953064-Abstract-Conference.html) | NeurIPS | 2025 |
-| 16 | CAffNet / CAffine layer | [CAffNet: Hard Constraint-Affine Neural Networks](https://arxiv.org/pdf/2605.24437) | arXiv | 2026 |
+| 16 | CAffNet pseudoinverse candidates and nullspace adjustment | [CAffNet: Hard Constraint-Affine Neural Networks](https://arxiv.org/pdf/2605.24437) | arXiv | 2026 |
 | 17 | autoencoder-based projection | [Improving Feasibility via Fast Autoencoder-Based Projections](https://openreview.net/forum?id=dVlkUtsyg7) | ICLR | 2026 |
 | 18 | CAffNet-Lite CBF-by-construction controller | [Learning Safe-by-Design Neural Network Controllers](https://arxiv.org/abs/2605.26534) | arXiv | 2026 |
 | 19 | hard convex constraint imposition | [RAYEN: Imposition of Hard Convex Constraints on Neural Networks](https://arxiv.org/abs/2307.08336v2) | arXiv | 2026 |
@@ -144,7 +144,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 1 | DC-OPF equality reconstruction; optional LP repair | [DeepOPF: Deep neural network for DC optimal power flow](https://doi.org/10.1109/SmartGridComm.2019.8909795) | SmartGridComm | 2019 |
 | 2 | DC3 completion-correction | [DC3: A learning method for optimization with hard constraints](https://openreview.net/forum?id=V1ZHVxJ6dSS) | ICLR | 2021 |
 | 3 | bounded AC-OPF prediction; power-flow completion | [DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems](https://doi.org/10.1109/JSYST.2022.3201041) | IEEE Systems Journal | 2023 |
-| 4 | reduced-policy hard constraints | [Reduced Policy Optimization for Continuous Control with Hard Constraints](https://arxiv.org/abs/2310.09574) | NeurIPS | 2023 |
+| 4 | actor actions completed for equality constraints | [Reduced Policy Optimization for Continuous Control with Hard Constraints](https://arxiv.org/abs/2310.09574) | NeurIPS | 2023 |
 | 5 | equality-embedded dual OPF | [Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization](https://arxiv.org/pdf/2306.06674) | arXiv | 2023 |
 | 6 | equality-embedded AL OPF | [Equality-embedded Augmented Lagrangian Neural Network for DC Optimal Power Flow](https://doi.org/10.1049/rpg2.13048) | IET RPG | 2024 |
 
@@ -169,11 +169,11 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 11 | modular implicit differentiation | [Efficient and modular implicit differentiation](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html) | NeurIPS | 2022 |
 | 12 | ProjectNet learned updates with finite Dykstra projection | [End-to-End Learning for Optimization via Constraint-Enforcing Approximators](https://ojs.aaai.org/index.php/AAAI/article/view/25884) | AAAI | 2023 |
 | 13 | QP warm-start learning | [End-to-end learning to warm-start for real-time quadratic optimization](https://proceedings.mlr.press/v211/sambharya23a.html) | L4DC | 2023 |
-| 14 | PDE-Constrained-Layer (PDE-CL) | [Learning Differentiable Solvers for Systems with Hard Constraints](https://arxiv.org/abs/2207.08675) | ICLR | 2023 |
+| 14 | PDE-CL basis fitting at selected points | [Learning Differentiable Solvers for Systems with Hard Constraints](https://arxiv.org/abs/2207.08675) | ICLR | 2023 |
 | 15 | LinSATNet extended Sinkhorn scaling | [LinSATNet: The Positive Linear Satisfiability Neural Networks](https://proceedings.mlr.press/v202/wang23at.html) | ICML | 2023 |
 | 16 | one-step differentiation | [One-step differentiation of iterative algorithms](https://proceedings.neurips.cc/paper_files/paper/2023/hash/f3716db40060004d0629d4051b2c57ab-Abstract-Conference.html) | NeurIPS | 2023 |
 | 17 | differentiable Frank-Wolfe layer | [DFWLayer: Differentiable Frank-Wolfe Optimization Layer](https://arxiv.org/abs/2308.10806) | ICLR | 2024 |
-| 18 | GLinSAT explicit-autodiff / implicit-differentiation variants | [GLinSAT: The general linear satisfiability neural network layer by accelerated gradient descent](https://proceedings.neurips.cc/paper_files/paper/2024/file/dd73f39426a03131c38c8d943153d44b-Paper-Conference.pdf) | NeurIPS | 2024 |
+| 18 | GLinSAT signed coefficients; unrolled or implicit dual gradients | [GLinSAT: The general linear satisfiability neural network layer by accelerated gradient descent](https://proceedings.neurips.cc/paper_files/paper/2024/file/dd73f39426a03131c38c8d943153d44b-Paper-Conference.pdf) | NeurIPS | 2024 |
 | 19 | learned fixed-point warm start and unrolled rollout | [Learning to warm-start fixed-point optimization algorithms](https://jmlr.org/papers/v25/23-1174.html) | JMLR | 2024 |
 | 20 | PI-HC-MoE local hard constraints | [Scaling physics-informed hard constraints with mixture-of-experts](https://openreview.net/forum?id=u3dX2CEIZb) | ICLR | 2024 |
 | 21 | constraint boundary wandering | [Constraint boundary wandering framework: Enhancing constrained optimization with deep neural networks](https://doi.org/10.1109/TPAMI.2025.3560762) | IEEE TPAMI | 2025 |
@@ -186,7 +186,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 28 | first-order optimization-layer training | [A Fully First-Order Layer for Differentiable Optimization](https://arxiv.org/abs/2512.02494v2) | ICML | 2026 |
 | 29 | smooth-penalty black-box QP differentiation | [A Penalty Approach for Differentiation Through Black-Box Quadratic Programming Solvers](https://proceedings.mlr.press/v306/linghu26b.html) | ICML | 2026 |
 | 30 | accelerated trainable SKM on dynamic graphs | [AT-SKM-Net: An Accelerated Trainable Sampling Kaczmarz-Motzkin Framework for Linear Hard-Constraint Feasibility on Dynamic Graphs](https://neurips.cc/virtual/2026/poster/149152) | NeurIPS | 2026 |
-| 31 | block halfspace convex constraint correction | [Convex-SKM-Net: Low-Latency Block Halfspace Corrections for Neural Convex Constraint Satisfaction](https://arxiv.org/abs/2610.38197) | arXiv | 2026 |
+| 31 | Convex-SKM-Net block of largest normalized violations | [Convex-SKM-Net: Low-Latency Block Halfspace Corrections for Neural Convex Constraint Satisfaction](https://arxiv.org/abs/2610.38197) | arXiv | 2026 |
 | 32 | Deep FlexQP unfolded quadratic subproblems | [Deep FlexQP: Accelerated Nonlinear Programming via Deep Unfolding](https://openreview.net/forum?id=HL3TvE4Afm) | ICLR | 2026 |
 | 33 | DisjunctiveNet DNF projection | [DisjunctiveNet: Neural Symbolic Learning via Differentiable Convexified Optimization Layers](https://arxiv.org/abs/2605.30456) | ICML | 2026 |
 | 34 | geometric-reduction conic differentiation | [dOPT: Differentiating Conic Optimization via Geometric Reduction](https://arxiv.org/abs/2609.33828) | arXiv | 2026 |
@@ -194,12 +194,12 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 36 | feasibility-preserving ellipsoidal safety layer | [Enforcing Ellipsoidal Constraints in Neural Networks with a Polynomial Safety Layer](https://arxiv.org/abs/2611.19366) | arXiv | 2026 |
 | 37 | HardNet++ local-linearization correction | [HardNet++: Nonlinear Constraint Enforcement in Neural Networks](https://arxiv.org/pdf/2604.19669) | arXiv | 2026 |
 | 38 | LMI-Net differentiable matrix-inequality projection | [LMI-Net: Linear Matrix Inequality-Constrained Neural Networks via Differentiable Projection Layers](https://arxiv.org/pdf/2604.05374) | arXiv | 2026 |
-| 39 | physics-constrained correction layer | [Physics-Informed Neural Networks with Hard Nonlinear Equality and Inequality Constraints](https://doi.org/10.1016/j.compchemeng.2025.109418) | Comput. Chem. Eng. | 2026 |
+| 39 | KKT-Hardnet projection with stationarity | [Physics-Informed Neural Networks with Hard Nonlinear Equality and Inequality Constraints](https://doi.org/10.1016/j.compchemeng.2025.109418) | Comput. Chem. Eng. | 2026 |
 | 40 | PiNet implicit projection layer | [Pinet: Optimizing hard-constrained neural networks with orthogonal projection layers](https://openreview.net/forum?id=EJ680UQeZG) | ICLR | 2026 |
 | 41 | adaptive constraint screening for HardNet++ | [Scaling Up Nonlinear Constraint Enforcement in Neural Networks via Adaptive Screening](https://arxiv.org/abs/2611.41793) | arXiv | 2026 |
 | 42 | ShardNet branch selection and QP projection | [ShardNet: Training Neural Controllers with Hard, Non-Convex Constraints](https://arxiv.org/abs/2606.30935) | arXiv | 2026 |
 | 43 | SnareNet repair layer | [SnareNet: Flexible Repair Layers for Neural Networks with Hard Constraints](https://arxiv.org/pdf/2602.09317) | arXiv | 2026 |
-| 44 | T-SKM-Net joint-training unrolling / post-processing variants | [T-SKM-Net: Trainable Neural Network Framework for Linear Constraint Satisfaction via Sampling Kaczmarz-Motzkin Method](https://arxiv.org/pdf/2512.10461) | AAAI | 2026 |
+| 44 | T-SKM-Net most violated row in a random subset | [T-SKM-Net: Trainable Neural Network Framework for Linear Constraint Satisfaction via Sampling Kaczmarz-Motzkin Method](https://arxiv.org/pdf/2512.10461) | AAAI | 2026 |
 | 45 | unrolled constrained optimization | [Unrolled Neural Networks for Constrained Optimization](https://arxiv.org/pdf/2601.17274) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
@@ -228,7 +228,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 |---:|---|---|---|---:|
 | 1 | probability-support parameterization | [Semantic Probabilistic Layers for Neuro-Symbolic Learning](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c182ec594f38926b7fcb827635b9a8f4-Abstract-Conference.html) | NeurIPS | 2022 |
 | 2 | distributions over feasible particles | [Universal Approximation Under Constraints is Possible with Transformers](https://openreview.net/forum?id=JGO8CvG5S9) | ICLR | 2022 |
-| 3 | PAL constrained polynomial densities | [A Probabilistic Neuro-symbolic Layer for Algebraic Constraint Satisfaction](https://proceedings.mlr.press/v286/kurscheidt25a.html) | UAI | 2025 |
+| 3 | PAL piecewise polynomial densities on polyhedral regions | [A Probabilistic Neuro-symbolic Layer for Algebraic Constraint Satisfaction](https://proceedings.mlr.press/v286/kurscheidt25a.html) | UAI | 2025 |
 | 4 | constrained tensor-network distributions | [Cons-training Tensor Networks: Embedding and Optimization Over Discrete Linear Constraints](https://doi.org/10.21468/SciPostPhys.18.6.192) | SciPost Physics | 2025 |
 | 5 | algebraic-constraint probabilistic circuits | [CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints](https://arxiv.org/abs/2611.37861) | arXiv | 2026 |
 | 6 | Frank-Wolfe self-supervised combinatorial optimization | [Self-Supervised Combinatorial Optimization with Constraints via Frank-Wolfe](https://arxiv.org/abs/2609.25728) | arXiv | 2026 |
@@ -293,7 +293,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 3 | homeomorphic projection | [Low complexity homeomorphic projection to ensure neural-network Solution feasibility for optimization over (non-) convex set](https://proceedings.mlr.press/v202/liang23a.html) | ICML | 2023 |
 | 4 | INN-based homeomorphic projection | [Homeomorphic projection to ensure neural-network solution feasibility for constrained optimization](https://jmlr.org/papers/v25/23-1577.html) | JMLR | 2024 |
 | 5 | bisection projection | [Efficient Bisection Projection to Ensure Neural-Network Solution Feasibility for Optimization over General Set](https://openreview.net/forum?id=HWN9CAfcav) | ICML | 2025 |
-| 6 | bisection-based projection | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
+| 6 | control bisection with fresh power-flow scenarios | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -309,19 +309,20 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 4 | convex NN DC-OPF with generalization bounds | [A convex neural network solver for DCOPF with generalization guarantees](https://doi.org/10.1109/TCNS.2021.3124283) | IEEE TCNS | 2022 |
 | 5 | Lagrangian dual learning for scheduling | [Fast Approximations for Job Shop Scheduling: A Lagrangian Dual Deep Learning Method](https://ojs.aaai.org/index.php/AAAI/article/download/20685/20444) | AAAI | 2022 |
 | 6 | optimal active-set prediction and solve | [Learning for constrained optimization: Identifying optimal active constraint sets](https://pubsonline.informs.org/doi/10.1287/ijoc.2020.1037) | INFORMS JOC | 2022 |
-| 7 | logical-requirement training and MaxSAT repair | [ROAD-R: the autonomous driving dataset with logical requirements](https://doi.org/10.1007/s10994-023-06322-z) | Machine Learning | 2023 |
-| 8 | safeguarded learned convex optimization | [Safeguarded Learned Convex Optimization](https://ojs.aaai.org/index.php/AAAI/article/view/25950) | AAAI | 2023 |
-| 9 | equality-embedded dual OPF | [Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization](https://arxiv.org/pdf/2306.06674) | arXiv | 2023 |
-| 10 | equality-embedded AL OPF | [Equality-embedded Augmented Lagrangian Neural Network for DC Optimal Power Flow](https://doi.org/10.1049/rpg2.13048) | IET RPG | 2024 |
-| 11 | AC-OPF feasibility restoration map | [FRMNet: A Feasibility Restoration Mapping Deep Neural Network for AC Optimal Power Flow](https://doi.org/10.1109/TPWRS.2024.3354733) | IEEE TPS | 2024 |
-| 12 | deep augmented Lagrangian constrained optimization | [Learning constrained optimization with deep augmented Lagrangian methods](https://arxiv.org/abs/2403.03454) | arXiv | 2024 |
-| 13 | learned fixed-point warm start and unrolled rollout | [Learning to warm-start fixed-point optimization algorithms](https://jmlr.org/papers/v25/23-1174.html) | JMLR | 2024 |
-| 14 | conformal mixed-integer constraint learning | [Conformal Mixed-Integer Constraint Learning with Feasibility Guarantees](https://openreview.net/forum?id=ZvUZvT8tgg) | NeurIPS | 2025 |
-| 15 | ProbHardE2E DPPL | [End-to-end probabilistic framework for learning with hard constraints](https://arxiv.org/pdf/2506.07003) | arXiv | 2025 |
-| 16 | Caratheodory-style feasible decomposition | [Geometric Algorithms for Neural Combinatorial Optimization with Constraints](https://openreview.net/forum?id=EPDLFWyNnF) | NeurIPS | 2025 |
-| 17 | self-supervised preventive SC-DCOPF pipeline | [Self-supervised learning for large-scale preventive security constrained DC optimal power flow](https://doi.org/10.1109/TPWRS.2024.3498705) | IEEE TPS | 2025 |
-| 18 | optimization-compatible energy GNN for CO | [EnerGNN: Learning Optimization-Compatible Energy Functions for Exact Constrained Combinatorial Inference](https://arxiv.org/abs/2610.33930) | NeurIPS | 2026 |
-| 19 | differentiable projection for inventory policies | [Hard Constraints, Smooth Gradients: Learning Feasible Inventory Policies via Differentiable Projection](https://arxiv.org/abs/2608.02343) | arXiv | 2026 |
+| 7 | reduced-gradient action correction in training and deployment | [Reduced Policy Optimization for Continuous Control with Hard Constraints](https://arxiv.org/abs/2310.09574) | NeurIPS | 2023 |
+| 8 | logical-requirement training and MaxSAT repair | [ROAD-R: the autonomous driving dataset with logical requirements](https://doi.org/10.1007/s10994-023-06322-z) | Machine Learning | 2023 |
+| 9 | safeguarded learned convex optimization | [Safeguarded Learned Convex Optimization](https://ojs.aaai.org/index.php/AAAI/article/view/25950) | AAAI | 2023 |
+| 10 | equality-embedded dual OPF | [Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization](https://arxiv.org/pdf/2306.06674) | arXiv | 2023 |
+| 11 | equality-embedded AL OPF | [Equality-embedded Augmented Lagrangian Neural Network for DC Optimal Power Flow](https://doi.org/10.1049/rpg2.13048) | IET RPG | 2024 |
+| 12 | AC-OPF feasibility restoration map | [FRMNet: A Feasibility Restoration Mapping Deep Neural Network for AC Optimal Power Flow](https://doi.org/10.1109/TPWRS.2024.3354733) | IEEE TPS | 2024 |
+| 13 | deep augmented Lagrangian constrained optimization | [Learning constrained optimization with deep augmented Lagrangian methods](https://arxiv.org/abs/2403.03454) | arXiv | 2024 |
+| 14 | learned fixed-point warm start and unrolled rollout | [Learning to warm-start fixed-point optimization algorithms](https://jmlr.org/papers/v25/23-1174.html) | JMLR | 2024 |
+| 15 | conformal mixed-integer constraint learning | [Conformal Mixed-Integer Constraint Learning with Feasibility Guarantees](https://openreview.net/forum?id=ZvUZvT8tgg) | NeurIPS | 2025 |
+| 16 | ProbHardE2E parameter projection in training; sample projection at inference | [End-to-end probabilistic framework for learning with hard constraints](https://arxiv.org/pdf/2506.07003) | arXiv | 2025 |
+| 17 | Caratheodory-style feasible decomposition | [Geometric Algorithms for Neural Combinatorial Optimization with Constraints](https://openreview.net/forum?id=EPDLFWyNnF) | NeurIPS | 2025 |
+| 18 | self-supervised preventive SC-DCOPF pipeline | [Self-supervised learning for large-scale preventive security constrained DC optimal power flow](https://doi.org/10.1109/TPWRS.2024.3498705) | IEEE TPS | 2025 |
+| 19 | optimization-compatible energy GNN for CO | [EnerGNN: Learning Optimization-Compatible Energy Functions for Exact Constrained Combinatorial Inference](https://arxiv.org/abs/2610.33930) | NeurIPS | 2026 |
+| 20 | differentiable projection for inventory policies | [Hard Constraints, Smooth Gradients: Learning Feasible Inventory Policies via Differentiable Projection](https://arxiv.org/abs/2608.02343) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

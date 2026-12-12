@@ -36,12 +36,13 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 7 | generative OPF with guarantees | [Fast optimal power flow with guarantees via an unsupervised generative model](https://doi.org/10.1109/TPWRS.2022.3212925) | IEEE TPS | 2023 |
 | 8 | AC-OPF ML critical review | [Advancements and future directions in the application of machine learning to AC optimal power flow: A critical review](https://doi.org/10.3390/en17061381) | Energies | 2024 |
 | 9 | OPF state-of-the-art review | [Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives](https://doi.org/10.1109/ACCESS.2025.3556168) | IEEE Access | 2025 |
-| 10 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](http://hub.hku.hk/bitstream/10722/350203/1/content.pdf) | IEEE TIA | 2025 |
-| 11 | bisection-based projection | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
-| 12 | hard-constrained AC-OPF restoration from DC-OPF | [A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF](https://arxiv.org/abs/2602.06255) | arXiv | 2026 |
-| 13 | AC-OPF grid foundation model feasibility benchmark | [Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids](https://arxiv.org/abs/2611.22181) | arXiv | 2026 |
-| 14 | LUMINA cross-topology OPF benchmark | [LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning](https://arxiv.org/abs/2605.02133) | arXiv | 2026 |
-| 15 | projection-aware differentiable layer | [MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF](https://doi.org/10.1109/PESIM67009.2026.11438430) | IEEE PES IM | 2026 |
+| 10 | optimization learning survey; OPF repair at inference | [Optimization learning](https://arxiv.org/abs/2501.03443) | arXiv | 2025 |
+| 11 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](http://hub.hku.hk/bitstream/10722/350203/1/content.pdf) | IEEE TIA | 2025 |
+| 12 | control bisection with fresh power-flow scenarios | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
+| 13 | hard-constrained AC-OPF restoration from DC-OPF | [A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF](https://arxiv.org/abs/2602.06255) | arXiv | 2026 |
+| 14 | AC-OPF grid foundation model feasibility benchmark | [Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids](https://arxiv.org/abs/2611.22181) | arXiv | 2026 |
+| 15 | LUMINA cross-topology OPF benchmark | [LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning](https://arxiv.org/abs/2605.02133) | arXiv | 2026 |
+| 16 | projection-aware differentiable layer | [MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF](https://doi.org/10.1109/PESIM67009.2026.11438430) | IEEE PES IM | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -85,11 +86,11 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 9 | physics-informed computer vision | [Physics-informed computer vision: A review and perspectives](https://dl.acm.org/doi/10.1145/3689037) | ACM CSUR | 2024 |
 | 10 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
 | 11 | PINN techniques and trends | [Understanding physics-informed neural networks: techniques, applications, trends, and challenges](https://doi.org/10.3390/ai5030074) | AI | 2024 |
-| 12 | physics-constrained flow fine-tuning | [Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems](https://arxiv.org/pdf/2508.09156) | arXiv | 2025 |
-| 13 | physics-informed diffusion training | [Physics-Informed Diffusion Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html) | ICLR | 2025 |
-| 14 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
-| 15 | flux-divergence conservation architecture | [Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs](https://arxiv.org/abs/2608.18148) | arXiv | 2026 |
-| 16 | autoregressive neural operators on solver manifolds | [Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds](https://arxiv.org/abs/2611.19753) | arXiv | 2026 |
+| 12 | physics-informed diffusion training | [Physics-Informed Diffusion Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html) | ICLR | 2025 |
+| 13 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |
+| 14 | flux-divergence conservation architecture | [Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs](https://arxiv.org/abs/2608.18148) | arXiv | 2026 |
+| 15 | autoregressive neural operators on solver manifolds | [Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds](https://arxiv.org/abs/2611.19753) | arXiv | 2026 |
+| 16 | flow fine-tuning with weak-form PDE residuals | [Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems](https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8b782d03c623e3e587fdbcc521dd581-Abstract-Conference.html) | ICLR | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -119,9 +120,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | adjoint-matching fine-tuning | [Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control](https://arxiv.org/pdf/2409.08861) | arXiv | 2024 |
-| 2 | entropy-regularized diffusion control | [Fine-tuning of continuous-time diffusion models as entropy-regularized control](https://arxiv.org/pdf/2402.15194) | arXiv | 2024 |
-| 3 | generative calibration | [Calibrating Generative Models](https://arxiv.org/pdf/2510.10020) | arXiv | 2025 |
+| 1 | entropy-regularized diffusion control | [Fine-tuning of continuous-time diffusion models as entropy-regularized control](https://arxiv.org/pdf/2402.15194) | arXiv | 2024 |
+| 2 | reward gradients for drift correction | [Adjoint Matching: Fine-tuning Flow and Diffusion Generative Models with Memoryless Stochastic Optimal Control](https://proceedings.iclr.cc/paper_files/paper/2025/hash/852f50969a9e523ec41d26f2f68bd456-Abstract-Conference.html) | ICLR | 2025 |
+| 3 | calibration to a target statistic | [Calibrating Generative Models to Distributional Constraints](https://proceedings.mlr.press/v306/smith26a.html) | ICML | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -132,7 +133,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
 | 1 | shared benchmark for logical label constraints | [ROAD-R: the autonomous driving dataset with logical requirements](https://doi.org/10.1007/s10994-023-06322-z) | Machine Learning | 2023 |
-| 2 | DDAT training projection with fixed inference | [DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories](https://www.roboticsproceedings.org/rss21/p078.html) | RSS | 2025 |
+| 2 | DDAT training ablation with fixed denoising projector | [DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories](https://www.roboticsproceedings.org/rss21/p078.html) | RSS | 2025 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

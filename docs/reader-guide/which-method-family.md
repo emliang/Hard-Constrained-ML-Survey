@@ -3,7 +3,7 @@
 
 [Home](../../README.md) · [Docs Index](../index.md) · [Prediction](../papers/prediction.md) · [Generation](../papers/generation.md)
 
-Use this page as a first-pass decision guide. It does not rank methods; it narrows the families worth reading.
+Start with what you need: a decision to use directly, a solver initialization, a set of distinct designs or samples from a target distribution. Identify what must be feasible, then compare methods under the same time budget.
 
 ## If the feasible set has a simple structure
 
@@ -50,6 +50,7 @@ Consider:
 Check:
 
 - how the feasible set is represented for each input,
+- which factorizations or certificates remain valid when coefficients change,
 - whether membership, projection, or boundary oracles are available,
 - whether map validity is local or global.
 
@@ -67,7 +68,8 @@ Check:
 
 - whether decoding is complete or heuristic,
 - whether relaxation changes the problem,
-- whether validity is guaranteed or only encouraged.
+- whether validity is guaranteed or only encouraged,
+- whether sampling must also preserve the model's distribution conditioned on validity.
 
 ## If strict certification is required
 

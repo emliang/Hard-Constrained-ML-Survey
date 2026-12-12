@@ -237,7 +237,7 @@
       {
         "id": "liang2025chanceopf",
         "section": "2.4.3",
-        "note": "Bisection-based OPF correction uses a finite-sample feasibility test. Its guarantee is at the specified risk and confidence under the sampling assumptions, not for every realization."
+        "note": "At each bisection step, solve power flow on fresh scenarios and use the observed violation rate to adjust the controls. The risk bound depends on the sampling assumptions and does not guarantee feasibility in every scenario."
       },
       {
         "id": "zheng2021safe",

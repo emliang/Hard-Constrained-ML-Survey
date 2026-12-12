@@ -27,7 +27,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.1.1 Soft-Penalty Training,iterative constrained regression supervision,Iterative Supervised Learning for Regression with Constraints,arXiv,2022,https://arxiv.org/abs/2201.06529
 4.1.1 Soft-Penalty Training,worst-case violation training,Minimizing worst-case violations of neural networks,arXiv,2022,https://arxiv.org/pdf/2212.10930
 4.1.1 Soft-Penalty Training,violation-driven data enrichment,Enriching neural network training dataset to improve worst-case performance guarantees,PowerTech,2023,https://doi.org/10.1109/PowerTech55446.2023.10202770
-4.1.1 Soft-Penalty Training,worst-case AC-OPF guarantees,Neural Networks for AC Optimal Power Flow: Improving Worst-Case Guarantees during Training,arXiv,2025,https://arxiv.org/pdf/2510.23196
+4.1.1 Soft-Penalty Training,alpha-CROWN penalty on worst-case violation bounds,Neural Networks for AC Optimal Power Flow: Improving Worst-Case Guarantees during Training,arXiv,2025,https://arxiv.org/pdf/2510.23196
 4.1.2 Lagrangian-Based Training,Lagrangian-dual OPF prediction,Predicting AC optimal power flows: Combining deep learning and Lagrangian dual methods,AAAI,2020,https://ojs.aaai.org/index.php/AAAI/article/view/5403
 4.1.2 Lagrangian-Based Training,stochastic augmented-Lagrangian training,Training Neural Networks under Physical Constraints Using a Stochastic Augmented Lagrangian Approach,arXiv,2020,https://arxiv.org/abs/2009.07330
 4.1.2 Lagrangian-Based Training,log-barrier constrained training,Constrained deep networks: Lagrangian optimization via log-barrier extensions,EUSIPCO,2022,https://doi.org/10.23919/EUSIPCO55093.2022.9909927
@@ -78,7 +78,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.1 Explicit Feasibility Layers,adaptive constraint correction,Adaptive Correction for Ensuring Conservation Laws in Neural Operators,arXiv,2025,https://arxiv.org/abs/2505.24579v2
 4.2.1 Explicit Feasibility Layers,compiled disjunctive-constraint correction,Beyond the Convexity Assumption: Realistic Tabular Data Generation under Quantifier-Free Real Linear Constraints,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/47360925c45a166c96f652589265dee9-Abstract-Conference.html
 4.2.1 Explicit Feasibility Layers,safe-network decision rules,Enforcing Hard Linear Constraints in Deep Learning Models with Decision Rules,NeurIPS,2025,https://papers.neurips.cc/paper_files/paper/2025/hash/975a1a8e86e72c148aa2152243953064-Abstract-Conference.html
-4.2.1 Explicit Feasibility Layers,CAffNet / CAffine layer,CAffNet: Hard Constraint-Affine Neural Networks,arXiv,2026,https://arxiv.org/pdf/2605.24437
+4.2.1 Explicit Feasibility Layers,CAffNet pseudoinverse candidates and nullspace adjustment,CAffNet: Hard Constraint-Affine Neural Networks,arXiv,2026,https://arxiv.org/pdf/2605.24437
 4.2.1 Explicit Feasibility Layers,autoencoder-based projection,Improving Feasibility via Fast Autoencoder-Based Projections,ICLR,2026,https://openreview.net/forum?id=dVlkUtsyg7
 4.2.1 Explicit Feasibility Layers,CAffNet-Lite CBF-by-construction controller,Learning Safe-by-Design Neural Network Controllers,arXiv,2026,https://arxiv.org/abs/2605.26534
 4.2.1 Explicit Feasibility Layers,hard convex constraint imposition,RAYEN: Imposition of Hard Convex Constraints on Neural Networks,arXiv,2026,https://arxiv.org/abs/2307.08336v2
@@ -88,7 +88,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.2 Equality Completion Layers,DC-OPF equality reconstruction; optional LP repair,DeepOPF: Deep neural network for DC optimal power flow,SmartGridComm,2019,https://doi.org/10.1109/SmartGridComm.2019.8909795
 4.2.2 Equality Completion Layers,DC3 completion-correction,DC3: A learning method for optimization with hard constraints,ICLR,2021,https://openreview.net/forum?id=V1ZHVxJ6dSS
 4.2.2 Equality Completion Layers,bounded AC-OPF prediction; power-flow completion,DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems,IEEE Systems Journal,2023,https://doi.org/10.1109/JSYST.2022.3201041
-4.2.2 Equality Completion Layers,reduced-policy hard constraints,Reduced Policy Optimization for Continuous Control with Hard Constraints,NeurIPS,2023,https://arxiv.org/abs/2310.09574
+4.2.2 Equality Completion Layers,actor actions completed for equality constraints,Reduced Policy Optimization for Continuous Control with Hard Constraints,NeurIPS,2023,https://arxiv.org/abs/2310.09574
 4.2.2 Equality Completion Layers,equality-embedded dual OPF,Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization,arXiv,2023,https://arxiv.org/pdf/2306.06674
 4.2.2 Equality Completion Layers,equality-embedded AL OPF,Equality-embedded Augmented Lagrangian Neural Network for DC Optimal Power Flow,IET RPG,2024,https://doi.org/10.1049/rpg2.13048
 4.2.3 Optimization-Based Layers,differentiable QP layer,OptNet: Differentiable optimization as a layer in neural networks,ICML,2017,https://proceedings.mlr.press/v70/amos17a.html
@@ -104,11 +104,11 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.3 Optimization-Based Layers,modular implicit differentiation,Efficient and modular implicit differentiation,NeurIPS,2022,https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html
 4.2.3 Optimization-Based Layers,ProjectNet learned updates with finite Dykstra projection,End-to-End Learning for Optimization via Constraint-Enforcing Approximators,AAAI,2023,https://ojs.aaai.org/index.php/AAAI/article/view/25884
 4.2.3 Optimization-Based Layers,QP warm-start learning,End-to-end learning to warm-start for real-time quadratic optimization,L4DC,2023,https://proceedings.mlr.press/v211/sambharya23a.html
-4.2.3 Optimization-Based Layers,PDE-Constrained-Layer (PDE-CL),Learning Differentiable Solvers for Systems with Hard Constraints,ICLR,2023,https://arxiv.org/abs/2207.08675
+4.2.3 Optimization-Based Layers,PDE-CL basis fitting at selected points,Learning Differentiable Solvers for Systems with Hard Constraints,ICLR,2023,https://arxiv.org/abs/2207.08675
 4.2.3 Optimization-Based Layers,LinSATNet extended Sinkhorn scaling,LinSATNet: The Positive Linear Satisfiability Neural Networks,ICML,2023,https://proceedings.mlr.press/v202/wang23at.html
 4.2.3 Optimization-Based Layers,one-step differentiation,One-step differentiation of iterative algorithms,NeurIPS,2023,https://proceedings.neurips.cc/paper_files/paper/2023/hash/f3716db40060004d0629d4051b2c57ab-Abstract-Conference.html
 4.2.3 Optimization-Based Layers,differentiable Frank-Wolfe layer,DFWLayer: Differentiable Frank-Wolfe Optimization Layer,ICLR,2024,https://arxiv.org/abs/2308.10806
-4.2.3 Optimization-Based Layers,GLinSAT explicit-autodiff / implicit-differentiation variants,GLinSAT: The general linear satisfiability neural network layer by accelerated gradient descent,NeurIPS,2024,https://proceedings.neurips.cc/paper_files/paper/2024/file/dd73f39426a03131c38c8d943153d44b-Paper-Conference.pdf
+4.2.3 Optimization-Based Layers,GLinSAT signed coefficients; unrolled or implicit dual gradients,GLinSAT: The general linear satisfiability neural network layer by accelerated gradient descent,NeurIPS,2024,https://proceedings.neurips.cc/paper_files/paper/2024/file/dd73f39426a03131c38c8d943153d44b-Paper-Conference.pdf
 4.2.3 Optimization-Based Layers,learned fixed-point warm start and unrolled rollout,Learning to warm-start fixed-point optimization algorithms,JMLR,2024,https://jmlr.org/papers/v25/23-1174.html
 4.2.3 Optimization-Based Layers,PI-HC-MoE local hard constraints,Scaling physics-informed hard constraints with mixture-of-experts,ICLR,2024,https://openreview.net/forum?id=u3dX2CEIZb
 4.2.3 Optimization-Based Layers,constraint boundary wandering,Constraint boundary wandering framework: Enhancing constrained optimization with deep neural networks,IEEE TPAMI,2025,https://doi.org/10.1109/TPAMI.2025.3560762
@@ -118,11 +118,11 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.3 Optimization-Based Layers,ProjNet encapsulated CAD projection with surrogate gradient,Enforcing convex constraints in Graph Neural Networks,arXiv,2025,https://arxiv.org/pdf/2510.11227
 4.2.3 Optimization-Based Layers,feasibility-aware decision-focused learning,Feasibility-Aware Decision-Focused Learning for Predicting Parameters in the Constraints,NeurIPS,2025,https://openreview.net/forum?id=eTmvwxohRx
 4.2.3 Optimization-Based Layers,feasibility-seeking step,FSNet: Feasibility-Seeking Neural Network for Constrained Optimization with Guarantees,NeurIPS,2025,https://openreview.net/forum?id=oum1txoy1D
-4.2.3 Optimization-Based Layers,T-SKM-Net joint-training unrolling / post-processing variants,T-SKM-Net: Trainable Neural Network Framework for Linear Constraint Satisfaction via Sampling Kaczmarz-Motzkin Method,AAAI,2026,https://arxiv.org/pdf/2512.10461
+4.2.3 Optimization-Based Layers,T-SKM-Net most violated row in a random subset,T-SKM-Net: Trainable Neural Network Framework for Linear Constraint Satisfaction via Sampling Kaczmarz-Motzkin Method,AAAI,2026,https://arxiv.org/pdf/2512.10461
 4.2.3 Optimization-Based Layers,first-order optimization-layer training,A Fully First-Order Layer for Differentiable Optimization,ICML,2026,https://arxiv.org/abs/2512.02494v2
 4.2.3 Optimization-Based Layers,smooth-penalty black-box QP differentiation,A Penalty Approach for Differentiation Through Black-Box Quadratic Programming Solvers,ICML,2026,https://proceedings.mlr.press/v306/linghu26b.html
 4.2.3 Optimization-Based Layers,accelerated trainable SKM on dynamic graphs,AT-SKM-Net: An Accelerated Trainable Sampling Kaczmarz-Motzkin Framework for Linear Hard-Constraint Feasibility on Dynamic Graphs,NeurIPS,2026,https://neurips.cc/virtual/2026/poster/149152
-4.2.3 Optimization-Based Layers,block halfspace convex constraint correction,Convex-SKM-Net: Low-Latency Block Halfspace Corrections for Neural Convex Constraint Satisfaction,arXiv,2026,https://arxiv.org/abs/2610.38197
+4.2.3 Optimization-Based Layers,Convex-SKM-Net block of largest normalized violations,Convex-SKM-Net: Low-Latency Block Halfspace Corrections for Neural Convex Constraint Satisfaction,arXiv,2026,https://arxiv.org/abs/2610.38197
 4.2.3 Optimization-Based Layers,Deep FlexQP unfolded quadratic subproblems,Deep FlexQP: Accelerated Nonlinear Programming via Deep Unfolding,ICLR,2026,https://openreview.net/forum?id=HL3TvE4Afm
 4.2.3 Optimization-Based Layers,DisjunctiveNet DNF projection,DisjunctiveNet: Neural Symbolic Learning via Differentiable Convexified Optimization Layers,ICML,2026,https://arxiv.org/abs/2605.30456
 4.2.3 Optimization-Based Layers,geometric-reduction conic differentiation,dOPT: Differentiating Conic Optimization via Geometric Reduction,arXiv,2026,https://arxiv.org/abs/2609.33828
@@ -130,7 +130,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.3 Optimization-Based Layers,feasibility-preserving ellipsoidal safety layer,Enforcing Ellipsoidal Constraints in Neural Networks with a Polynomial Safety Layer,arXiv,2026,https://arxiv.org/abs/2611.19366
 4.2.3 Optimization-Based Layers,HardNet++ local-linearization correction,HardNet++: Nonlinear Constraint Enforcement in Neural Networks,arXiv,2026,https://arxiv.org/pdf/2604.19669
 4.2.3 Optimization-Based Layers,LMI-Net differentiable matrix-inequality projection,LMI-Net: Linear Matrix Inequality-Constrained Neural Networks via Differentiable Projection Layers,arXiv,2026,https://arxiv.org/pdf/2604.05374
-4.2.3 Optimization-Based Layers,physics-constrained correction layer,Physics-Informed Neural Networks with Hard Nonlinear Equality and Inequality Constraints,Comput. Chem. Eng.,2026,https://doi.org/10.1016/j.compchemeng.2025.109418
+4.2.3 Optimization-Based Layers,KKT-Hardnet projection with stationarity,Physics-Informed Neural Networks with Hard Nonlinear Equality and Inequality Constraints,Comput. Chem. Eng.,2026,https://doi.org/10.1016/j.compchemeng.2025.109418
 4.2.3 Optimization-Based Layers,PiNet implicit projection layer,Pinet: Optimizing hard-constrained neural networks with orthogonal projection layers,ICLR,2026,https://openreview.net/forum?id=EJ680UQeZG
 4.2.3 Optimization-Based Layers,adaptive constraint screening for HardNet++,Scaling Up Nonlinear Constraint Enforcement in Neural Networks via Adaptive Screening,arXiv,2026,https://arxiv.org/abs/2611.41793
 4.2.3 Optimization-Based Layers,ShardNet branch selection and QP projection,"ShardNet: Training Neural Controllers with Hard, Non-Convex Constraints",arXiv,2026,https://arxiv.org/abs/2606.30935
@@ -141,7 +141,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.3.1 Feasible Combinations,Vertex Network,Safe reinforcement learning of control-affine systems with vertex networks,L4DC,2021,https://proceedings.mlr.press/v144/zheng21a.html
 4.3.2 Feasible Distributions,probability-support parameterization,Semantic Probabilistic Layers for Neuro-Symbolic Learning,NeurIPS,2022,https://proceedings.neurips.cc/paper_files/paper/2022/hash/c182ec594f38926b7fcb827635b9a8f4-Abstract-Conference.html
 4.3.2 Feasible Distributions,distributions over feasible particles,Universal Approximation Under Constraints is Possible with Transformers,ICLR,2022,https://openreview.net/forum?id=JGO8CvG5S9
-4.3.2 Feasible Distributions,PAL constrained polynomial densities,A Probabilistic Neuro-symbolic Layer for Algebraic Constraint Satisfaction,UAI,2025,https://proceedings.mlr.press/v286/kurscheidt25a.html
+4.3.2 Feasible Distributions,PAL piecewise polynomial densities on polyhedral regions,A Probabilistic Neuro-symbolic Layer for Algebraic Constraint Satisfaction,UAI,2025,https://proceedings.mlr.press/v286/kurscheidt25a.html
 4.3.2 Feasible Distributions,constrained tensor-network distributions,Cons-training Tensor Networks: Embedding and Optimization Over Discrete Linear Constraints,SciPost Physics,2025,https://doi.org/10.21468/SciPostPhys.18.6.192
 4.3.2 Feasible Distributions,algebraic-constraint probabilistic circuits,CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints,arXiv,2026,https://arxiv.org/abs/2611.37861
 4.3.2 Feasible Distributions,Frank-Wolfe self-supervised combinatorial optimization,Self-Supervised Combinatorial Optimization with Constraints via Frank-Wolfe,arXiv,2026,https://arxiv.org/abs/2609.25728
@@ -166,13 +166,14 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.4.3 Projection-Analogous Correction,homeomorphic projection,Low complexity homeomorphic projection to ensure neural-network Solution feasibility for optimization over (non-) convex set,ICML,2023,https://proceedings.mlr.press/v202/liang23a.html
 4.4.3 Projection-Analogous Correction,INN-based homeomorphic projection,Homeomorphic projection to ensure neural-network solution feasibility for constrained optimization,JMLR,2024,https://jmlr.org/papers/v25/23-1577.html
 4.4.3 Projection-Analogous Correction,bisection projection,Efficient Bisection Projection to Ensure Neural-Network Solution Feasibility for Optimization over General Set,ICML,2025,https://openreview.net/forum?id=HWN9CAfcav
-4.4.3 Projection-Analogous Correction,bisection-based projection,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
+4.4.3 Projection-Analogous Correction,control bisection with fresh power-flow scenarios,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
 4.5 Hybrid Pipelines,DC3 completion-correction,DC3: A learning method for optimization with hard constraints,ICLR,2021,https://openreview.net/forum?id=V1ZHVxJ6dSS
 4.5 Hybrid Pipelines,equality reconstruction and LP recovery,DeepOPF: A deep neural network approach for security-constrained DC optimal power flow,IEEE TPS,2021,https://doi.org/10.1109/TPWRS.2020.3026379
 4.5 Hybrid Pipelines,inactive-constraint filtering for AC-OPF,Hybrid learning aided inactive constraints filtering algorithm to enhance AC OPF solution time,IEEE TIA,2021,https://doi.org/10.1109/TIA.2021.3053516
 4.5 Hybrid Pipelines,convex NN DC-OPF with generalization bounds,A convex neural network solver for DCOPF with generalization guarantees,IEEE TCNS,2022,https://doi.org/10.1109/TCNS.2021.3124283
 4.5 Hybrid Pipelines,Lagrangian dual learning for scheduling,Fast Approximations for Job Shop Scheduling: A Lagrangian Dual Deep Learning Method,AAAI,2022,https://ojs.aaai.org/index.php/AAAI/article/download/20685/20444
 4.5 Hybrid Pipelines,optimal active-set prediction and solve,Learning for constrained optimization: Identifying optimal active constraint sets,INFORMS JOC,2022,https://pubsonline.informs.org/doi/10.1287/ijoc.2020.1037
+4.5 Hybrid Pipelines,reduced-gradient action correction in training and deployment,Reduced Policy Optimization for Continuous Control with Hard Constraints,NeurIPS,2023,https://arxiv.org/abs/2310.09574
 4.5 Hybrid Pipelines,logical-requirement training and MaxSAT repair,ROAD-R: the autonomous driving dataset with logical requirements,Machine Learning,2023,https://doi.org/10.1007/s10994-023-06322-z
 4.5 Hybrid Pipelines,safeguarded learned convex optimization,Safeguarded Learned Convex Optimization,AAAI,2023,https://ojs.aaai.org/index.php/AAAI/article/view/25950
 4.5 Hybrid Pipelines,equality-embedded dual OPF,Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization,arXiv,2023,https://arxiv.org/pdf/2306.06674
@@ -181,7 +182,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.5 Hybrid Pipelines,deep augmented Lagrangian constrained optimization,Learning constrained optimization with deep augmented Lagrangian methods,arXiv,2024,https://arxiv.org/abs/2403.03454
 4.5 Hybrid Pipelines,learned fixed-point warm start and unrolled rollout,Learning to warm-start fixed-point optimization algorithms,JMLR,2024,https://jmlr.org/papers/v25/23-1174.html
 4.5 Hybrid Pipelines,conformal mixed-integer constraint learning,Conformal Mixed-Integer Constraint Learning with Feasibility Guarantees,NeurIPS,2025,https://openreview.net/forum?id=ZvUZvT8tgg
-4.5 Hybrid Pipelines,ProbHardE2E DPPL,End-to-end probabilistic framework for learning with hard constraints,arXiv,2025,https://arxiv.org/pdf/2506.07003
+4.5 Hybrid Pipelines,ProbHardE2E parameter projection in training; sample projection at inference,End-to-end probabilistic framework for learning with hard constraints,arXiv,2025,https://arxiv.org/pdf/2506.07003
 4.5 Hybrid Pipelines,Caratheodory-style feasible decomposition,Geometric Algorithms for Neural Combinatorial Optimization with Constraints,NeurIPS,2025,https://openreview.net/forum?id=EPDLFWyNnF
 4.5 Hybrid Pipelines,self-supervised preventive SC-DCOPF pipeline,Self-supervised learning for large-scale preventive security constrained DC optimal power flow,IEEE TPS,2025,https://doi.org/10.1109/TPWRS.2024.3498705
 4.5 Hybrid Pipelines,optimization-compatible energy GNN for CO,EnerGNN: Learning Optimization-Compatible Energy Functions for Exact Constrained Combinatorial Inference,NeurIPS,2026,https://arxiv.org/abs/2610.33930
@@ -214,18 +215,18 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 5.2 Autoregressive Generation,formally verified grammar-constrained decoding,Machine-Checked Grammar-Constrained Decoding,arXiv,2026,https://arxiv.org/abs/2611.38514
 5.2 Autoregressive Generation,global decoding with completion probabilities,Mitigating Bias in Locally Constrained Decoding via Tractable Proposals,ICML,2026,https://proceedings.mlr.press/v306/dang26c.html
 5.3.1 Training-Based Methods,shortcut DDPM fine-tuning,Optimizing ddpm sampling with shortcut fine-tuning,arXiv,2023,https://arxiv.org/pdf/2301.13362
-5.3.1 Training-Based Methods,adjoint-matching fine-tuning,Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control,arXiv,2024,https://arxiv.org/pdf/2409.08861
+5.3.1 Training-Based Methods,reward gradients for drift correction,Adjoint Matching: Fine-tuning Flow and Diffusion Generative Models with Memoryless Stochastic Optimal Control,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/852f50969a9e523ec41d26f2f68bd456-Abstract-Conference.html
 5.3.1 Training-Based Methods,dual constrained training,Constrained diffusion models via dual training,NeurIPS,2024,https://openreview.net/forum?id=Es2Ey2tGmM
 5.3.1 Training-Based Methods,entropy-regularized diffusion control,Fine-tuning of continuous-time diffusion models as entropy-regularized control,arXiv,2024,https://arxiv.org/pdf/2402.15194
-5.3.1 Training-Based Methods,generative calibration,Calibrating Generative Models,arXiv,2025,https://arxiv.org/pdf/2510.10020
+5.3.1 Training-Based Methods,calibration to a target statistic,Calibrating Generative Models to Distributional Constraints,ICML,2026,https://proceedings.mlr.press/v306/smith26a.html
 5.3.1 Training-Based Methods,constrained diffusion composition,Composition and alignment of diffusion models using constrained learning,NeurIPS,2025,https://proceedings.neurips.cc/paper_files/paper/2025/file/1af991de2d4c4e679bcc5d9e23ac6bae-Paper-Conference.pdf
-5.3.1 Training-Based Methods,DDAT training / denoising trajectory projection,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
-Proposal Restriction and Correction,DDAT training / denoising trajectory projection,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
+5.3.1 Training-Based Methods,DDAT denoising projection with optional training projection,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
+Proposal Restriction and Correction,DDAT denoising projection with optional training projection,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
 5.3.1 Training-Based Methods,hard linear-equality constrained DGM,Deep Generative Models with Hard Linear Equality Constraints,arXiv,2025,https://arxiv.org/abs/2502.05416
-5.3.1 Training-Based Methods,physics-constrained flow fine-tuning,Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems,arXiv,2025,https://arxiv.org/pdf/2508.09156
+5.3.1 Training-Based Methods,flow fine-tuning with weak-form PDE residuals,Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems,ICLR,2026,https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8b782d03c623e3e587fdbcc521dd581-Abstract-Conference.html
 5.3.1 Training-Based Methods,physics-informed diffusion training,Physics-Informed Diffusion Models,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html
 5.3.1 Training-Based Methods,softly constrained denoiser,Softly Constrained Denoisers for Diffusion Models,arXiv,2025,https://arxiv.org/pdf/2512.14980
-5.3.1 Training-Based Methods,unified diffusion bridge,UniDB: A Unified Diffusion Bridge Framework via Stochastic Optimal Control,arXiv,2025,https://arxiv.org/pdf/2502.05749
+5.3.1 Training-Based Methods,diffusion bridge with a quadratic terminal penalty,UniDB: A Unified Diffusion Bridge Framework via Stochastic Optimal Control,ICML,2025,https://proceedings.mlr.press/v267/zhu25o.html
 5.3.1 Training-Based Methods,chance-constrained flow optimization,Chance-Constrained Flow Optimization,arXiv,2026,https://arxiv.org/abs/2612.05770
 5.3.1 Training-Based Methods,dual-conditioned score model; ensemble inference,Constrained Diffusion Models with Primal-Dual Inference,arXiv,2026,https://arxiv.org/abs/2606.17192
 5.3.1 Training-Based Methods,sequential augmented-Lagrangian flow fine-tuning,Constrained Flow Optimization via Sequential Fine-Tuning for Molecular Design,ICML,2026,https://proceedings.mlr.press/v306/gutjahr26a.html
@@ -288,7 +289,7 @@ Guidance and Control,universal guidance,Universal Guidance for Diffusion Models,
 Guidance and Control,trust sampling,Constrained Diffusion with Trust Sampling,NeurIPS,2024,https://openreview.net/forum?id=dJUb9XRoZI
 Guidance and Control,D-Flow differentiation through sampling flows,D-Flow: Differentiating through Flows for Controlled Generation,ICML,2024,https://arxiv.org/abs/2402.14017
 Guidance and Control,gradient guidance for chance-constrained programming,A Gradient Guided Diffusion Framework for Chance Constrained Programming,NeurIPS,2025,https://openreview.net/forum?id=Flntl1YwZg
-Guidance and Control,terminal constrained trajectory optimization,HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization,IEEE TPAMI,2026,https://arxiv.org/pdf/2511.08425
+Proposal Restriction and Correction,HardFlow constrained endpoint solve with a scaled flow update,HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization,IEEE TPAMI,2026,https://arxiv.org/pdf/2511.08425
 Guidance and Control,conic inference-time flow optimal control,ConicFlow: Constrained Inference-Time Optimal Control for Flow Matching Models,arXiv,2026,https://arxiv.org/abs/2610.14307
 Guidance and Control,flow-map terminal reward guidance,How to Guide Your Flow: Few-Step Alignment via Flow Map Reward Guidance,ICML,2026,https://proceedings.mlr.press/v306/huang26ae.html
 Guidance and Control,TOCFlow terminal optimal control,Terminally constrained flow-based generative models from an optimal control perspective,arXiv,2026,https://arxiv.org/pdf/2601.09474
@@ -320,7 +321,7 @@ Proposal Restriction and Correction,minimal trajectory intervention for flow mat
 Proposal Restriction and Correction,predict-project-renoise sampling,Predict-Project-Renoise: Sampling Diffusion Models under Hard Constraints,arXiv,2026,https://arxiv.org/abs/2601.21033
 Proposal Restriction and Correction,ProjFlow kinematics-aware endpoint projection,ProjFlow: Projection Sampling with Flow Matching for Zero-Shot Exact Spatial Motion Control,CVPR,2026,https://arxiv.org/abs/2602.22742
 Proposal Restriction and Correction,constricting barrier-function control,Provably Safe Generative Sampling with Constricting Barrier Functions,arXiv,2026,https://arxiv.org/abs/2602.21429
-Proposal Restriction and Correction,safe admissible dynamically consistent flow planning,"SAD-Flower: Flow Matching for Safe, Admissible, and Dynamically Consistent Planning",ICML,2026,https://proceedings.mlr.press/v306/huang26t.html
+Proposal Restriction and Correction,SAD-Flower delayed virtual control in continuous flow,"SAD-Flower: Flow Matching for Safe, Admissible, and Dynamically Consistent Planning",ICML,2026,https://proceedings.mlr.press/v306/huang26t.html
 Proposal Restriction and Correction,SafeFlowMatcher CBF correction,SafeFlowMatcher: Safe and Fast Planning Using Flow Matching with Control Barrier Functions,ICLR,2026,https://openreview.net/forum?id=refcXHU1Nh
 Proposal Restriction and Correction,split augmented Langevin projection,Strictly Constrained Generative Modeling via Split Augmented Langevin Sampling,ICLR,2026,https://openreview.net/forum?id=aDJcWNmfce
 Proposal Restriction and Correction,graph diffusion solvers for combinatorial optimization,DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization,NeurIPS,2023,https://proceedings.neurips.cc/paper_files/paper/2023/hash/0ba520d93c3df592c83a611961314c98-Abstract-Conference.html
@@ -367,7 +368,7 @@ Guidance and Control,manually bridged diffusion,Constrained generative modeling 
 Guidance and Control,stochastic-analysis hard-constrained diffusion bridge,Conditional Diffusion Guidance under Hard Constraint: A Stochastic Analysis Approach,arXiv,2026,https://arxiv.org/abs/2602.05533
 Guidance and Control,binary-evaluation learned Doob h-function diffusion,Constrained Diffusion from Binary Evaluations via Learned Doob h-Functions,arXiv,2026,https://arxiv.org/abs/2611.29779
 5.4 Hybrid Generation Pipelines,optimization-path-aligned diffusion generation,Aligning Optimization Trajectories with Diffusion Models for Constrained Design Generation,arXiv,2023,https://arxiv.org/abs/2305.18470
-5.4 Hybrid Generation Pipelines,constrained diffusion solver warm start,Efficient and Guaranteed-Safe Non-Convex Trajectory Optimization with Constrained Diffusion Model,arXiv,2024,https://arxiv.org/pdf/2403.05571
+5.4 Hybrid Generation Pipelines,diffusion warm starts for nonlinear trajectory optimization,DiffuSolve: Diffusion-based Solver for Non-convex Trajectory Optimization,L4DC,2025,https://proceedings.mlr.press/v283/li25a.html
 5.4 Hybrid Generation Pipelines,Constrained Diffusers,Constrained diffusers for safe planning and control,arXiv,2025,https://arxiv.org/pdf/2506.12544
 5.4 Hybrid Generation Pipelines,coupled projection for joint diffusion generation,Projected Coupled Diffusion for Test-Time Constrained Joint Generation,arXiv,2025,https://arxiv.org/pdf/2508.10531
 Proposal Restriction and Correction,training-aligned flow-matching safety enforcement,ActSafeGuard: Differentiable and Training-Aligned Constraint Enforcement for Flow-Matching Policies,arXiv,2026,https://arxiv.org/abs/2609.11697
@@ -375,7 +376,7 @@ Proposal Restriction and Correction,training-aligned flow-matching safety enforc
 5.4 Hybrid Generation Pipelines,decision-aligned flow training,Constraint-Aware Flow Matching: Decision Aligned End-to-End Training for Constrained Sampling,arXiv,2026,https://arxiv.org/pdf/2605.12754
 5.4 Hybrid Generation Pipelines,continuous-latent diffusion for contextual CO,Diffusion on a Continuous Latent Space for Contextual Combinatorial Optimization,arXiv,2026,https://arxiv.org/abs/2612.03562
 5.4 Hybrid Generation Pipelines,valence generation; charge filter; crystal diffusion,Enhancing materials discovery with valence-constrained design in generative modeling,Nat. Comput. Sci.,2026,https://www.nature.com/articles/s43588-026-01037-2
-5.4 Hybrid Generation Pipelines,flow-matching warm-start for lunar flyby trajectories,Flow Matching-Based Surrogate Model for Solar-Perturbed Lunar Flyby Tours,arXiv,2026,https://arxiv.org/abs/2612.03631
+5.4 Hybrid Generation Pipelines,flow-proposed flyby legs; residual screening and tour verification,Flow Matching-Based Surrogate Model for Solar-Perturbed Lunar Flyby Tours,arXiv,2026,https://arxiv.org/abs/2612.03631
 5.4 Hybrid Generation Pipelines,latent spherical flow policy for combinatorial RL,Latent Spherical Flow Policy for Reinforcement Learning with Combinatorial Actions,ICML,2026,https://proceedings.mlr.press/v306/kong26e.html
 Proposal Restriction and Correction,safe flow-matching robot policies from binary oracles,Learning Safe Flow Matching Robot Policies from Binary Feasibility Oracles,arXiv,2026,https://arxiv.org/abs/2610.40075
 5.4 Hybrid Generation Pipelines,retrieval-guided diffusion noise optimization,Towards Highly-Constrained Human Motion Generation with Retrieval-Guided Diffusion Noise Optimization,CVPR,2026,https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Towards_Highly-Constrained_Human_Motion_Generation_with_Retrieval-Guided_Diffusion_Noise_Optimization_CVPR_2026_paper.html
@@ -388,8 +389,9 @@ Proposal Restriction and Correction,safe flow-matching robot policies from binar
 6.1.1 Optimal Power Flow,generative OPF with guarantees,Fast optimal power flow with guarantees via an unsupervised generative model,IEEE TPS,2023,https://doi.org/10.1109/TPWRS.2022.3212925
 6.1.1 Optimal Power Flow,AC-OPF ML critical review,Advancements and future directions in the application of machine learning to AC optimal power flow: A critical review,Energies,2024,https://doi.org/10.3390/en17061381
 6.1.1 Optimal Power Flow,OPF state-of-the-art review,Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives,IEEE Access,2025,https://doi.org/10.1109/ACCESS.2025.3556168
+6.1.1 Optimal Power Flow,optimization learning survey; OPF repair at inference,Optimization learning,arXiv,2025,https://arxiv.org/abs/2501.03443
 6.1.1 Optimal Power Flow,OptNet-embedded OPF proxy,OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy,IEEE TIA,2025,http://hub.hku.hk/bitstream/10722/350203/1/content.pdf
-6.1.1 Optimal Power Flow,bisection-based projection,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
+6.1.1 Optimal Power Flow,control bisection with fresh power-flow scenarios,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
 6.1.1 Optimal Power Flow,hard-constrained AC-OPF restoration from DC-OPF,A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF,arXiv,2026,https://arxiv.org/abs/2602.06255
 6.1.1 Optimal Power Flow,AC-OPF grid foundation model feasibility benchmark,Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids,arXiv,2026,https://arxiv.org/abs/2611.22181
 6.1.1 Optimal Power Flow,LUMINA cross-topology OPF benchmark,LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning,arXiv,2026,https://arxiv.org/abs/2605.02133
@@ -411,7 +413,7 @@ Proposal Restriction and Correction,safe flow-matching robot policies from binar
 6.2.1 Physics-Informed Learning,physics-informed computer vision,Physics-informed computer vision: A review and perspectives,ACM CSUR,2024,https://dl.acm.org/doi/10.1145/3689037
 6.2.1 Physics-Informed Learning,KKT-hPINN closed-form equality projection,Physics-Informed Neural Networks with Hard Linear Equality Constraints,arXiv,2024,https://arxiv.org/abs/2402.07251
 6.2.1 Physics-Informed Learning,PINN techniques and trends,"Understanding physics-informed neural networks: techniques, applications, trends, and challenges",AI,2024,https://doi.org/10.3390/ai5030074
-6.2.1 Physics-Informed Learning,physics-constrained flow fine-tuning,Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems,arXiv,2025,https://arxiv.org/pdf/2508.09156
+6.2.1 Physics-Informed Learning,flow fine-tuning with weak-form PDE residuals,Physics-Constrained Fine-Tuning of Flow-Matching Models for Generation and Inverse Problems,ICLR,2026,https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8b782d03c623e3e587fdbcc521dd581-Abstract-Conference.html
 6.2.1 Physics-Informed Learning,physics-informed diffusion training,Physics-Informed Diffusion Models,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html
 6.2.1 Physics-Informed Learning,physics-informed ML survey,When physics meets machine learning: A survey of physics-informed machine learning,ML Comput. Sci. Eng.,2025,https://doi.org/10.1007/s44379-025-00016-0
 6.2.1 Physics-Informed Learning,flux-divergence conservation architecture,Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs,arXiv,2026,https://arxiv.org/abs/2608.18148
@@ -423,8 +425,8 @@ Proposal Restriction and Correction,safe flow-matching robot policies from binar
 6.2.2 Molecular and Material Design,Neural SHAKE manifold projection,Neural SHAKE: Geometric Constraints in Neural Differential Equations,Journal of Cheminformatics,2025,https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w
 6.2.2 Molecular and Material Design,stochastic proximal constrained diffusion with consensus ADMM,Constrained Diffusion for Protein Design with Hard Structural Constraints,ICLR,2026,https://openreview.net/forum?id=kkvqVRu2Zy
 6.2.2 Molecular and Material Design,Gauss-Seidel biomolecular projection,Physically Valid Biomolecular Interaction Modeling with Gauss-Seidel Projection,ICLR,2026,https://openreview.net/forum?id=sJABnBEYeh
-6.3 Evaluating Generated Content,adjoint-matching fine-tuning,Adjoint matching: Fine-tuning flow and diffusion generative models with memoryless stochastic optimal control,arXiv,2024,https://arxiv.org/pdf/2409.08861
+6.3 Evaluating Generated Content,reward gradients for drift correction,Adjoint Matching: Fine-tuning Flow and Diffusion Generative Models with Memoryless Stochastic Optimal Control,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/852f50969a9e523ec41d26f2f68bd456-Abstract-Conference.html
 6.3 Evaluating Generated Content,entropy-regularized diffusion control,Fine-tuning of continuous-time diffusion models as entropy-regularized control,arXiv,2024,https://arxiv.org/pdf/2402.15194
-6.3 Evaluating Generated Content,generative calibration,Calibrating Generative Models,arXiv,2025,https://arxiv.org/pdf/2510.10020
+6.3 Evaluating Generated Content,calibration to a target statistic,Calibrating Generative Models to Distributional Constraints,ICML,2026,https://proceedings.mlr.press/v306/smith26a.html
 6.4 Cross-Domain Evaluation Guidance,shared benchmark for logical label constraints,ROAD-R: the autonomous driving dataset with logical requirements,Machine Learning,2023,https://doi.org/10.1007/s10994-023-06322-z
-6.4 Cross-Domain Evaluation Guidance,DDAT training projection with fixed inference,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
+6.4 Cross-Domain Evaluation Guidance,DDAT training ablation with fixed denoising projector,DDAT: Diffusion Policies Enforcing Dynamically Admissible Robot Trajectories,RSS,2025,https://www.roboticsproceedings.org/rss21/p078.html
