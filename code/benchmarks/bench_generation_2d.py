@@ -13,6 +13,7 @@ import torch
 
 from hcml.constraints import Annulus, AnnulusPolarMap, ConstraintSet, PlanarConvexSet
 from hcml.eval import evaluate_generation, render_markdown_table, save_records_json
+from hcml.spec import GuaranteeSpec
 from hcml.generation import (
     FinalProjectionFlowSampler,
     GuidedFlowSampler,
@@ -144,12 +145,8 @@ def run_benchmark(seed: int = 42, n_eval: int = 800, n_steps: int = 35, tol: flo
     records = []
     saved_samples: dict[str, torch.Tensor] = {}
 
-    def eval_sampler(name: str, sampler, model: VelocityMLP, init_x0: torch.Tensor, train_s: float, spec=None) -> None:
-        model.eval()
-        (samples, calls), infer_ms = measure_inference(
-            lambda: sampler.sample(model, init_x0), init_x0.shape[0],
-        )
-        spec = spec or sampler.spec
+    def record_run(name, draw, spec, train_s, *, train_size, updates, steps, prior, space):
+        (samples, calls), infer_ms = measure_inference(draw, n_eval)
         if isinstance(constraint, PlanarConvexSet) and "project" in spec.required_oracles:
             spec = replace(
                 spec, guarantee_basis="solver_tolerance",
@@ -172,15 +169,26 @@ def run_benchmark(seed: int = 42, n_eval: int = 800, n_steps: int = 35, tol: flo
         )
         if spec.guarantee_basis == "solver_tolerance":
             record.solver_failure_rate = 1.0 - record.feasible_rate
-        record.extra.update(benchmark_metadata(init_x0.shape[0]))
+        record.extra.update(benchmark_metadata(n_eval))
         record.extra.update({
-            "train_size": x_train.shape[0],
-            "train_updates": 450,
-            "euler_steps": n_steps,
+            "train_size": train_size,
+            "train_updates": updates,
+            "euler_steps": steps,
             "target": target_name,
-            "prior": "uniform on the feasible set" if init_x0 is x0_supported else "standard Gaussian",
-            "prior_space": "latent" if isinstance(sampler, ReparamFlowSampler) else "ambient",
+            "prior": prior,
+            "prior_space": space,
         })
+        records.append(record)
+        return record
+
+    def eval_sampler(name: str, sampler, model: VelocityMLP, init_x0: torch.Tensor, train_s: float, spec=None) -> None:
+        model.eval()
+        record = record_run(
+            name, lambda: sampler.sample(model, init_x0), spec or sampler.spec, train_s,
+            train_size=len(x_train), updates=450, steps=n_steps,
+            prior="uniform on the feasible set" if init_x0 is x0_supported else "standard Gaussian",
+            space="latent" if isinstance(sampler, ReparamFlowSampler) else "ambient",
+        )
         if isinstance(sampler, ReparamFlowSampler):
             record.extra["train_roundtrip_max_abs"] = roundtrip_error
         if isinstance(sampler, GuidedFlowSampler):
@@ -193,7 +201,18 @@ def run_benchmark(seed: int = 42, n_eval: int = 800, n_steps: int = 35, tol: flo
                 "smc_jitter": sampler.jitter,
                 "smc_seed": sampler.seed,
             })
-        records.append(record)
+        if isinstance(sampler, ProjectedFlowSampler):
+            record.extra["project_every"] = sampler.project_every
+
+    prior_spec = GuaranteeSpec(
+        name="Projected Gaussian prior", family="baseline", guarantee_basis="by_construction",
+        required_oracles=("project",),
+        scope_assumptions="Exact projection enforces endpoint feasibility; no target data or learned flow is used.",
+    )
+    record_run(
+        prior_spec.name, lambda: (constraint.project(x0_gauss), 1), prior_spec, 0.0,
+        train_size=0, updates=0, steps=0, prior="standard Gaussian", space="ambient",
+    )
 
     unc = UnconstrainedFlowSampler(steps=n_steps)
     eval_sampler("Unconstrained Flow", unc, base_model, x0_gauss, base_train_s)
@@ -223,6 +242,10 @@ def run_benchmark(seed: int = 42, n_eval: int = 800, n_steps: int = 35, tol: flo
         base_train_s,
     )
     eval_sampler("Projected Flow (3.3.4.2)", ProjectedFlowSampler(constraint, steps=n_steps, project_every=1), base_model, x0_gauss, base_train_s)
+    eval_sampler(
+        "Projection every 5 steps (3.3.4.2)", ProjectedFlowSampler(constraint, steps=n_steps, project_every=5),
+        base_model, x0_gauss, base_train_s,
+    )
     eval_sampler(
         "SMC Particle Search (3.3.4.4)",
         SMCSearchFlowSampler(constraint, steps=n_steps, num_particles=6, beta=15.0, resample_every=7, seed=seed),

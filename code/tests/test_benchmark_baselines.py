@@ -1,6 +1,8 @@
 """Verify that saved baseline pairs actually differ only by the final projector."""
 
+import base64
 import json
+import zlib
 from pathlib import Path
 
 import pytest
@@ -9,7 +11,7 @@ import torch
 from hcml.constraints import Annulus, BallConstraint, ClippedDisk, PlanarConvexSet
 from hcml.eval.metrics import sliced_w2
 from hcml.generation import InteriorGaugeMap
-from hcml.prediction import AnnulusPolarHead, RadialRepairPostProcess
+from hcml.prediction import AnnulusPolarHead, RadialRepairPostProcess, UnrolledRepairLayer
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 
@@ -49,6 +51,7 @@ def test_final_only_projection_reuses_the_saved_flow_outputs():
 @pytest.mark.parametrize("raw, projected", [
     ("Unconstrained MLP", "Post-Hoc Projection (2.4.2)"),
     ("Soft-Penalty Training (2.1.1)", "Soft Penalty + Projection (2.5)"),
+    ("Primal-Dual Lagrangian (2.1.2)", "Hybrid Primal-Dual + Proj (2.5)"),
 ])
 def test_annulus_prediction_projection_pairs(raw, projected):
     check_projected_pair("prediction_annulus_2d", "predictions", Annulus(), raw, projected)
@@ -80,7 +83,10 @@ def test_generation_domains_share_reference_and_raw_outputs():
 def test_shared_methods_match_evaluation_protocol(left, right):
     a, b = load_records(left), load_records(right)
     common = a.keys() & b.keys()
+    # The archived clipped-disk notebook predates the post-hoc descent control.
     expected = b.keys() - {"Annulus Polar Head (2.3)"} if left.startswith("prediction") else a.keys()
+    if left == "prediction_2d" and "Post-hoc residual descent" not in a:
+        expected.discard("Post-hoc residual descent")
     assert expected == common
     protocol = (
         "dtype", "platform", "torch_intraop_threads", "inference_batch_size",
@@ -123,7 +129,7 @@ def test_new_benchmark_records_match_saved_outputs(stem, tensor_group, target_ke
         if tensor_group == "predictions":
             assert row["utility_metrics"]["mse"] == pytest.approx(((output - target) ** 2).mean().item())
         else:
-            assert meta["euler_steps"] == 35
+            assert meta["euler_steps"] == (0 if row["method"] == "Projected Gaussian prior" else 35)
             assert row["utility_metrics"]["sliced_w2"] == pytest.approx(sliced_w2(output, target, seed=42))
 
 
@@ -131,6 +137,7 @@ def test_new_benchmark_records_match_saved_outputs(stem, tensor_group, target_ke
     ("prediction_ellipse_polygon_2d", "predictions", "y_true", (
         ("Unconstrained MLP", "Post-Hoc Projection (2.4.2)"),
         ("Soft-Penalty Training (2.1.1)", "Soft Penalty + Projection (2.5)"),
+        ("Primal-Dual Lagrangian (2.1.2)", "Hybrid Primal-Dual + Proj (2.5)"),
     )),
     ("generation_ellipse_polygon_2d", "samples", "target", (
         ("Unconstrained Flow", "Final-Only Projection"),
@@ -163,6 +170,8 @@ def test_intersection_benchmark_records_and_projection_pairs(stem, group, ref, m
 
 
 SHARED_GENERATION = {
+    "Projected Gaussian prior",
+    "Projection every 5 steps (3.3.4.2)",
     "Unconstrained Flow",
     "Final-Only Projection",
     "Penalty Flow (3.3.1)",
@@ -173,6 +182,26 @@ SHARED_GENERATION = {
 }
 ANNULUS_ADDITIONAL = {"Reflected Flow (3.3.2.1)", "Polar Param. Flow (3.3.3)"}
 CONVEX_ADDITIONAL = {"Gauge Param. Flow (3.3.3)"}
+
+
+@pytest.mark.parametrize("stem", ["generation_2d", "generation_ellipse_polygon_2d"])
+def test_generation_projection_controls(stem):
+    blob, rows = load_outputs(stem), load_records(stem)
+    params = dict(blob["constraint"])
+    kind = params.pop("type")
+    domain = {"Annulus": Annulus, "PlanarConvexSet": PlanarConvexSet}[kind](**params)
+    prior = rows["Projected Gaussian prior"]
+    observed = blob["samples"][prior["method"]]
+    torch.testing.assert_close(observed, domain.project(blob["gaussian_starts"]), atol=1e-12, rtol=0)
+    assert prior["extra"]["prior_space"] == "ambient" and prior["oracle_calls_per_sample"] == 1
+    assert prior["train_seconds"] == prior["extra"]["train_size"] == prior["extra"]["train_updates"] == prior["extra"]["euler_steps"] == 0
+    assert prior["utility_metrics"]["sliced_w2"] == pytest.approx(sliced_w2(observed, blob["target"], seed=42))
+    for name, calls in [("Final-Only Projection", 1), ("Projection every 5 steps (3.3.4.2)", 7),
+                        ("Projected Flow (3.3.4.2)", 35)]:
+        row = rows[name]
+        assert row["extra"]["euler_steps"] == 35 and row["oracle_calls_per_sample"] == calls
+        assert row["train_seconds"] == rows["Unconstrained Flow"]["train_seconds"]
+        assert domain.is_feasible(blob["samples"][name], tol=row["tolerance"]).all()
 
 
 def test_displayed_generation_common_methods_and_inference_budget():
@@ -220,11 +249,23 @@ def test_generation_runner_executes_all_shared_methods(domain, extra, tmp_path, 
         sampled.append((model, z0))
         return sample(self, model, z0)
     monkeypatch.setattr(bench.ReparamFlowSampler, "sample", capture)
+    schedules = {}
+    project = bench.ProjectedFlowSampler.sample
+    def capture_schedule(self, model, starts):
+        schedules[self.project_every] = (model, starts)
+        return project(self, model, starts)
+    monkeypatch.setattr(bench.ProjectedFlowSampler, "sample", capture_schedule)
     monkeypatch.setattr(bench, "RESULTS", tmp_path)
     rows = bench.run_benchmark(n_eval=8, n_steps=2, domain=domain)
     assert {row.method for row in rows} == SHARED_GENERATION | extra
     # Trace the model actually used for latent inference back to its training targets.
     ambient, gaussian, base = fits[0]
+    assert schedules.keys() == {1, 5}
+    assert schedules[1][0] is schedules[5][0] is base
+    assert schedules[1][1] is schedules[5][1]
+    torch.testing.assert_close(schedules[5][1], gaussian(8, 42 + 99), rtol=0, atol=0)
+    periodic = next(row for row in rows if row.method == "Projection every 5 steps (3.3.4.2)")
+    assert periodic.oracle_calls_per_sample == 1  # Two steps: still project at the endpoint.
     latent_fits = [(z, prior) for z, prior, model in fits if model is sampled[0][0]]
     assert len(latent_fits) == 1 and sampled[0][0] is not base
     z, prior = latent_fits[0]
@@ -260,6 +301,63 @@ def test_polar_head_backpropagates_ambient_error_for_boundary_labels():
     assert ((radii > 1) & (radii < 2)).all()
     (y - z.new_tensor([[1., 0.], [0., 2.]])).square().mean().backward()
     assert z.grad.isfinite().all() and (z.grad.abs() > 0).all()
+
+
+@pytest.mark.parametrize("domain", ["ellipse-polygon", "annulus"])
+def test_playback_matches_benchmark_outputs(domain, monkeypatch):
+    monkeypatch.syspath_prepend(str(RESULTS.parent / "benchmarks"))
+    from _domains import make_domain
+
+    layout = json.loads((RESULTS.parent / "benchmarks/plot_layout.json").read_text())
+    frames = json.loads((RESULTS.parents[1] / "web/assets/benchmark-frames.json").read_text())[domain]
+    limits = json.loads((RESULTS / "panel_viewports.json").read_text())
+    constraint, geometry = make_domain(domain)
+    for task, config in layout.items():
+        key, study = next((k, s) for k, s in config["studies"].items() if s["domain"] == domain)
+        blob, rows = load_outputs(study["stem"]), load_records(study["stem"])
+        assert blob["constraint"] == geometry
+        labels = {slug: name for slug, name, *_ in config["matched"] + config["other"]}
+        methods = {k: labels[v] for k, v in config["playback"].items() if labels[v] in rows}
+        limit = limits[key]["limit"]
+        if task == "generation":
+            assert frames["runs"].keys() == methods.keys()
+            for k, run in frames["runs"].items():
+                points = blob["samples"][methods[k]]
+                assert run["endpoint"] == points.tolist()
+                row = rows[methods[k]]
+                assert run["w"] == round(row["utility_metrics"]["sliced_w2"], 4)
+                passed = constraint.is_feasible(points, tol=blob["tol"])
+                assert run["n"][-1] == int(passed.sum())
+                bits = zlib.decompress(base64.b64decode(run["ok"]))[-len(points) // 8:]
+                assert [bool(bits[j // 8] & (1 << (j % 8))) for j in range(len(points))] == passed.tolist()
+                outside = (points.abs().amax(1) > limit).sum().item()
+                assert outside == limits[key]["off_frame"][config["playback"][k]]
+            continue
+
+        preds = blob["predictions"]
+        raw, row = preds[methods["raw"]], rows[methods["descent"]]
+        assert row["train_seconds"] == rows[methods["raw"]]["train_seconds"]
+        assert row["spec"]["backward_mode"] == "none_posthoc"
+        assert row["extra"]["repair_steps"] == 12 and row["extra"]["repair_step_size"] == 0.8
+        step = UnrolledRepairLayer(constraint, steps=1, step_size=0.8, tol=blob["tol"])
+        states = [raw]
+        with torch.no_grad():
+            for _ in range(12):
+                states.append(step(states[-1]).y)
+        torch.testing.assert_close(states[-1], preds[methods["descent"]], atol=1e-12, rtol=0)
+        assert raw.abs().max().item() < limit
+        for item in frames["items"]:
+            i = item["id"] - 1
+            assert item["target"] == blob["y_true"][i].tolist()
+            assert bool(item["paths"]) == bool(constraint.residual(raw)[i] > blob["tol"])
+            for k, point in item["direct"].items():
+                assert point[:2] == preds[methods[k]][i].tolist()
+            for k, path in item["paths"].items():
+                expected = states if k == "descent" else [raw, preds[methods[k]]]
+                torch.testing.assert_close(
+                    torch.tensor([p[:2] for p in path], dtype=torch.float64),
+                    torch.stack([s[i] for s in expected]), rtol=0, atol=1e-12,
+                )
 
 
 def test_radial_repair_reuses_saved_convex_predictor():

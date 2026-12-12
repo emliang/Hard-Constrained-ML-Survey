@@ -3,16 +3,22 @@
     "studies": {
       "prediction-ellipse-polygon": {
         "stem": "prediction_ellipse_polygon_2d",
+        "domain": "ellipse-polygon",
         "constraint": "convex ellipse–polygon intersection",
         "nav": "Convex intersection",
         "note": "A rotated ellipse clipped by linear facets. Numerical projection is assessed by the returned residual; the gauge map stays inside the set by construction. Read MSE within the same set."
       },
       "prediction-annulus": {
         "stem": "prediction_annulus_2d",
+        "domain": "annulus",
         "constraint": "nonconvex annulus",
         "nav": "Nonconvex annulus",
         "note": "MSE and max residual are within-set metrics. Unlike exact projection, finite unrolled repair requires checking the returned residual."
       }
+    },
+    "playback": {
+      "raw": "standard-raw", "penalty": "penalty-raw", "dual": "primal-dual", "gauge": "gauge",
+      "projection": "standard-proj", "radial": "radial", "descent": "post-descent"
     },
     "matched": [
       ["standard-raw", "Unconstrained MLP"],
@@ -21,6 +27,7 @@
       ["penalty-proj", "Soft Penalty + Projection (2.5)"]
     ],
     "other": [
+      ["post-descent", "Post-hoc residual descent"],
       ["primal-dual", "Primal-Dual Lagrangian (2.1.2)"],
       ["primal-dual-proj", "Hybrid Primal-Dual + Proj (2.5)", "Primal-dual + projection"],
       ["radial", "Radial Repair (2.4.3)"],
@@ -36,22 +43,30 @@
     "studies": {
       "generation-ellipse-polygon": {
         "stem": "generation_ellipse_polygon_2d",
+        "domain": "ellipse-polygon",
         "constraint": "convex ellipse–polygon intersection",
         "nav": "Convex intersection",
-        "note": "Projection schedules, residual guidance, and particle search share the unpenalized flow and Gaussian starting draws."
+        "note": "The three projection schedules use the same learned flow and Gaussian starts. The projected prior uses those starts without training."
       },
       "generation": {
         "stem": "generation_2d",
+        "domain": "annulus",
         "constraint": "nonconvex annulus",
         "nav": "Nonconvex annulus",
         "note": "Two target modes inside the ring. Reflected Flow starts uniformly on the annulus. Read sliced W₂ within each set: the reference distributions differ."
       }
     },
+    "playback": {
+      "raw": "raw", "pen": "penalty", "guided": "guided", "smc": "smc",
+      "gauge": "gauge-flow", "reflected": "reflected", "each": "each", "periodic": "periodic", "final": "final"
+    },
     "matched": [
+      ["target", null, "Target samples"],
+      ["prior-proj", "Projected Gaussian prior"],
       ["raw", "Unconstrained Flow"],
       ["final", "Final-Only Projection"],
-      ["each", "Projected Flow (3.3.4.2)"],
-      ["target", null, "Target samples"]
+      ["periodic", "Projection every 5 steps (3.3.4.2)", "Projection every 5 steps"],
+      ["each", "Projected Flow (3.3.4.2)", "Projection every step"]
     ],
     "other": [
       ["penalty", "Penalty Flow (3.3.1)"],

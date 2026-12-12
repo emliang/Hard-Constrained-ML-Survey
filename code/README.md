@@ -52,7 +52,12 @@ legacy notebook. Each additional case writes its own JSON and saved tensors.
 These single-seed toy comparisons are not reproductions of individual papers.
 Prediction shares input splits, projected labels, an MLP, and a training
 budget within each case. The unconstrained and soft-penalty predictors are
-each evaluated with and without the same post-hoc projection. The rotated
+each evaluated with and without the same post-hoc projection. Post-hoc
+residual descent takes 12 steps of size 0.8 from the unconstrained MLP
+prediction. The unrolled layer uses the same updates during training as
+well as inference, so its starting point can differ. The primal-dual
+pair likewise shares one trained predictor: dual ascent penalizes mean violation
+during training; only the projected variant repairs individual test predictions. The rotated
 ellipse-polygon intersection uses a forward-only numerical projector.
 Its projection results are checked to tolerance; gauge parameterization
 uses a separate boundary-ray oracle. Radial repair reuses the exact same raw
@@ -66,7 +71,11 @@ Generation uses two interior target modes in each displayed domain.
 All methods in the case share the target training and test draws.
 The no-projection, final-only, and every-step runs share the same
 unpenalized flow, Gaussian starts, and 35 Euler steps with Guided Flow and
-SMC particle search. Guidance and search do not guarantee feasibility;
+SMC particle search. A third projection schedule repairs every fifth step
+and the final state (7 projections instead of 1 or 35). The projected Gaussian
+prior skips training and all flow steps: it projects the same starting draws
+once to separate endpoint feasibility from learning the target distribution.
+Guidance and search do not guarantee feasibility;
 the SMC setting uses six particles per output. Gauge Flow (convex set) and
 the example-only Polar Flow (annulus) verify a training-data encode/decode
 round trip before fitting a separate
@@ -97,7 +106,10 @@ at different screen widths. The page and plot script share
 scenarios and their result files in reading order; `examples_only` keeps a
 method runnable without listing it in the main comparison. After updating
 saved benchmark outputs, run `python benchmarks/render_matched_baselines.py`
-with Matplotlib installed to refresh the plots without retraining.
+with Matplotlib installed to refresh the plots without retraining. The
+animation uses compressed intermediate states and full-precision Generation
+endpoints. If a run changes, record matching trajectories before refreshing
+the figures; the plot script will not splice new samples onto an older replay.
 Plots share a window within each
 set; the page reports the number of outputs outside that window. Numerical
 metrics still use every output.

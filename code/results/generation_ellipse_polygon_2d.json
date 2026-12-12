@@ -1,6 +1,51 @@
 [
   {
     "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Projected Gaussian prior",
+    "spec": {
+      "name": "Projected Gaussian prior",
+      "family": "baseline",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Numerical projection at the selected steps. Check the returned residual; does not guarantee the conditional law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 6.661338147750939e-16,
+    "mean_violation": 2.6603719227580317e-17,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.32334223215375607,
+      "angular_std": 1.8052834263963813
+    },
+    "train_seconds": 0.0,
+    "infer_ms_per_sample": 0.0008707813685759902,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 0,
+      "train_updates": 0,
+      "euler_steps": 0,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient"
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
     "method": "Unconstrained Flow",
     "spec": {
       "name": "Unconstrained Flow Matching",
@@ -19,8 +64,8 @@
       "sliced_w2": 0.08696560913160416,
       "angular_std": 1.5082789755717814
     },
-    "train_seconds": 0.16480774991214275,
-    "infer_ms_per_sample": 0.010246093734167516,
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.010260052513331175,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -64,8 +109,8 @@
       "sliced_w2": 0.08335422566975671,
       "angular_std": 1.5094676179869544
     },
-    "train_seconds": 0.16480774991214275,
-    "infer_ms_per_sample": 0.011455468775238842,
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.011080781114287674,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -109,8 +154,8 @@
       "sliced_w2": 0.09873439085413145,
       "angular_std": 1.4973159587141642
     },
-    "train_seconds": 0.19375662505626678,
-    "infer_ms_per_sample": 0.010465886152815074,
+    "train_seconds": 0.18608908308669925,
+    "infer_ms_per_sample": 0.010130990121979266,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -154,8 +199,8 @@
       "sliced_w2": 0.1374740390044634,
       "angular_std": 1.555011545139319
     },
-    "train_seconds": 0.156315749976784,
-    "infer_ms_per_sample": 0.010437968885526061,
+    "train_seconds": 0.1518802500795573,
+    "infer_ms_per_sample": 0.010288281191606075,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -200,8 +245,8 @@
       "sliced_w2": 0.08405476142708375,
       "angular_std": 1.5091145815957219
     },
-    "train_seconds": 0.16480774991214275,
-    "infer_ms_per_sample": 0.028128332633059472,
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.027136822463944554,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
@@ -246,8 +291,8 @@
       "sliced_w2": 0.10494463105997777,
       "angular_std": 1.4992360729644023
     },
-    "train_seconds": 0.16480774991214275,
-    "infer_ms_per_sample": 0.012955729907844216,
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.012745833664666861,
     "oracle_calls_per_sample": 35.0,
     "seed": 42,
     "device": "cpu",
@@ -266,7 +311,54 @@
       "euler_steps": 35,
       "target": "two interior modes in feasible radial coordinates",
       "prior": "standard Gaussian",
-      "prior_space": "ambient"
+      "prior_space": "ambient",
+      "project_every": 1
+    }
+  },
+  {
+    "benchmark": "generation_2d_ellipse_polygon",
+    "method": "Projection every 5 steps (3.3.4.2)",
+    "spec": {
+      "name": "Projected Flow Sampling",
+      "family": "3.3.4.2",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": null,
+      "required_oracles": [
+        "project"
+      ],
+      "scope_assumptions": "Numerical projection at the selected steps. Check the returned residual; does not guarantee the conditional law."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.0,
+    "mean_violation": 0.0,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "sliced_w2": 0.09387698419646039,
+      "angular_std": 1.4943315943879552
+    },
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.011673332483042032,
+    "oracle_calls_per_sample": 7.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 2400,
+      "train_updates": 450,
+      "euler_steps": 35,
+      "target": "two interior modes in feasible radial coordinates",
+      "prior": "standard Gaussian",
+      "prior_space": "ambient",
+      "project_every": 5
     }
   },
   {
@@ -291,8 +383,8 @@
       "sliced_w2": 0.09715833893156281,
       "angular_std": 1.510547568743563
     },
-    "train_seconds": 0.16480774991214275,
-    "infer_ms_per_sample": 0.07825000007869676,
+    "train_seconds": 0.16655079182237387,
+    "infer_ms_per_sample": 0.06955093733267859,
     "oracle_calls_per_sample": 30.0,
     "seed": 42,
     "device": "cpu",
@@ -341,8 +433,8 @@
       "sliced_w2": 0.0960115251005282,
       "angular_std": 1.4984107133182887
     },
-    "train_seconds": 0.19375662505626678,
-    "infer_ms_per_sample": 0.011989896302111447,
+    "train_seconds": 0.18608908308669925,
+    "infer_ms_per_sample": 0.011914062488358468,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",

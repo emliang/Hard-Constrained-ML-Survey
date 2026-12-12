@@ -130,6 +130,14 @@ def run_benchmark(seed: int = 42, epochs: int = 160, tol: float = 1e-6, *, domai
         )
     time_eval(base, "Post-Hoc Projection (2.4.2)", post_spec, base_train_s, 1.0, enforce=post)
 
+    # Same forward iterations as the trained layer below, but no repair during fitting.
+    repair = UnrolledRepairLayer(constraint, steps=12, step_size=0.8, tol=tol)
+    repair_spec = replace(
+        repair.spec, name="Post-hoc residual descent", family="2.4", backward_mode="none_posthoc",
+    )
+    time_eval(base, repair_spec.name, repair_spec, base_train_s, repair.steps + 1.0, enforce=repair)
+    records[-1].extra.update(repair_steps=repair.steps, repair_step_size=repair.step_size)
+
     if isinstance(constraint, SupportsBoundaryRay):
         radial = RadialRepairPostProcess(constraint)
         time_eval(base, "Radial Repair (2.4.3)", radial.spec, base_train_s, 1.0, enforce=radial)
@@ -160,36 +168,35 @@ def run_benchmark(seed: int = 42, epochs: int = 160, tol: float = 1e-6, *, domai
     )
     time_eval(m_sp, "Soft Penalty + Projection (2.5)", penalty_proj_spec, t_sp, 1.0, enforce=post)
 
-    if domain == "clipped-disk":
-        # 3. Primal-Dual Lagrangian (2.1.2)
-        m_pd = make_backbone(seed)
-        pd_loss = PrimalDualLoss(dual_lr=2.0, rho=10.0, init_lambda=1.0)
-        opt = torch.optim.Adam(m_pd.parameters(), lr=3e-3)
-        t0 = time.perf_counter()
-        for _ in range(epochs):
-            opt.zero_grad()
-            yp = m_pd(x_tr)
-            task = ((yp - y_tr) ** 2).mean()
-            loss, mean_v = pd_loss(yp, task, constraint, x_tr)
-            loss.backward()
-            opt.step()
-            pd_loss.step_dual(mean_v)
-        t_pd = time.perf_counter() - t0
-        time_eval(m_pd, "Primal-Dual Lagrangian (2.1.2)", pd_loss.SPEC, t_pd, oracle_calls=0.0)
+    # 3. Primal-Dual Lagrangian (2.1.2)
+    m_pd = make_backbone(seed)
+    pd_loss = PrimalDualLoss(dual_lr=2.0, rho=10.0, init_lambda=1.0)
+    opt = torch.optim.Adam(m_pd.parameters(), lr=3e-3)
+    t0 = time.perf_counter()
+    for _ in range(epochs):
+        opt.zero_grad()
+        yp = m_pd(x_tr)
+        task = ((yp - y_tr) ** 2).mean()
+        loss, mean_v = pd_loss(yp, task, constraint, x_tr)
+        loss.backward()
+        opt.step()
+        pd_loss.step_dual(mean_v)
+    t_pd = time.perf_counter() - t0
+    time_eval(m_pd, "Primal-Dual Lagrangian (2.1.2)", pd_loss.SPEC, t_pd, oracle_calls=0.0)
 
-        hybrid_spec = GuaranteeSpec(
-            name="Hybrid Primal-Dual + Projection",
-            family="2.5",
-            guarantee_basis="by_construction",
-            backward_mode="none_posthoc",
-            required_oracles=("residual", "project"),
-            scope_assumptions="Primal-dual constrained training paired with exact inference-time Euclidean projection.",
-        )
-        time_eval(m_pd, "Hybrid Primal-Dual + Proj (2.5)", hybrid_spec, t_pd, 1.0, enforce=post)
+    hybrid_spec = replace(
+        post_spec,
+        name="Hybrid Primal-Dual + Projection",
+        family="2.5",
+        backward_mode="none_posthoc",
+        required_oracles=("residual", "project"),
+        scope_assumptions="Same primal-dual predictor as the raw baseline. " + post_spec.scope_assumptions,
+    )
+    time_eval(m_pd, "Hybrid Primal-Dual + Proj (2.5)", hybrid_spec, t_pd, 1.0, enforce=post)
 
     # 3b. Unrolled Gradient Repair Layer (2.2.3)
     m_ur = make_backbone(seed)
-    ur_layer = UnrolledRepairLayer(constraint, steps=12, step_size=0.8, tol=tol)
+    ur_layer = UnrolledRepairLayer(constraint, steps=repair.steps, step_size=repair.step_size, tol=tol)
     opt = torch.optim.Adam(m_ur.parameters(), lr=3e-3)
     t0 = time.perf_counter()
     for _ in range(epochs):

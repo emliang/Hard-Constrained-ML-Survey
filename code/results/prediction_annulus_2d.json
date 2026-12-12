@@ -19,8 +19,8 @@
       "mse": 0.030340781258586958,
       "mae": 0.10360788974290402
     },
-    "train_seconds": 0.1567176659591496,
-    "infer_ms_per_sample": 0.0002980197314172983,
+    "train_seconds": 0.1437807499896735,
+    "infer_ms_per_sample": 0.00028411479433998466,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -61,8 +61,8 @@
       "mse": 0.01567477148594866,
       "mae": 0.07143275587272231
     },
-    "train_seconds": 0.1567176659591496,
-    "infer_ms_per_sample": 0.0003182285581715405,
+    "train_seconds": 0.1437807499896735,
+    "infer_ms_per_sample": 0.00031380244763568044,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -103,8 +103,8 @@
       "mse": 0.20993528229450006,
       "mae": 0.31530760826435644
     },
-    "train_seconds": 0.167966749984771,
-    "infer_ms_per_sample": 0.00029651011573150754,
+    "train_seconds": 0.14483287511393428,
+    "infer_ms_per_sample": 0.00028213486075401306,
     "oracle_calls_per_sample": 0.0,
     "seed": 42,
     "device": "cpu",
@@ -146,8 +146,93 @@
       "mse": 0.2173764111036582,
       "mae": 0.31721810529435224
     },
-    "train_seconds": 0.167966749984771,
-    "infer_ms_per_sample": 0.0003143222420476377,
+    "train_seconds": 0.14483287511393428,
+    "infer_ms_per_sample": 0.0003142189234495163,
+    "oracle_calls_per_sample": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Primal-Dual Lagrangian (2.1.2)",
+    "spec": {
+      "name": "Primal-Dual Lagrangian Training",
+      "family": "2.1.2",
+      "guarantee_basis": "empirical",
+      "backward_mode": "exact_autodiff",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Expectation-level dual update; finite training does not certify pointwise feasibility."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 0.13668963632215891,
+    "mean_violation": 0.0009118606056677104,
+    "feasible_rate": 0.97875,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.2115269235525691,
+      "mae": 0.29573452468151407
+    },
+    "train_seconds": 0.1507445410825312,
+    "infer_ms_per_sample": 0.00029380229534581304,
+    "oracle_calls_per_sample": 0.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Hybrid Primal-Dual + Proj (2.5)",
+    "spec": {
+      "name": "Hybrid Primal-Dual + Projection",
+      "family": "2.5",
+      "guarantee_basis": "by_construction",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual",
+        "project"
+      ],
+      "scope_assumptions": "Same primal-dual predictor as the raw baseline. Inference-only Euclidean projection onto Annulus; predictor trained unconstrained."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 1.1102230246251565e-16,
+    "mean_violation": 8.326672684688674e-19,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.21314004934704667,
+      "mae": 0.296167505047455
+    },
+    "train_seconds": 0.1507445410825312,
+    "infer_ms_per_sample": 0.00031718751415610313,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -188,8 +273,8 @@
       "mse": 0.036033029738339384,
       "mae": 0.11473026895731828
     },
-    "train_seconds": 0.4404856669716537,
-    "infer_ms_per_sample": 0.0010772401583380997,
+    "train_seconds": 0.4171510001178831,
+    "infer_ms_per_sample": 0.0010372401447966695,
     "oracle_calls_per_sample": 13.0,
     "seed": 42,
     "device": "cpu",
@@ -230,8 +315,8 @@
       "mse": 0.03603302735722565,
       "mae": 0.11473024009162763
     },
-    "train_seconds": 0.1567595419473946,
-    "infer_ms_per_sample": 0.0003156249294988811,
+    "train_seconds": 0.14682920812629163,
+    "infer_ms_per_sample": 0.00031109375413507223,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -272,8 +357,8 @@
       "mse": 0.10166089854378171,
       "mae": 0.1624487936642257
     },
-    "train_seconds": 0.1522190000396222,
-    "infer_ms_per_sample": 0.00030406255973502994,
+    "train_seconds": 0.14816954196430743,
+    "infer_ms_per_sample": 0.0003042188473045826,
     "oracle_calls_per_sample": 1.0,
     "seed": 42,
     "device": "cpu",
@@ -290,6 +375,50 @@
       "train_size": 1200,
       "train_epochs": 160,
       "network": "MLP 4-64-64-2"
+    }
+  },
+  {
+    "benchmark": "prediction_2d_annulus",
+    "method": "Post-hoc residual descent",
+    "spec": {
+      "name": "Post-hoc residual descent",
+      "family": "2.4",
+      "guarantee_basis": "solver_tolerance",
+      "backward_mode": "none_posthoc",
+      "required_oracles": [
+        "residual"
+      ],
+      "scope_assumptions": "Returns after 12 residual descent steps even if the check fails. The output is feasible to tolerance only when its returned residual passes."
+    },
+    "tolerance": 1e-06,
+    "max_violation": 4.830308153458418e-09,
+    "mean_violation": 3.335022064065996e-10,
+    "feasible_rate": 1.0,
+    "solver_failure_rate": 0.0,
+    "utility_metrics": {
+      "mse": 0.015674771461870556,
+      "mae": 0.07143275585549716
+    },
+    "train_seconds": 0.1437807499896735,
+    "infer_ms_per_sample": 0.0010701562860049307,
+    "oracle_calls_per_sample": 13.0,
+    "seed": 42,
+    "device": "cpu",
+    "torch_version": "2.11.0",
+    "extra": {
+      "dtype": "float64",
+      "platform": "macOS-27.2-arm64-arm-64bit",
+      "torch_intraop_threads": 1,
+      "inference_batch_size": 800,
+      "inference_warmups": 3,
+      "inference_repeats": 15,
+      "inference_aggregation": "median",
+      "inference_grad_mode": "no_grad (local update gradients when required)",
+      "train_size": 1200,
+      "train_epochs": 160,
+      "network": "MLP 4-64-64-2",
+      "repair_steps": 12,
+      "repair_step_size": 0.8
     }
   }
 ]

@@ -56,6 +56,13 @@ def render_panel(path, values, passed, limit, regions, *, target=None, reference
     return int((~inside).sum())
 
 
+def convex_outline(constraint):
+    angle = torch.linspace(0, 2 * math.pi, 2049, dtype=torch.float64)
+    directions = torch.stack((angle.cos(), angle.sin()), dim=-1)
+    distances = constraint.boundary_distance(directions)
+    return (directions * distances[:, None]).numpy(), distances.max().item()
+
+
 def render_group(task, stem, asset_key, layout):
     tensor_group, target_key = ("predictions", "y_true") if task == "prediction" else ("samples", "target")
     data = torch.load(RESULTS / f"{stem}_outputs.pt", map_location="cpu", weights_only=True)
@@ -89,11 +96,7 @@ def render_group(task, stem, asset_key, layout):
         regions = lambda: (Circle((0, 0), radius, **SET_STYLE),)
     elif constraint_type == "PlanarConvexSet":
         constraint = PlanarConvexSet(**params)
-        angle = torch.linspace(0, 2 * math.pi, 2049, dtype=torch.float64)
-        directions = torch.stack((angle.cos(), angle.sin()), dim=-1)
-        distances = constraint.boundary_distance(directions)
-        outline = (directions * distances[:, None]).numpy()
-        radius = distances.max().item()
+        outline, radius = convex_outline(constraint)
 
         def regions():
             patches = []
@@ -115,6 +118,9 @@ def render_group(task, stem, asset_key, layout):
         raise ValueError(f"Duplicate {task} plot filename.")
     target = data[target_key]
     limit = 1.4 * radius
+    if task == "prediction":
+        # Every animated starting point must also fit in the static comparison.
+        limit = max(limit, 1.04 * data[tensor_group]["Unconstrained MLP"].abs().max().item())
     off_frame = {}
     for slug, method in panels:
         points = data[tensor_group][method] if method else target
@@ -129,6 +135,28 @@ def render_group(task, stem, asset_key, layout):
     return {"limit": limit, "off_frame": off_frame}
 
 
+def refresh_endpoints(layout):
+    """Use exact returned samples at the last frame, not the quantized replay positions."""
+    source = RESULTS.parents[1] / "web" / "assets" / "benchmark-frames.json"
+    if not source.exists():
+        return  # The standalone package does not include the website.
+    scenes = json.loads(source.read_text(encoding="utf-8"))
+    methods = {slug: name for slug, name, *_ in layout["matched"] + layout["other"]}
+    for study in layout["studies"].values():
+        data = torch.load(RESULTS / (study["stem"] + "_outputs.pt"), map_location="cpu", weights_only=True)
+        scene = scenes[study["domain"]]
+        if data["constraint"]["type"] == "PlanarConvexSet":
+            params = {k: v for k, v in data["constraint"].items() if k != "type"}
+            outline, _ = convex_outline(PlanarConvexSet(**params))
+            scene["outline"] = outline.tolist()
+        for key, run in scene["runs"].items():
+            samples = data["samples"][methods[layout["playback"][key]]]
+            if "endpoint" in run and run["endpoint"] != samples.tolist():
+                raise ValueError(f"Record new {study['domain']} trajectories before replacing {key} endpoints.")
+            run["endpoint"] = samples.tolist()
+    source.write_text(json.dumps(scenes, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     viewports = {}
@@ -136,3 +164,4 @@ if __name__ == "__main__":
         for key, study in config["studies"].items():
             viewports[key] = render_group(task, study["stem"], key, config)
     (RESULTS / "panel_viewports.json").write_text(json.dumps(viewports, indent=2) + "\n", encoding="utf-8")
+    refresh_endpoints(layout["generation"])

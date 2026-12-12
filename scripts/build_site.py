@@ -2959,11 +2959,10 @@ def build_blogs(last_updated: str) -> str:
 
 def _render_bench_table(records: dict, utility_key: str, utility_label: str) -> str:
     rows_html = []
-    for r in records.values():
+    for method, r in records.items():
         spec = r["spec"]
         util = r["utility_metrics"][utility_key]
         ms_1k = r["infer_ms_per_sample"] * 1000.0
-        method = r["method"].removesuffix(f" ({spec['family']})")
         basis = spec["guarantee_basis"]
         guarantee = {
             "by_construction": "By construction",
@@ -2996,23 +2995,39 @@ def _bench_records(results: pathlib.Path, stem: str, layout: dict) -> dict:
 
 def _render_bench_study(
     results: pathlib.Path, task: str, key: str, constraint: str, layout: dict,
-    records: dict, shared: set[str], viewport: dict, context: str,
+    records: dict, viewport: dict, context: str,
 ) -> str:
     metric, label = ("mse", "Test MSE ↓") if task == "prediction" else ("sliced_w2", "Sliced W₂ ↓")
-    table = _render_bench_table(records, metric, label)
     matched = layout["matched"]
     other = [panel for panel in layout["other"] if panel[1] in records]
-    other.sort(key=lambda panel: panel[1] not in shared)
     panels = matched + other
     methods = [panel[1] for panel in panels]
     methods = [method for method in methods if method is not None]
     if len(methods) != len(records) or set(methods) != records.keys():
         raise ValueError(f"Plot layout must include every {task} method exactly once.")
 
+    def panel_label(panel: list) -> str:
+        _, method, *custom = panel
+        if custom:
+            return custom[0]
+        return method.removesuffix(f" ({records[method]['spec']['family']})")
+
+    by_slug = {p[0]: p for p in panels}
+    replay = {k: by_slug[s] for k, s in layout["playback"].items() if s in by_slug}
+    animated = list(replay.values())
+    additional = [p for p in panels if p not in animated]
+    table = _render_bench_table(
+        {panel_label(p): records[p[1]] for p in animated + additional if p[1]}, metric, label,
+    )
+    player = _benchmark_player(
+        task, layout["studies"][key]["domain"], viewport["limit"],
+        {k: panel_label(p) for k, p in replay.items()},
+    )
     utility_label = label.removesuffix(" ↓")
 
     def render_panel(panel: list) -> str:
-        slug, method, *label_override = panel
+        slug, method = panel[:2]
+        label = panel_label(panel)
         image_path = results / f"panel-{key}-{slug}.png"
         image_url = f"../assets/benchmarks/{image_path.name}?v={asset_ver(image_path)}"
         stats = ""
@@ -3022,13 +3037,9 @@ def _render_bench_study(
             noun = "point" if off_frame == 1 else "points"
             notes.append(f"{off_frame} {noun} outside frame")
         if method is None:
-            label = label_override[0]
             notes.append("Reference distribution")
         else:
             row = records[method]
-            label = method.removesuffix(f" ({row['spec']['family']})")
-            if label_override:
-                label = label_override[0]
             rate_class = ' class="bench-rate-miss"' if row["feasible_rate"] < 1 else ""
             stats = (
                 '<dl class="bench-panel-stats">'
@@ -3046,11 +3057,18 @@ def _render_bench_study(
                 notes.append("Decoder returns an interior point; the boundary is a limit.")
             elif slug == "radial":
                 notes.append("Same raw MLP. Outside points stop at the ray boundary, not generally the nearest point.")
+            elif slug == "post-descent":
+                notes.append("12 updates after prediction by the unconstrained MLP. Check the final residual.")
+            elif slug == "unrolled":
+                notes.append("Trained through the same 12 updates, so the starting prediction differs. Check the final residual.")
             elif slug == "reflected":
                 notes.append("Reflected states are feasible; the paths between them need not be.")
-            elif slug == "each":
-                notes.append("Numerical projection after each step; check residuals." if basis == "solver_tolerance"
-                             else "Feasible after each projected step, not between steps.")
+            elif slug == "prior-proj":
+                notes.append("No training or flow steps. Check the projected endpoint's residual." if basis == "solver_tolerance"
+                             else "No training or flow steps. The projected endpoint is feasible.")
+            elif slug in {"each", "periodic"}:
+                notes.append("Check residuals at the projected steps; intermediate points are not certified." if basis == "solver_tolerance"
+                             else "Feasible at projected steps, not necessarily between them.")
             elif basis == "empirical":
                 notes.append("No per-output feasibility guarantee.")
             elif basis == "solver_tolerance":
@@ -3073,14 +3091,10 @@ def _render_bench_study(
             f"{panel_note}</figure>"
         )
 
-    extra_panels = [panel for panel in panels if panel[1] is not None and panel[1] not in shared] if task == "generation" else []
-    gallery = "".join(render_panel(panel) for panel in panels if panel not in extra_panels)
-    extra_gallery = "".join(render_panel(panel) for panel in extra_panels)
-    extra_section = (
-        '<h4 class="bench-extra-heading">Geometry-specific methods</h4>'
-        f'<div class="bench-grid">{extra_gallery}</div>'
-        if extra_gallery else ""
-    )
+    gallery = "".join(render_panel(panel) for panel in animated)
+    extra_gallery = "".join(render_panel(panel) for panel in additional)
+    extras = "Additional baselines" if task == "prediction" else "Reference and additional baselines"
+    result_title = "Test results · 800 inputs" if task == "prediction" else "Final results · 800 samples per method"
     legacy_anchor = {"prediction-ellipse-polygon": "prediction", "generation-ellipse-polygon": "generation-disk"}.get(key)
     alias = f' id="compare-{task}"' if legacy_anchor else ""
     original_anchor = f'<span id="benchmark-{legacy_anchor}"></span>' if legacy_anchor else ""
@@ -3090,8 +3104,12 @@ def _render_bench_study(
         <div class="bench-study-heading"{alias}>
           <h3 id="bench-{key}-heading">{esc(constraint.capitalize())} <span>({len(records)} methods)</span></h3>
         </div>
+        {player}
+        <h4 class="bench-extra-heading">{result_title}</h4>
+        {_benchmark_legend()}
         <div class="bench-grid">{gallery}</div>
-        {extra_section}
+        <h4 class="bench-extra-heading">{extras}</h4>
+        <div class="bench-grid">{extra_gallery}</div>
         <p class="bench-study-note">Plot window: ±{viewport["limit"]:g}. {esc(context)}</p>
         <details class="bench-detail">
           <summary>Results table: {esc(constraint)}</summary>
@@ -3139,6 +3157,66 @@ def _render_code_trace(template: str, generation: dict, shape: str, outer: float
     return template
 
 
+def _benchmark_legend() -> str:
+    return """
+        <ul class="bench-keys" aria-label="Plot legend">
+          <li><span class="bench-key-set" aria-hidden="true"></span>Feasible region</li>
+          <li><span class="bench-key-pass" aria-hidden="true"></span>Feasible output</li>
+          <li><span class="bench-key-fail" aria-hidden="true">&#215;</span>Infeasible output</li>
+          <li><span class="bench-key-ref" aria-hidden="true"></span>Reference data</li>
+        </ul>"""
+
+
+def _benchmark_player(task: str, domain: str, limit: float, methods: dict) -> str:
+    prediction = task == "prediction"
+    label = task.capitalize() + (" on the annulus" if domain == "annulus" else " on the convex intersection")
+    title = "Single test input" if prediction else "Sampling trajectories"
+    options = """
+            <select class="sample" aria-label="Test input"></select>""" if prediction else """
+            <select class="compare" aria-label="Generation methods">
+              <option value="0">Selected methods</option><option value="1">Projection timing</option>
+            </select>
+            <label class="range-toggle"><input class="fit" type="checkbox"> Full range</label>"""
+    view = """
+          <div class="series">
+            <div class="chart">
+              <canvas class="field" role="img" aria-label="Predictions for a fixed test input"></canvas>
+              <div class="legend">
+                <span>&#9733; Target</span><span><i class="bench-key-set"></i>Feasible set</span>
+                <span class="start-label"><b class="bench-key-fail">&#10005;</b>Raw prediction</span>
+              </div>
+            </div>
+            <div class="readout">
+              <div class="target-text"></div>
+              <div class="target muted"></div>
+              <table class="rows" aria-label="Per-input Euclidean errors and constraint residuals">
+                <thead><tr><th scope="col">Direct predictions</th><th scope="col">L₂ error</th><th scope="col">Residual</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <div class="overlap muted"></div>
+              <div class="trace-head"><strong>Residual by update</strong><span class="muted">Tolerance 10⁻⁶</span></div>
+              <canvas class="resplot" role="img" aria-label="Constraint residual by update on a log scale"></canvas>
+            </div>
+          </div>""" if prediction else """
+          <div class="legend">
+            <span><i class="bench-key-pass"></i>Feasible</span><span><b class="bench-key-fail">&#215;</b>Infeasible</span>
+            <span title="Estimated from 800 reference samples; the contour encloses approximately 75% of them."><i class="contour"></i>Target density</span>
+          </div>
+          <div class="cloud-grid"></div>"""
+    return f"""
+        <div class="bench-player" data-task="{task}" data-domain="{domain}" data-limit="{limit}"
+             data-methods="{esc(json.dumps(methods))}" role="group" aria-label="{label} animation" hidden>
+          <div class="controls">
+            <h4 class="view-title">{title}</h4>{options}
+          </div>
+          <div class="transport">
+            <button type="button" class="play">Play</button>
+            <input type="range" min="0" max="{12 if prediction else 35}" step="1" class="scrub" aria-label="{label} step">
+            <span class="step"></span>
+          </div>{view}
+        </div>"""
+
+
 def build_code(data: dict) -> str:
     last_updated = data["stats"]["last_updated"]
     results = ROOT / "code" / "results"
@@ -3148,14 +3226,13 @@ def build_code(data: dict) -> str:
     for task, config in layout.items():
         studies = config["studies"]
         records = {key: _bench_records(results, study["stem"], config) for key, study in studies.items()}
-        shared = set.intersection(*(set(rows) for rows in records.values()))
         jumps[task] = "\n            ".join(
             f'<a href="#benchmark-{esc(key)}" aria-label="{task.capitalize()}: {esc(study["constraint"])}">{esc(study["nav"])}</a>'
             for key, study in studies.items()
         )
         benchmarks[task] = "\n        ".join(
             _render_bench_study(
-                results, task, key, study["constraint"], config, records[key], shared, viewports[key], study["note"],
+                results, task, key, study["constraint"], config, records[key], viewports[key], study["note"],
             )
             for key, study in studies.items()
         )
@@ -3174,30 +3251,23 @@ def build_code(data: dict) -> str:
       <div class="bench-nav-slot">
         <nav class="bench-jumps" aria-label="Benchmarks">
           <div class="bench-nav-group">
-            <strong>Prediction</strong>
+            <strong><a href="#prediction">Prediction</a></strong>
             {jumps["prediction"]}
           </div>
           <div class="bench-nav-group">
-            <strong>Generation</strong>
+            <strong><a href="#generation">Generation</a></strong>
             {jumps["generation"]}
           </div>
         </nav>
       </div>
-      <p class="bench-study-note">Metrics use all 800 outputs per method at a residual tolerance of 10⁻⁶.
-        Plot limits are fixed within each set; counts flag outputs outside the frame.</p>
-      <ul class="bench-keys" aria-label="Plot legend">
-        <li><span class="bench-key-set" aria-hidden="true"></span>Feasible region</li>
-        <li><span class="bench-key-pass" aria-hidden="true"></span>Feasible output</li>
-        <li><span class="bench-key-fail" aria-hidden="true">&#215;</span>Infeasible output</li>
-        <li><span class="bench-key-ref" aria-hidden="true"></span>Reference data</li>
-      </ul>
       <section class="code-section" id="prediction" aria-labelledby="code-prediction-heading">
         <h2 id="code-prediction-heading">Prediction</h2>
+        <p class="bench-study-note">L₂ error measures one prediction. Test MSE averages squared errors over both coordinates and all 800 inputs. Feasibility tolerance: 10⁻⁶.</p>
         {benchmarks["prediction"]}
       </section>
       <section class="code-section" id="generation" aria-labelledby="code-generation-heading">
         <h2 id="code-generation-heading">Generation</h2>
-        <p class="bench-study-note">Feasibility refers to returned samples, not agreement with the target distribution. Compare sliced W₂ within each set.</p>
+        <p class="bench-study-note">Feasibility counts track the current step at tolerance 10⁻⁶. Sliced W₂ compares the final 800 samples with the target for that set.</p>
         {benchmarks["generation"]}
       </section>
     </div>
@@ -3218,7 +3288,14 @@ def build_code(data: dict) -> str:
         last_updated=last_updated,
         canonical_path="code/",
         body=body,
-        extra_head=reader_styles("../"),
+        extra_head=(
+            reader_styles("../")
+            + f'\n  <link rel="stylesheet" href="../assets/benchmark-animations.css?v={asset_ver(WEB_ASSETS_SRC / "benchmark-animations.css")}">'
+        ),
+        extra_scripts=(
+            f'<script defer src="../assets/benchmark-animations.js?v={asset_ver(WEB_ASSETS_SRC / "benchmark-animations.js")}" '
+            f'data-frames="../assets/benchmark-frames.json?v={asset_ver(WEB_ASSETS_SRC / "benchmark-frames.json")}"></script>'
+        ),
     )
 
 
