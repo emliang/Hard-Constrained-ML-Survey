@@ -33,11 +33,11 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 4 | projection-aware DC-OPF | [Projection-aware Deep Neural Network for DC Optimal Power Flow Without Constraint Violations](https://doi.org/10.1109/SmartGridComm52983.2022.9961047) | SmartGridComm | 2022 |
 | 5 | bounded AC-OPF prediction; power-flow completion | [DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems](https://doi.org/10.1109/JSYST.2022.3201041) | IEEE Systems Journal | 2023 |
 | 6 | dual-feasible SOC-relaxation proxy | [Dual Conic Proxies for AC Optimal Power Flow](https://arxiv.org/abs/2310.02969) | arXiv | 2023 |
-| 7 | generative OPF with guarantees | [Fast optimal power flow with guarantees via an unsupervised generative model](https://doi.org/10.1109/TPWRS.2022.3212925) | IEEE TPS | 2023 |
+| 7 | generator output bounds and clipped refinement; learned power imbalance score | [Fast optimal power flow with guarantees via an unsupervised generative model](https://doi.org/10.1109/TPWRS.2022.3212925) | IEEE TPS | 2023 |
 | 8 | AC-OPF ML critical review | [Advancements and future directions in the application of machine learning to AC optimal power flow: A critical review](https://doi.org/10.3390/en17061381) | Energies | 2024 |
 | 9 | OPF state-of-the-art review | [Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives](https://doi.org/10.1109/ACCESS.2025.3556168) | IEEE Access | 2025 |
 | 10 | optimization learning survey; OPF repair at inference | [Optimization learning](https://arxiv.org/abs/2501.03443) | arXiv | 2025 |
-| 11 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](http://hub.hku.hk/bitstream/10722/350203/1/content.pdf) | IEEE TIA | 2025 |
+| 11 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](https://doi.org/10.1109/TIA.2024.3462658) | IEEE TIA | 2025 |
 | 12 | control bisection with fresh power-flow scenarios | [Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection](https://doi.org/10.1145/3679240.3734656) | e-Energy | 2025 |
 | 13 | hard-constrained AC-OPF restoration from DC-OPF | [A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF](https://arxiv.org/abs/2602.06255) | arXiv | 2026 |
 | 14 | AC-OPF grid foundation model feasibility benchmark | [Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids](https://arxiv.org/abs/2611.22181) | arXiv | 2026 |

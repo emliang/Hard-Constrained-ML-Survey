@@ -11,6 +11,7 @@ import pathlib
 import re
 import shutil
 from dataclasses import dataclass
+from urllib.parse import urlencode
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
@@ -407,13 +408,17 @@ def toc_entry(name: str, href: str, count: int | None = None) -> str:
     )
 
 
+def paper_section_href(node: dict) -> str:
+    return "papers/?" + urlencode({"group": node["group_slug"], "section": node["public_id"]})
+
+
 def render_toc_tree(nodes: list[dict], sec_counts: dict[str, int], site_prefix: str = "") -> str:
     items: list[str] = []
     for node in nodes:
         name = node["name"]
         children = node.get("children", [])
         count = sec_counts.get(name, 0) if node.get("leaf") else None
-        link = toc_entry(name, f'{site_prefix}papers/?section={node["code"]}', count)
+        link = toc_entry(name, site_prefix + paper_section_href(node), count)
         branch = render_toc_tree(children, sec_counts, site_prefix) if children else ""
         cls = ' class="toc-branch"' if children else ""
         items.append(f'<li{cls}>{link}{branch}</li>')
@@ -797,7 +802,7 @@ def _render_subsection_coverage(prefix_code: str, filter_href: str, heading: str
         '<div class="guide-coverage">'
         '<div class="guide-coverage-head">'
         f'<span class="guide-coverage-title">{esc(heading)}</span>'
-        f'<a class="small" href="{site_prefix}{filter_href}">View all {total} papers →</a>'
+        f'<a class="small" href="{site_prefix}{esc(filter_href)}">View all {total} papers →</a>'
         '</div>'
         f'{toc_html}'
         f'{rep_block}'
@@ -831,28 +836,28 @@ def _render_editorial_subgrid(section_html: str, card_cls: str) -> str:
     return head + f'<div class="editorial-grid">{"".join(cards)}</div>'
 
 
-def _section_names(data: dict) -> dict[str, str]:
-    section_names: dict[str, str] = {}
+def _section_index(data: dict) -> dict[str, dict]:
+    index = {}
     nodes = [node for group in data["taxonomy"] for node in group["sections"]]
     while nodes:
         node = nodes.pop()
-        section_names[node["code"]] = node["name"]
+        index[node["code"]] = node
         nodes.extend(node.get("children", []))
-    return section_names
+    return index
 
 
-def _section_number(code: str, section_names: dict[str, str]) -> str:
-    number, _ = section_heading_parts(section_names[code])
+def _section_number(code: str, section_index: dict[str, dict]) -> str:
+    number, _ = section_heading_parts(section_index[code]["name"])
     if not number:
         # Unnumbered paragraphs share the parent section's printed number.
-        number, _ = section_heading_parts(section_names[code.rsplit(".", 1)[0]])
+        number, _ = section_heading_parts(section_index[code.rsplit(".", 1)[0]]["name"])
     return number
 
 
-def _sec_tag(code: str, site_prefix: str, section_names: dict[str, str]) -> str:
-    title = section_names[code]
-    number = _section_number(code, section_names)
-    return f'<a class="f-sec" href="{site_prefix}papers/?section={esc(code)}" title="{esc(title)}">§{esc(number)}</a>'
+def _sec_tag(code: str, site_prefix: str, section_index: dict[str, dict]) -> str:
+    node = section_index[code]
+    number = _section_number(code, section_index)
+    return f'<a class="f-sec" href="{site_prefix}{esc(paper_section_href(node))}" title="{esc(node["name"])}">§{esc(number)}</a>'
 
 
 def _formula_ref(name: str, url: str, locator: str = "") -> str:
@@ -913,7 +918,7 @@ def _render_formula_chapter(
 def _render_formula_rows(
     sections: list[FormulaGroup],
     site_prefix: str,
-    section_names: dict[str, str],
+    section_index: dict[str, dict],
     *,
     heading_level: int = 3,
     result_label: str = "Guarantee",
@@ -926,7 +931,7 @@ def _render_formula_rows(
             heading += f'<p class="formula-condition">{_escape_inline_math(notation)}</p>'
         items: list[str] = []
         for row in rows:
-            tag = _sec_tag(row.section, site_prefix, section_names) if row.section else ""
+            tag = _sec_tag(row.section, site_prefix, section_index) if row.section else ""
             code = f'<a href="{esc(row.code)}">Reference code</a>' if row.code else ""
             links = f'<span class="f-links">{code}{tag}</span>' if code or tag else ""
             note = details.get(row.anchor, "") if details else ""
@@ -957,8 +962,8 @@ def build_formulas(data: dict) -> str:
         if pre.get("appendix_page"):
             pdf += f"#page={pre['appendix_page']}"
         appendices = f'<a href="{esc(pdf)}" target="_blank" rel="noopener noreferrer">survey appendices (PDF) ↗</a>'
-    section_names = _section_names(data)
-    optimization_section, _ = section_heading_parts(section_names["2.2.3"])
+    section_index = _section_index(data)
+    optimization_section, _ = section_heading_parts(section_index["2.2.3"]["name"])
     markdown_url = f"{REPO_URL}/blob/main/docs/reference/core-mechanisms.md"
     sparsemax_paper = "https://proceedings.mlr.press/v48/martins16.pdf#page=2"
     dc3_paper = "https://arxiv.org/html/2104.12225v1"
@@ -2374,10 +2379,10 @@ def build_formulas(data: dict) -> str:
     distribution_groups = [group for group in prediction if group[0] == "prediction-feasible-distributions"]
     constraint_groups = [group for group in prediction
                          if group[0] not in technical_ids and group[0] != "prediction-feasible-distributions"]
-    constraint_rows = _render_formula_rows(constraint_groups, site_prefix, section_names, heading_level=2, details=prediction_details)
-    distribution_rows = _render_formula_rows(distribution_groups, site_prefix, section_names, heading_level=2)
-    technical_rows = _render_formula_rows(technical_groups, site_prefix, section_names, heading_level=2, details=prediction_details)
-    backward_rows = _render_formula_rows(backward, site_prefix, section_names, result_label="Computes")
+    constraint_rows = _render_formula_rows(constraint_groups, site_prefix, section_index, heading_level=2, details=prediction_details)
+    distribution_rows = _render_formula_rows(distribution_groups, site_prefix, section_index, heading_level=2)
+    technical_rows = _render_formula_rows(technical_groups, site_prefix, section_index, heading_level=2, details=prediction_details)
+    backward_rows = _render_formula_rows(backward, site_prefix, section_index, result_label="Computes")
     continuous_groups = {group[0]: group for group in continuous}
     continuous_topics = [
         ("final-sample-feasibility", "Feasible final samples",
@@ -2390,7 +2395,7 @@ def build_formulas(data: dict) -> str:
     ]
     continuous_rows = "\n".join(
         f'<section class="formula-topic" id="{slug}" tabindex="-1"><h2>{esc(title)}</h2>'
-        + _render_formula_rows([continuous_groups[key] for key in groups], site_prefix, section_names)
+        + _render_formula_rows([continuous_groups[key] for key in groups], site_prefix, section_index)
         + "</section>"
         for slug, title, groups in continuous_topics
     )
@@ -2398,8 +2403,8 @@ def build_formulas(data: dict) -> str:
     autoregressive = [discrete_groups[key] for key in ("prefix-validity", "structured-continuation", "conditional-distribution")]
     masked = [discrete_groups[key] for key in ("masked-grammar-commit", "local-validity", "masked-conditional-distribution")]
     structured = [discrete_groups["discrete-structured-generation"], discrete_groups["categorical-probabilities"]]
-    autoregressive_rows = _render_formula_rows(autoregressive, site_prefix, section_names, heading_level=4)
-    masked_rows = _render_formula_rows(masked, site_prefix, section_names, heading_level=4)
+    autoregressive_rows = _render_formula_rows(autoregressive, site_prefix, section_index, heading_level=4)
+    masked_rows = _render_formula_rows(masked, site_prefix, section_index, heading_level=4)
     structured_links = {
         "discrete-structured-generation": """
           <nav class="formula-paper-links" aria-label="Graph and integer programming papers">
@@ -2407,7 +2412,7 @@ def build_formulas(data: dict) -> str:
             <a href="../papers/?group=generation&amp;q=integer">Integer programming papers&nbsp;→</a>
           </nav>""",
     }
-    structured_rows = _render_formula_rows(structured, site_prefix, section_names, heading_level=2, details=structured_links)
+    structured_rows = _render_formula_rows(structured, site_prefix, section_index, heading_level=2, details=structured_links)
     short_labels = {
         "probability-simplex": "Probabilities sum to one",
         "linear-inequalities": "Bounds and linear inequalities",
@@ -2465,7 +2470,7 @@ def build_formulas(data: dict) -> str:
           <section class="formula-group" id="backward-rules" tabindex="-1">
             <h2>Backward differentiation</h2>
             {backward_rows}
-            <a class="formula-paper-index" href="../papers/?section=2.2.3">Optimization layers (§{optimization_section})&nbsp;→</a>
+            <a class="formula-paper-index" href="../{esc(paper_section_href(section_index["2.2.3"]))}">Optimization layers (§{optimization_section})&nbsp;→</a>
           </section>
         </section>
         <a class="formula-paper-index" href="../papers/?group=prediction">Prediction papers&nbsp;→</a>
@@ -2480,7 +2485,7 @@ def build_formulas(data: dict) -> str:
               <p>$\mathcal{{K}}_{{\mathbf{{c}}}}$ is the feasible set for condition $\mathbf{{c}}$, and $\widetilde{{\mathbf{{x}}}}_{{k+1}}=\Phi_\theta(\mathbf{{x}}_k,t_k,\mathbf{{c}},\boldsymbol{{\epsilon}}_k)$ is the base proposal. The estimated endpoint is $\widehat{{\mathbf{{x}}}}_{{T\mid k}}=D_\theta(\mathbf{{x}}_k,t_k,\mathbf{{c}})$.</p>
             </div>
           </details>
-          <a class="formula-paper-index" href="../papers/?section=3.3">Diffusion and flow papers&nbsp;→</a>
+          <a class="formula-paper-index" href="../{esc(paper_section_href(section_index["3.3"]))}">Diffusion and flow papers&nbsp;→</a>
         </section>
         <section class="formula-output" id="discrete-decoding" tabindex="-1" aria-label="Discrete outputs">
           <section class="formula-topic" id="sequence-decoding" tabindex="-1">
@@ -2549,7 +2554,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             site_prefix,
             first_heading_override="Choosing a Method",
         )
-        section_names = _section_names(data)
+        section_index = _section_index(data)
         regime_links = [
             ("2.2.1", "2.2.2", "2.3", "3.3.3"),
             ("2.2.3", "2.4", "3.3.4.restriction"),
@@ -2566,11 +2571,11 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             if idx_r < len(regime_links):
                 links = []
                 for scode in regime_links[idx_r]:
-                    number = _section_number(scode, section_names)
-                    _, slabel = section_heading_parts(section_names[scode])
+                    number = _section_number(scode, section_index)
+                    _, slabel = section_heading_parts(section_index[scode]["name"])
                     cnt = _count_papers_for_prefix(papers, scode)
                     links.append(
-                        f'<a class="regime-sec-link" href="{site_prefix}papers/?section={esc(scode)}">'
+                        f'<a class="regime-sec-link" href="{site_prefix}{esc(paper_section_href(section_index[scode]))}">'
                         f'{esc(number)} {esc(slabel)} <span class="regime-sec-count">({cnt})</span></a>'
                     )
                 blk_h3 += '<div class="regime-sections"><span class="regime-sections-label">Related sections:</span>' + "".join(links) + "</div>"
@@ -2710,6 +2715,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
         return "\n".join([ov_md, con_html, pred_html, gen_html, app_link])
 
     if slug == "applications":
+        section_index = _section_index(data)
         sections = {node["code"]: node["name"] for node in _find_subtree_by_prefix(data["taxonomy"], "4")}
         intro = (
             "<h1>6. Applications and Evaluation</h1>"
@@ -2729,7 +2735,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             first_heading_override=sections["4.1"],
             allow_lead=False,
         )
-        opt_html = opt_md + "\n" + _render_subsection_coverage("4.1", "papers/?section=4.1", "Indexed subsections", data, site_prefix, rep_limit=4)
+        opt_html = opt_md + "\n" + _render_subsection_coverage("4.1", paper_section_href(section_index["4.1"]), "Indexed subsections", data, site_prefix, rep_limit=4)
 
         sci_md = render_markdown_doc(
             ROOT / "docs/applications/science.md",
@@ -2740,7 +2746,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             first_heading_override=sections["4.2"],
             allow_lead=False,
         )
-        sci_html = sci_md + "\n" + _render_subsection_coverage("4.2", "papers/?section=4.2", "Indexed subsections", data, site_prefix, rep_limit=4)
+        sci_html = sci_md + "\n" + _render_subsection_coverage("4.2", paper_section_href(section_index["4.2"]), "Indexed subsections", data, site_prefix, rep_limit=4)
 
         syn_md = render_markdown_doc(
             ROOT / "docs/applications/constrained-synthesis.md",
@@ -2751,7 +2757,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             first_heading_override=sections["4.3"],
             allow_lead=False,
         )
-        syn_html = syn_md + "\n" + _render_subsection_coverage("4.3", "papers/?section=4.3", "Indexed subsection", data, site_prefix, rep_limit=4)
+        syn_html = syn_md + "\n" + _render_subsection_coverage("4.3", paper_section_href(section_index["4.3"]), "Indexed subsection", data, site_prefix, rep_limit=4)
         evaluation = (
             f'<h2 id="cross-domain-evaluation">{esc(sections["4.4"])}</h2>'
             '<p>Fix the constraints, tolerances and time budget. Report success over all test cases, then compare quality on cases both methods solve. '
@@ -2759,7 +2765,7 @@ def _compose_chapter_html(slug: str, data: dict, site_prefix: str) -> str:
             '<p>For generation, report both the fraction of valid returns and the fraction of attempts that yield a valid sample. '
             'Include failed corrections and rejected candidates in cost per valid sample. For distribution matching, compare regional probabilities. For design, count distinct high-quality solutions under the same budget.</p>'
             '<p>On Hopper and Walker, adding projection during DDAT training changed admissibility errors little when the denoising projector stayed fixed. Open-loop fall rates varied more with the choice of projector.</p>'
-            f'<p><a href="{site_prefix}papers/?section=4.4">Benchmark papers →</a> '
+            f'<p><a href="{site_prefix}{esc(paper_section_href(section_index["4.4"]))}">Benchmark papers →</a> '
             f'· <a href="{site_prefix}guide/reading-a-claim/#reporting-dimensions">Evaluation dimensions →</a></p>'
         )
         return "\n".join([intro, opt_html, sci_html, syn_html, evaluation])
@@ -2851,6 +2857,18 @@ def build_guide_pages(data: dict) -> dict[pathlib.Path, str]:
     return pages
 
 
+def _static_paper_list(papers: list[dict]) -> str:
+    # Keep the complete bibliography readable until the interactive index is ready.
+    return "\n".join(
+        '<article class="bib-entry"><div class="bib-row-1">'
+        f'<a class="bib-title" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer">{esc(p["title"])}</a>'
+        f'<span class="bib-venue">{esc(p["venue"])}, {p["year"]}</span></div>'
+        f'<div class="bib-row-2"><span>{esc(" · ".join(p["keywords"]))} — {esc(" · ".join(p["sections"]))}</span></div>'
+        '</article>'
+        for p in papers
+    )
+
+
 def build_papers(data: dict) -> str:
     s = data["stats"]
     last_updated = s["last_updated"]
@@ -2893,18 +2911,19 @@ def build_papers(data: dict) -> str:
           <button type="button" class="text-btn link-filter" id="clear-year-filter" title="Clear year filter" hidden></button>
           <button type="button" class="text-btn link-filter" id="clear-venue-filter" title="Clear venue filter" hidden></button>
         </div>
+        <a class="small" id="former-section" hidden></a>
       </div>
 
       <div class="toolbar-line">
         <div>
-          <span id="result-count" role="status">Loading...</span>
+          <span id="result-count" role="status">{s['unique_papers']} papers</span>
           <small id="paper-order" class="muted" hidden> · Newest first</small>
           <small id="constraint-coverage" class="muted" hidden></small>
           <nav class="scenario-group-links" id="scenario-group-links" aria-label="Jump to paper group" hidden></nav>
         </div>
         <div class="paper-actions">
           <a href="{REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Report a missing paper <span aria-hidden="true">↗</span></a>
-          <details class="paper-export" id="paper-export">
+          <details class="paper-export" id="paper-export" hidden>
             <summary class="text-btn small" id="export-toggle">Export <span aria-hidden="true">▾</span></summary>
             <div class="export-options">
               <button type="button" class="text-btn small" id="copy-cite" disabled>Copy LaTeX citations</button>
@@ -2917,7 +2936,9 @@ def build_papers(data: dict) -> str:
       </div>
     </section>
 
-    <section class="bib-list" id="paper-list" data-source="../data/papers.json?v={index_version}" aria-label="Full paper list"></section>
+    <section class="bib-list" id="paper-list" data-source="../data/papers.json?v={index_version}" aria-label="Full paper list">
+      {_static_paper_list(data["papers"])}
+    </section>
   </main>
 """
     return page_shell(

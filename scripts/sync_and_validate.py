@@ -366,6 +366,28 @@ def write_paper_markdowns(rows: list[dict], taxonomy: dict) -> None:
         target.write_text("\n".join(out), encoding="utf-8")
 
 
+def portal_sections(nodes: list[dict], group: str, parent: str = "") -> list[dict]:
+    """Keep stable catalog codes separate from the numbers printed in the survey."""
+    result = []
+    for node in nodes:
+        heading = re.match(r"^(\d+(?:\.\d+)*)\.?\s", node["name"])
+        if heading:
+            ref = heading[1]
+        elif parent:
+            # Named paragraphs share a printed number, not a new numbered subsection.
+            suffix = node["code"].rsplit(".", 1)[-1]
+            if suffix.isdigit():
+                suffix = re.sub(r"[^a-z0-9]+", "-", node["name"].lower()).strip("-")
+            ref = f"{parent}.{suffix}"
+        else:
+            ref = group
+        entry = dict(node, public_id=ref, group_slug=group)
+        if node.get("children"):
+            entry["children"] = portal_sections(node["children"], group, ref)
+        result.append(entry)
+    return result
+
+
 def build_site_papers_data(rows: list[dict], taxonomy: dict, bib_by_norm: dict[str, dict], site_meta: dict) -> tuple[dict, list[str]]:
     warnings: list[str] = []
     leaf_meta: dict[str, dict] = {}
@@ -439,7 +461,10 @@ def build_site_papers_data(rows: list[dict], taxonomy: dict, bib_by_norm: dict[s
             "max_year": max(p["year"] for p in papers_list),
             "venues": sorted({p["venue"] for p in papers_list}),
         },
-        "taxonomy": taxonomy["groups"],
+        "taxonomy": [
+            dict(g, sections=portal_sections(g["sections"], g["slug"]))
+            for g in taxonomy["groups"]
+        ],
         "papers": papers_list,
     }
     return payload, warnings

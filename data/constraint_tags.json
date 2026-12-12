@@ -212,6 +212,7 @@
     "ul2022learning": {"prediction": ["cones-ellipsoids"]},
     "utkarsh2025end": {"prediction": ["affine-equalities", "boxes-polyhedra", "cones-ellipsoids", "general-convex-sets", "nonconvex-continuous"]},
     "utkarsh2025physicsconstrained": {"generation": ["affine-equalities", "manifolds", "physics-equations"]},
+    "wang2022fast": {"generation": ["boxes-polyhedra"]},
     "wang2023linsatnet": {"prediction": ["boxes-polyhedra"]},
     "wang2026chanceflowopt": {"generation": ["risk-distribution"]},
     "watanabe2026projflow": {"generation": ["physics-equations"]},
@@ -395,7 +396,5 @@
     "zhao2026fullyfirstorder",
     "zhu2025unidb"
   ],
-  "pending": [
-    "wang2022fast"
-  ]
+  "pending": []
 }

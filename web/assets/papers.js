@@ -5,6 +5,7 @@
     scenario: "all",
     scenarioView: "matches",
     section: "all",
+    formerSection: null,
     venue: "all",
     year: "all",
     query: "",
@@ -41,6 +42,7 @@
     section: document.getElementById("section-filter"),
     sectionValue: document.getElementById("section-filter-value"),
     clearSection: document.getElementById("clear-section-filter"),
+    formerSection: document.getElementById("former-section"),
     clearYear: document.getElementById("clear-year-filter"),
     clearVenue: document.getElementById("clear-venue-filter"),
     count: document.getElementById("result-count"),
@@ -90,6 +92,7 @@
         const section = {
           code,
           name,
+          publicId: node.public_id ?? ownNumber ?? code,
           previousNames: node.previous_names ?? [],
           group: group.slug,
           isGroup: code === group.id,
@@ -120,11 +123,17 @@
     if (state.scenario !== "all") lastScenario = state.scenario;
     const group = filters.get("group");
     state.group = groupLabels.has(group) ? group : "all";
-    const section = filters.get("section");
+    const section = filters.get("section")?.trim().replace(/^§\s*/, "");
     const code = section?.split(/\s/, 1)[0];
-    const match = sections.get(section) ?? [...sections.values()].find((s) =>
-      s.name === section || s.label === section || s.previousNames.includes(section))
-      ?? sections.get(state.data.section_aliases?.[code] ?? code);
+    const entries = [...sections.values()];
+    const named = entries.find((s) => s.name === section || s.label === section || s.previousNames.includes(section));
+    const printed = entries.find((s) => s.publicId === code);
+    const legacy = sections.get(state.data.section_aliases?.[code] ?? code);
+    // Old application codes overlap current prediction numbers. Honor an explicit
+    // category; a bare number opens the preprint and offers the former destination.
+    const match = named ?? (legacy?.group === group ? legacy : printed ?? legacy);
+    state.formerSection = !named && state.group === "all" && printed && legacy && printed !== legacy
+      ? legacy : null;
     state.section = match?.code ?? "all";
     state.venue = filters.get("venue") || "all";
     state.year = filters.get("year") || "all";
@@ -138,7 +147,7 @@
       if (state.scenarioView === "start") params.set("view", "start");
     } else {
       if (state.group !== "all") params.set("group", state.group);
-      if (state.section !== "all") params.set("section", state.section);
+      if (state.section !== "all") params.set("section", sections.get(state.section).publicId);
       if (state.venue !== "all") params.set("venue", state.venue);
       if (state.year !== "all") params.set("year", state.year);
       if (state.query.trim()) params.set("q", state.query.trim());
@@ -216,6 +225,15 @@
     els.section.title = selected?.label ?? "All sections";
     if (els.sectionValue) els.sectionValue.textContent = els.section.title;
     els.clearSection.hidden = !selected;
+    const former = selected && state.group === "all" && state.formerSection;
+    els.formerSection.hidden = !former;
+    if (former) {
+      const params = new URLSearchParams(window.location.search);
+      params.set("section", former.publicId);
+      params.set("group", former.group);
+      els.formerSection.href = "?" + params;
+      els.formerSection.textContent = "From an older bookmark? " + former.label;
+    }
     for (const [label, value, button] of [["Year", state.year, els.clearYear], ["Venue", state.venue, els.clearVenue]]) {
       button.hidden = value === "all";
       button.textContent = `${label}: ${value} ×`;
@@ -486,13 +504,14 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
     } catch (err) {
-      els.count.textContent = "Paper index unavailable";
-      els.list.innerHTML = `<p class="muted" style="padding:24px 0">Failed to load paper index (${esc(err.message)}).</p>`;
+      els.count.textContent = "Filters unavailable. Showing all papers.";
+      console.error(err);
       return;
     }
 
     indexTaxonomy(state.data.taxonomy);
     populateScenarioOptions();
+    els.exportMenu.hidden = false;
 
     els.tabs.innerHTML = [...groupLabels].map(([group, label]) => {
       const count = group === "all" ? state.data.stats.unique_papers : state.data.stats.group_counts[group] || 0;

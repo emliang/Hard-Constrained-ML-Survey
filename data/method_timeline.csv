@@ -136,7 +136,7 @@ Candidate Search and Particle Sampling,twisted SMC conditional diffusion samplin
 5.4 Hybrid Generation Pipelines,optimization-path-aligned diffusion generation,Aligning Optimization Trajectories with Diffusion Models for Constrained Design Generation,arXiv,2023,https://arxiv.org/abs/2305.18470
 6.1.1 Optimal Power Flow,bounded AC-OPF prediction; power-flow completion,DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems,IEEE Systems Journal,2023,https://doi.org/10.1109/JSYST.2022.3201041
 6.1.1 Optimal Power Flow,dual-feasible SOC-relaxation proxy,Dual Conic Proxies for AC Optimal Power Flow,arXiv,2023,https://arxiv.org/abs/2310.02969
-6.1.1 Optimal Power Flow,generative OPF with guarantees,Fast optimal power flow with guarantees via an unsupervised generative model,IEEE TPS,2023,https://doi.org/10.1109/TPWRS.2022.3212925
+6.1.1 Optimal Power Flow,generator output bounds and clipped refinement; learned power imbalance score,Fast optimal power flow with guarantees via an unsupervised generative model,IEEE TPS,2023,https://doi.org/10.1109/TPWRS.2022.3212925
 6.1.2 Trajectory Planning and Control,differentiable CBF-QP safety layer,BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control,IEEE T-RO,2023,https://doi.org/10.1109/TRO.2023.3249564
 6.2.1 Physics-Informed Learning,hard-constrained neural fields,Neural Fields with Hard Constraints of Arbitrary Differential Order,NeurIPS,2023,https://openreview.net/forum?id=oO1IreC6Sd
 6.2.2 Molecular and Material Design,SE(3) protein diffusion,SE(3) diffusion model with application to protein backbone generation,arXiv,2023,https://arxiv.org/pdf/2302.02277
@@ -277,7 +277,7 @@ Candidate Search and Particle Sampling,TreeG derivative-free sampling-path searc
 5.4 Hybrid Generation Pipelines,coupled projection for joint diffusion generation,Projected Coupled Diffusion for Test-Time Constrained Joint Generation,arXiv,2025,https://arxiv.org/pdf/2508.10531
 6.1.1 Optimal Power Flow,OPF state-of-the-art review,Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives,IEEE Access,2025,https://doi.org/10.1109/ACCESS.2025.3556168
 6.1.1 Optimal Power Flow,optimization learning survey; OPF repair at inference,Optimization learning,arXiv,2025,https://arxiv.org/abs/2501.03443
-6.1.1 Optimal Power Flow,OptNet-embedded OPF proxy,OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy,IEEE TIA,2025,http://hub.hku.hk/bitstream/10722/350203/1/content.pdf
+6.1.1 Optimal Power Flow,OptNet-embedded OPF proxy,OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy,IEEE TIA,2025,https://doi.org/10.1109/TIA.2024.3462658
 6.1.1 Optimal Power Flow,control bisection with fresh power-flow scenarios,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
 6.1.2 Trajectory Planning and Control,SCPO weight-space projection,Constrained Policy Optimization via Sampling-Based Weight-Space Projection,arXiv,2025,https://arxiv.org/abs/2512.13788
 6.2.1 Physics-Informed Learning,physics-informed diffusion training,Physics-Informed Diffusion Models,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html
