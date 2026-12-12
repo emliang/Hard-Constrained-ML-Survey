@@ -2,7 +2,7 @@
 
 Browse **393 papers on hard-constrained machine learning**, where predictions and generated samples must satisfy physical, geometric, or symbolic constraints. Start with [prediction](docs/papers/prediction.md) for decisions given an input, [generation](docs/papers/generation.md) for feasible samples, or read the [interactive visual guide](https://emliang.github.io/blog/hard-constrained-machine-learning/).
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) <!-- AUTO:PREPRINT_STATUS -->**Survey preprint available soon.**<!-- /AUTO:PREPRINT_STATUS --> Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) <!-- AUTO:PREPRINT_STATUS -->**[Survey preprint (PDF)](web/assets/preprint.pdf)**.<!-- /AUTO:PREPRINT_STATUS --> Explore the [project portal & interactive Paper Explorer](https://emliang.github.io/Hard-Constrained-ML-Survey/) or open an [issue for missing papers](https://github.com/emliang/Hard-Constrained-ML-Survey/issues).
 
 ## Browse Papers
 
@@ -104,20 +104,15 @@ Missing a paper or found a correction? Open an [issue](https://github.com/emlian
 ## Citation
 
 <!-- AUTO:CITATION -->
-The citation for *Machine Learning with Hard Constraints: From Prediction to Generation* will be added when the preprint is available.
-
-<details>
-<summary>Repository BibTeX</summary>
+If you use this survey or literature index, please cite:
 
 ```bibtex
-@misc{HardConstrainedMLSurveyRepo,
-  title = {Awesome Hard-Constrained Machine Learning},
+@misc{liang2026machinelearninghardconstraints,
+  title = {Machine Learning with Hard Constraints: From Prediction to Generation},
   author = {Liang, Enming and Chen, Minghua},
   year = {2026},
-  howpublished = {GitHub repository},
-  url = {https://github.com/emliang/Hard-Constrained-ML-Survey}
+  note = {Survey preprint},
+  url = {https://emliang.github.io/Hard-Constrained-ML-Survey/}
 }
 ```
-
-</details>
 <!-- /AUTO:CITATION -->

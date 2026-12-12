@@ -12,11 +12,12 @@
   "homeo_blog_url": "https://emliang.github.io/blog/homeomorphism-methods/",
   "preprint": {
     "title": "Machine Learning with Hard Constraints: From Prediction to Generation",
-    "status": "Survey preprint available soon",
+    "status": "Survey preprint (PDF)",
     "url": "",
-    "pdf_url": "",
+    "pdf_url": "assets/preprint.pdf",
+    "appendix_page": 67,
     "arxiv_id": "",
-    "paper_bibtex": ""
+    "paper_bibtex": "@misc{liang2026machinelearninghardconstraints,\n  title = {Machine Learning with Hard Constraints: From Prediction to Generation},\n  author = {Liang, Enming and Chen, Minghua},\n  year = {2026},\n  note = {Survey preprint},\n  url = {https://emliang.github.io/Hard-Constrained-ML-Survey/}\n}"
   },
   "repo_bibtex": "@misc{HardConstrainedMLSurveyRepo,\n  title = {Awesome Hard-Constrained Machine Learning},\n  author = {Liang, Enming and Chen, Minghua},\n  year = {2026},\n  howpublished = {GitHub repository},\n  url = {https://github.com/emliang/Hard-Constrained-ML-Survey}\n}"
 }

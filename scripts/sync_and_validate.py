@@ -107,7 +107,9 @@ def sync_readme(rows: list[dict], taxonomy: dict, meta: dict) -> None:
     # Update auto-managed preprint status line if marker present
     pre = meta.get("preprint", {})
     status_text = (pre.get("status") or "Survey preprint available soon").strip().rstrip(".")
-    if pre.get("url"):
+    if pre.get("pdf_url"):
+        status_md = f"**[{status_text}](web/{pre['pdf_url']})**."
+    elif pre.get("url"):
         status_md = f"**[Survey preprint]({pre['url'].strip()})** ({status_text})." if status_text else f"**[Survey preprint]({pre['url'].strip()})** is available."
     else:
         status_md = f"**{status_text}.**"

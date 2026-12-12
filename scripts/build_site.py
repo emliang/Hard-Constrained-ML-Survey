@@ -473,14 +473,12 @@ def build_home(data: dict) -> str:
             f'<span class="toc-part-total">{gc[slug]} papers</span></div>{tree}</div>'
         )
 
-    preprint_url = (pre.get("url") or "").strip()
+    preprint_url = (pre.get("pdf_url") or pre.get("url") or "").strip()
     preprint_status = pre.get("status", "Survey preprint available soon")
     if preprint_url:
-        preprint_byline = f'<a href="{esc(preprint_url)}" target="_blank" rel="noopener noreferrer">{esc(preprint_status)} ↗</a>'
-        preprint_link_html = f'<a href="{esc(preprint_url)}" target="_blank" rel="noopener noreferrer">Preprint ↗</a>'
+        preprint_byline = f'<a class="nowrap" href="{esc(preprint_url)}" target="_blank" rel="noopener noreferrer">{esc(preprint_status)} ↗</a>'
     else:
         preprint_byline = esc(preprint_status)
-        preprint_link_html = ""
 
     paper_bib = (pre.get("paper_bibtex") or "").strip()
     if paper_bib:
@@ -505,7 +503,6 @@ def build_home(data: dict) -> str:
         </p>
         <div class="front-links">
           <a href="papers/">Browse {s['unique_papers']} papers →</a>
-          {preprint_link_html}
           <a href="guide/">Reading guide</a>
           <a href="formulas/">Formulas</a>
           <a href="blogs/">Blogs</a>
@@ -937,6 +934,13 @@ def _render_formula_rows(
 def build_formulas(data: dict) -> str:
     last_updated = data["stats"]["last_updated"]
     site_prefix = "../"
+    pre = data.get("meta", {}).get("preprint", {})
+    appendices = "survey appendices"
+    if pre.get("pdf_url"):
+        pdf = site_prefix + pre["pdf_url"]
+        if pre.get("appendix_page"):
+            pdf += f"#page={pre['appendix_page']}"
+        appendices = f'<a href="{esc(pdf)}" target="_blank" rel="noopener noreferrer">survey appendices (PDF) ↗</a>'
     section_names: dict[str, str] = {}
     nodes = [node for group in data["taxonomy"] for node in group["sections"]]
     while nodes:
@@ -2435,7 +2439,7 @@ def build_formulas(data: dict) -> str:
       <div class="formula-content">
         <header class="formula-page-head" id="find-a-method">
           <h1>Core Mechanism Formulas</h1>
-          <p class="formula-provenance small muted">Equations and worked examples are adapted from the cited papers and the survey appendices.</p>
+          <p class="formula-provenance small muted">Equations and worked examples are adapted from the cited papers and the {appendices}.</p>
         </header>
 
       <section class="formula-view" id="feasibility-layers" tabindex="-1" aria-label="Prediction">
