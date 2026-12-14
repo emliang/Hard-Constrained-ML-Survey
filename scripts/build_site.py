@@ -7,9 +7,11 @@ import ast
 import hashlib
 import html
 import json
+import math
 import pathlib
 import re
 import shutil
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from urllib.parse import urlencode
 
@@ -425,38 +427,56 @@ def render_toc_tree(nodes: list[dict], sec_counts: dict[str, int], site_prefix: 
     return '<ul class="toc-tree" role="list">' + "\n".join(items) + "</ul>"
 
 
-def render_year_nav_svg(papers: list[dict]) -> str:
-    """Build a compact clickable year-distribution navigation strip for all unique indexed papers."""
-    years = sorted({p["year"] for p in papers})
-    counts = [sum(1 for p in papers if p["year"] == y) for y in years]
-    max_c = max(counts) or 1
+def render_year_chart(papers: list[dict]) -> str:
+    """Count the same unique papers as the group and year filters in the index."""
+    annual = defaultdict(Counter)
+    outside = 0
+    for paper in papers:
+        counts = annual[paper["year"]]
+        counts["total"] += 1
+        counts.update(paper["groups"])
+        if not {"prediction", "generation"}.intersection(paper["groups"]):
+            outside += 1
 
-    w, h = 860, 112
-    pl, pr, pt, pb = 22, 22, 22, 26
-    cw = w - pl - pr
-    ch = h - pt - pb
-    slot = cw / max(1, len(years))
-    bar_w = min(44.0, slot * 0.56)
+    peak = max(max(row["prediction"], row["generation"]) for row in annual.values())
+    tick = 5 * max(1, math.ceil(peak / 20))  # Four equal intervals on a shared scale.
+    ticks = "".join(f"<span>{i * tick}</span>" for i in range(4, -1, -1))
 
-    cols = []
-    for i, (y, c) in enumerate(zip(years, counts)):
-        cx = pl + slot * (i + 0.5)
-        bh = max(3.0, ch * (c / max_c))
-        bx = cx - bar_w / 2
-        by = pt + ch - bh
-        cols.append(
-            f'<a class="year-col" href="papers/?year={y}">'
-            f'<title>{y}: {c} curated papers</title>'
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="1.5"/>'
-            f'<text x="{cx:.1f}" y="{by - 6:.1f}" text-anchor="middle" fill="#61615c" font-size="10.5" font-family="ui-monospace,monospace">{c}</text>'
-            f'<text x="{cx:.1f}" y="{h - 6}" text-anchor="middle" fill="#61615c" font-size="11" font-family="ui-monospace,monospace">{y}</text>'
-            f'</a>'
+    def bar(year: int, group: str, count: int) -> str:
+        share = count / (4 * tick)
+        attrs = f'class="year-bar {group}" style="--share:{share:.5f}"'
+        if not count:
+            return f'<span {attrs}>0</span>'
+        query = urlencode({"group": group, "year": year})
+        label = f'{year}: {count} {group} {"paper" if count == 1 else "papers"}'
+        return f'<a {attrs} href="papers/?{esc(query)}" aria-label="{label}">{count}</a>'
+
+    columns = []
+    for year, counts in sorted(annual.items()):
+        total = counts["total"]
+        columns.append(
+            '<div class="year-col">'
+            f'{bar(year, "prediction", counts["prediction"])}'
+            f'{bar(year, "generation", counts["generation"])}'
+            f'<a class="year-total" href="papers/?year={year}" aria-label="{year}: all {total} papers">'
+            f'<span>{year}</span><strong>{total}</strong></a></div>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Curated index papers by year from {years[0]} to {years[-1]}">
-  <line x1="{pl}" y1="{pt + ch:.1f}" x2="{w - pr}" y2="{pt + ch:.1f}" stroke="#e3e1da" stroke-width="1"/>
-  {''.join(cols)}
-</svg>"""
+    return f"""
+      <figure class="year-trend" aria-labelledby="year-heading">
+        <h3 id="year-heading">Indexed papers by year</h3>
+        <div class="year-labels" aria-hidden="true">
+          <span>Year</span><span class="prediction">Prediction</span><span class="generation">Generation</span><span>Total</span>
+        </div>
+        <div class="year-plot">
+          <div class="year-axis" aria-hidden="true">{ticks}</div>
+          {"".join(columns)}
+        </div>
+        <figcaption>
+          The index focuses on methods and omits many applied studies, especially in prediction;
+          totals include {outside} additional survey and application papers.
+        </figcaption>
+      </figure>"""
 
 
 def build_home(data: dict) -> str:
@@ -579,12 +599,7 @@ def build_home(data: dict) -> str:
         <a href="guide/applications/">{esc(groups["applications"]["title"])} <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="section-header toc-timeline-title">
-        <h3>Papers by year</h3>
-      </div>
-      <div class="trend-wrap">
-        {render_year_nav_svg(data['papers'])}
-      </div>
+      {render_year_chart(data["papers"])}
     </section>
 
     <section class="section">

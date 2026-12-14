@@ -210,25 +210,122 @@ p { margin: 0 0 1rem; }
   font-variant-numeric: tabular-nums;
 }
 
-/* Compact clickable year navigation strip */
-.trend-wrap {
-  margin-bottom: 24px;
-  padding: 12px 0 8px;
-  border-top: 1px solid var(--rule);
+/* One set of linked counts: paired columns on desktop, horizontal bars on phones. */
+.year-trend {
+  --plot-height: 10.5rem;
+  --total-height: 2.25rem;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: 22px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.year-labels { display: contents; }
+.year-trend h3 { color: var(--ink); font-size: 1.2rem; }
+.year-trend figcaption { grid-column: 1 / -1; }
+.year-trend .prediction { --series: #19695d; }
+.year-trend .generation { --series: #2b629f; }
+.year-labels span { font-size: 0.875rem; font-weight: 500; }
+.year-labels span:first-child { display: none; }
+.year-labels span:last-child {
+  grid-area: 2 / 1;
+  align-self: end;
+  line-height: var(--total-height);
+}
+.year-labels span:not(:last-child)::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--series);
+  margin-right: 7px;
+}
+.year-plot {
+  grid-area: 2 / 1 / 3 / -1;
+  display: flex;
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 3.75rem;
   border-bottom: 1px solid var(--rule);
-  background: #ffffff;
 }
-.trend-wrap svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.year-axis {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--plot-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8rem;
+  pointer-events: none;
 }
-.year-col rect {
-  fill: #cfd6d3;
-  transition: fill 0.14s ease;
+.year-axis span {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  height: 0;
+  line-height: 0;
+  text-align: right;
 }
-.year-col:hover rect { fill: #1f5c57; }
-.year-col:hover text { fill: #151515; font-weight: 600; }
+.year-axis span::after { content: ""; border-top: 1px solid var(--rule); }
+.year-col {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: var(--plot-height) auto;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.year-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  justify-self: end;
+  width: min(100%, 1.75rem);
+  color: var(--series);
+  font-weight: 600;
+}
+.year-bar.generation { justify-self: start; }
+.year-bar::after {
+  content: "";
+  flex: none;
+  width: 80%;
+  height: calc(100% * var(--share));
+  background: currentColor;
+}
+.year-total { grid-column: 1 / -1; color: var(--body); line-height: var(--total-height); }
+.year-total strong { display: block; border-top: 1px solid var(--rule); font-weight: 600; }
+.year-col a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; }
+@media (max-width: 700px) {
+  .year-trend { display: block; }
+  .year-axis { display: none; }
+  .year-plot { display: block; margin-top: 0; padding: 0; }
+  .year-labels, .year-col {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr 1fr 2.75rem;
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: 0.6rem;
+    line-height: 2.5rem;
+  }
+  .year-labels { margin-top: 0.5rem; }
+  .year-labels span:first-child { display: block; }
+  .year-labels span:last-child { grid-area: auto; align-self: center; text-align: right; }
+  .year-labels span:not(:last-child)::before { display: none; }
+  .year-labels span { color: var(--series, var(--muted)); }
+  .year-col { position: relative; border-top: 1px solid var(--rule); }
+  .year-bar { width: 100%; flex-direction: row-reverse; justify-content: space-between; }
+  .year-bar.prediction { grid-column: 2; }
+  .year-bar::after { width: calc((100% - 2rem) * var(--share)); height: 0.65rem; }
+  .year-total { grid-column: 4; line-height: inherit; text-align: right; }
+  .year-total span { position: absolute; inset: 0 auto 0 0; width: 3.25rem; text-align: left; }
+  .year-total strong { border: none; }
+  .year-total:focus-visible span { text-decoration: underline; }
+}
 
 @media (max-width: 860px) {
   .frontispiece { grid-template-columns: 1fr; padding: 34px 0 28px; }
@@ -331,7 +428,6 @@ figcaption strong { color: var(--ink); font-weight: 600; }
   font-size: 0.95rem;
   font-weight: 500;
 }
-.toc-timeline-title { margin-top: 30px; }
 
 .toc-part-head {
   display: flex;
