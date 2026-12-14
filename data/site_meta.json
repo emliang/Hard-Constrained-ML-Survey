@@ -15,7 +15,7 @@
     "status": "Survey preprint (PDF)",
     "url": "",
     "pdf_url": "assets/preprint.pdf",
-    "appendix_page": 67,
+    "appendix_page": 68,
     "arxiv_id": "",
     "paper_bibtex": "@misc{liang2026machinelearninghardconstraints,\n  title = {Machine Learning with Hard Constraints: From Prediction to Generation},\n  author = {Liang, Enming and Chen, Minghua},\n  year = {2026},\n  note = {Survey preprint},\n  url = {https://emliang.github.io/Hard-Constrained-ML-Survey/}\n}"
   },

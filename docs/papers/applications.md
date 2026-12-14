@@ -100,8 +100,8 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | SE(3) protein diffusion | [SE(3) diffusion model with application to protein backbone generation](https://arxiv.org/pdf/2302.02277) | arXiv | 2023 |
-| 2 | Riemannian flow matching for materials | [FlowMM: Generating materials with Riemannian flow matching](https://arxiv.org/pdf/2406.04713) | arXiv | 2024 |
+| 1 | SE(3) protein diffusion | [SE(3) diffusion model with application to protein backbone generation](https://proceedings.mlr.press/v202/yim23a.html) | ICML | 2023 |
+| 2 | Riemannian flow matching for materials | [FlowMM: Generating materials with Riemannian flow matching](https://proceedings.mlr.press/v235/miller24a.html) | ICML | 2024 |
 | 3 | inorganic material generation | [A generative model for inorganic materials design](https://doi.org/10.1038/s41586-025-08628-5) | Nature | 2025 |
 | 4 | defect-structure relaxation | [Constrained Diffusion for Accelerated Structure Relaxation of Inorganic Solids with Point Defects](https://openreview.net/forum?id=L3LYjJJoL5) | NeurIPS AI4Mat Workshop | 2025 |
 | 5 | Neural SHAKE manifold projection | [Neural SHAKE: Geometric Constraints in Neural Differential Equations](https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-025-01053-w) | Journal of Cheminformatics | 2025 |
