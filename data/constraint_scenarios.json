@@ -6,12 +6,17 @@
       {
         "id": "chen2024physics",
         "section": "2.2.1",
-        "note": "KKT-hPINN orthogonally projects the prediction onto the affine equality set; its closed form assumes a full-row-rank constraint matrix."
+        "note": "KKT-hPINN projects the full prediction onto the nearest point satisfying the affine equalities. Its closed form requires full row rank in the output variables."
+      },
+      {
+        "id": "pan2018deepopf",
+        "section": "2.2.2",
+        "note": "DeepOPF balances generation at the slack bus and solves for voltage angles. With an invertible reduced network matrix, this enforces DC power balance but not all operating limits."
       },
       {
         "id": "donti2021dc3",
         "section": "2.2.2",
-        "note": "DC3 solves for dependent output coordinates. A nonsingular dependent block gives exact affine equality completion; finite inequality correction is not an inequality certificate."
+        "note": "DC3 predicts free variables and solves for the rest. An invertible dependent block gives exact affine completion; finite correction steps can still leave inequality violations."
       },
       {
         "id": "li2025deep",
@@ -46,6 +51,16 @@
         "note": "GLinSAT keeps box bounds by construction in the lifted variables and solves the linear equations of the feasible lifted system to a numerical tolerance."
       },
       {
+        "id": "pan2020deepopf",
+        "section": "2.4.2",
+        "note": "Security-constrained DeepOPF repairs an infeasible dispatch with a minimum L1-distance linear program. The repaired dispatch meets the encoded limits if the solve succeeds to tolerance."
+      },
+      {
+        "id": "liu2024mirror",
+        "section": "3.3.3",
+        "note": "Mirror Diffusion evolves unconstrained coordinates. On the simplex, the inverse entropy mirror map gives positive components summing to one for finite inputs; boundary points are limits."
+      },
+      {
         "id": "ma2026polyflow",
         "section": "3.3.3",
         "note": "PolyFlow uses a discrete update within a convex polytope. From a feasible start, with a valid constraint embedding and update, each returned step stays feasible."
@@ -57,6 +72,11 @@
     "id": "cones-ellipsoids",
     "label": "Convex quadratic, cones and LMIs",
     "papers": [
+      {
+        "id": "agrawal2019differentiable",
+        "section": "2.2.3",
+        "note": "CVXPYlayers converts a disciplined parametrized program to cone form. A successful solve of a feasible problem enforces the encoded constraints to numerical tolerance."
+      },
       {
         "id": "tordesillas2023rayen",
         "section": "2.2.1",
@@ -106,6 +126,11 @@
         "note": "Projected diffusion keeps corrected sampling states feasible when each projection onto the nonempty closed set succeeds; it does not constrain the raw proposals or guarantee their conditional law."
       },
       {
+        "id": "lou2023reflected",
+        "section": "3.3.2.1",
+        "note": "Reflected Diffusion starts inside the domain and reflects at the boundary. With well-defined normal reflection, the continuous path stays in the domain; a numerical step must handle boundary crossings."
+      },
+      {
         "id": "li2026gauge",
         "section": "3.3.3",
         "note": "Gauge Flow Matching decodes ball coordinates into a compact convex set. Decoded samples are feasible given a suitable interior anchor and a valid gauge map."
@@ -120,6 +145,11 @@
         "id": "liang2024bis",
         "section": "2.4.3",
         "note": "Bisection Projection returns a checked feasible prediction without assuming convexity, given a feasible interior point and reliable membership tests along the segment."
+      },
+      {
+        "id": "liang2024hp",
+        "section": "2.4.3",
+        "note": "Homeomorphic Projection bisects in learned coordinates rather than on a straight line in output space. A feasible anchor and reliable checks after decoding give a feasible point, not necessarily the nearest one."
       },
       {
         "id": "chung2026shardnet",
@@ -144,6 +174,12 @@
     "label": "Manifold constraints",
     "papers": [
       {
+        "id": "liu2025atacom",
+        "section": "4.1.2",
+        "role": "prediction",
+        "note": "ATACOM maps policy actions to tangent motion on a regular constraint manifold and corrects drift. Tangency under the modeled dynamics does not guarantee that each discrete step stays on the manifold."
+      },
+      {
         "id": "de2022riemannian",
         "section": "3.3.2.2",
         "note": "Geodesic random walks keep numerical states on the manifold from a manifold-valued start with valid exponential-map steps; the diffusion law is still discretized."
@@ -165,6 +201,11 @@
     "id": "discrete-combinatorial",
     "label": "Discrete, combinatorial and logical",
     "papers": [
+      {
+        "id": "giunchiglia2021multi",
+        "section": "2.2.1",
+        "note": "CCN adjusts label scores using stratified logical rules. Selecting scores above 0.5 satisfies the rules if no negated label scores exactly 0.5."
+      },
       {
         "id": "ahmed2022semantic",
         "section": "2.3.2",
@@ -210,6 +251,12 @@
     "label": "Governing equations and PDEs",
     "group": "requirement",
     "papers": [
+      {
+        "id": "sukumar2022exact",
+        "section": "4.2.1",
+        "role": "prediction",
+        "note": "A distance function makes the learned correction vanish on the boundary. Adding it to a function with the prescribed Dirichlet values enforces those values, not the PDE in the interior."
+      },
       {
         "id": "richterpowell2022neuralconservation",
         "section": "4.2.1",
