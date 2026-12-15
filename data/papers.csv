@@ -9,10 +9,12 @@ Related Surveys,RL for combinatorial optimization,Reinforcement learning for com
 Related Surveys,PIML problems / methods / applications,"Physics-informed machine learning: A survey on problems, methods and applications",arXiv,2022,https://arxiv.org/pdf/2211.08064
 Related Surveys,amortized continuous optimization,Tutorial on amortized optimization,arXiv,2022,https://arxiv.org/abs/2202.00665
 Related Surveys,informed ML prior-knowledge taxonomy,Informed Machine Learning: A Taxonomy and Survey of Integrating Prior Knowledge into Learning Systems,IEEE TKDE,2023,https://doi.org/10.1109/TKDE.2021.3079836
+Related Surveys,"safe reinforcement learning, action replacement, masking, projection","Provably Safe Reinforcement Learning: Conceptual Analysis, Survey, and Benchmarking",TMLR,2023,https://openreview.net/forum?id=mcN0ezbnz0
 Related Surveys,controllable text generation survey,Controllable text generation for large language models: A survey,arXiv,2024,https://arxiv.org/pdf/2408.12599
 Related Surveys,decision-focused learning survey,"Decision-focused learning: Foundations, state of the art, benchmark and future opportunities",JAIR,2024,https://doi.org/10.1613/jair.1.15320
 Related Surveys,physics-informed computer vision,Physics-informed computer vision: A review and perspectives,ACM CSUR,2024,https://dl.acm.org/doi/10.1145/3689037
 Related Surveys,PINN techniques and trends,"Understanding physics-informed neural networks: techniques, applications, trends, and challenges",AI,2024,https://doi.org/10.3390/ai5030074
+Related Surveys,"safe reinforcement learning, constraint formulations",A Survey of Constraint Formulations in Safe Reinforcement Learning,IJCAI,2024,https://www.ijcai.org/proceedings/2024/913
 Related Surveys,requirements-driven verification vs a priori design,A Posteriori Verification or a Priori Design? Navigating Requirements-Driven Deep Learning,ECAI,2025,https://doi.org/10.3233/FAIA250782
 Related Surveys,contextual optimization survey,A survey of contextual optimization methods for decision-making under uncertainty,EJOR,2025,https://doi.org/10.1016/j.ejor.2024.03.020
 Related Surveys,conditional diffusion sampling survey,Conditional Sampling within Generative Diffusion Models,Phil. Trans. R. Soc. A,2025,https://doi.org/10.1098/rsta.2024.0329
@@ -63,6 +65,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.1.3 Verification-Guided Training,hybrid-zonotope safe training,Provably-safe neural network training using hybrid zonotope reachability analysis,CDC,2025,https://doi.org/10.1109/CDC57313.2025.11312423
 4.1.3 Verification-Guided Training,localized safety certificate repair,Ensuring Deployment-Time Safety of Neural Network Controlled Systems via Localized Certificate Repair,NeurIPS,2026,https://arxiv.org/abs/2611.33813
 4.1.3 Verification-Guided Training,enumeration-guided Hamilton-Jacobi certificates,Enumeration-Guided Training of Neural Hamilton-Jacobi Safety Certificates,arXiv,2026,https://arxiv.org/abs/2610.27870
+4.2.1 Explicit Feasibility Layers,"safe reinforcement learning, safety layer, affine action constraints",Safe Exploration in Continuous Action Spaces,arXiv,2018,https://arxiv.org/abs/1801.08757
 4.2.1 Explicit Feasibility Layers,safe predictor mixture,Safe predictors for enforcing input-output specifications,arXiv,2020,https://arxiv.org/abs/2001.11062
 4.2.1 Explicit Feasibility Layers,hierarchical label consistency,Multi-Label Classification Neural Networks with Hard Logical Constraints,JAIR,2021,https://doi.org/10.1613/jair.1.12850
 4.2.1 Explicit Feasibility Layers,CCN+ ordered resolution for propositional label rules,CCN+: A neuro-symbolic framework for deep learning with requirements,Int. J. Approx. Reason.,2024,https://doi.org/10.1016/j.ijar.2024.109124
@@ -71,6 +74,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.1 Explicit Feasibility Layers,convex ray-and-scale feasibility layer,A new computationally simple approach for implementing neural networks with output hard constraints,Doklady Mathematics,2023,https://doi.org/10.1134/S1064562423701077
 4.2.1 Explicit Feasibility Layers,renormalizing constraint layer,Hard-constrained deep learning for climate downscaling,JMLR,2023,https://jmlr.org/papers/v24/23-0158.html
 4.2.1 Explicit Feasibility Layers,LOOP-LC 2.0 generalized gauge map,"Toward Rapid, Optimal, and Feasible Power Dispatch through Generalized Neural Mapping",arXiv,2023,https://arxiv.org/pdf/2311.04838
+4.2.1 Explicit Feasibility Layers,"action constraints, radial squashing, actor-critic methods",Benchmarking Actor-Critic Deep Reinforcement Learning Algorithms for Robotics Control With Action Constraints,IEEE RA-L,2023,https://doi.org/10.1109/LRA.2023.3284378
 4.2.1 Explicit Feasibility Layers,power-balance and reserve repair layers,End-to-end feasible optimization proxies for large-scale economic dispatch,IEEE TPS,2024,https://doi.org/10.1109/TPWRS.2023.3317352
 4.2.1 Explicit Feasibility Layers,Hard affine enforcement layer,HardNet: Hard-constrained neural networks with universal approximation guarantees,arXiv,2024,https://arxiv.org/pdf/2410.10807
 4.2.1 Explicit Feasibility Layers,compiled linear-constraint correction,How Realistic Is Your Synthetic Data? Constraining Deep Generative Models for Tabular Data,ICLR,2024,https://proceedings.iclr.cc/paper_files/paper/2024/file/887932131fddf943e8fe3310b62c0147-Paper-Conference.pdf
@@ -94,6 +98,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.2 Equality Completion Layers,equality-embedded dual OPF,Self-supervised equality embedded deep Lagrange dual for approximate constrained optimization,arXiv,2023,https://arxiv.org/pdf/2306.06674
 4.2.2 Equality Completion Layers,equality-embedded AL OPF,Equality-embedded Augmented Lagrangian Neural Network for DC Optimal Power Flow,IET RPG,2024,https://doi.org/10.1049/rpg2.13048
 4.2.3 Optimization-Based Layers,differentiable QP layer,OptNet: Differentiable optimization as a layer in neural networks,ICML,2017,https://proceedings.mlr.press/v70/amos17a.html
+4.2.3 Optimization-Based Layers,"OptLayer, quadratic programming, action projection",OptLayer - Practical Constrained Optimization for Deep Reinforcement Learning in the Real World,ICRA,2018,https://doi.org/10.1109/ICRA.2018.8460547
 4.2.3 Optimization-Based Layers,declarative optimization layer,Deep Declarative Networks: A New Hope,arXiv,2019,https://arxiv.org/abs/1909.04866
 4.2.3 Optimization-Based Layers,differentiable convex layers,Differentiable convex optimization layers,NeurIPS,2019,https://proceedings.neurips.cc/paper/2019/hash/9ce3c52fc54362e22053399d3181c638-Abstract.html
 4.2.3 Optimization-Based Layers,differentiable SAT-relaxation layer,SATNet: Bridging deep learning and logical reasoning using a differentiable satisfiability solver,ICML,2019,https://proceedings.mlr.press/v97/wang19e.html
@@ -139,6 +144,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.3 Optimization-Based Layers,ShardNet branch selection and QP projection,"ShardNet: Training Neural Controllers with Hard, Non-Convex Constraints",arXiv,2026,https://arxiv.org/abs/2606.30935
 4.2.3 Optimization-Based Layers,SnareNet repair layer,SnareNet: Flexible Repair Layers for Neural Networks with Hard Constraints,arXiv,2026,https://arxiv.org/pdf/2602.09317
 4.2.3 Optimization-Based Layers,unrolled constrained optimization,Unrolled Neural Networks for Constrained Optimization,arXiv,2026,https://arxiv.org/pdf/2601.17274
+4.2.3 Optimization-Based Layers,policy gradients through an action projection,Safe Reinforcement Learning using Action Projection: Safeguard the Policy or the Environment?,TMLR,2026,https://openreview.net/forum?id=DDrGSEYxGU
 4.3.1 Feasible Combinations,activation-space parameterization,Homogeneous linear inequality constraints for neural network activations,CVPRW,2020,https://openaccess.thecvf.com/content_CVPRW_2020/html/w45/Frerix_Homogeneous_Linear_Inequality_Constraints_for_Neural_Network_Activations_CVPRW_2020_paper.html
 4.3.1 Feasible Combinations,sample-specific barycentric-coordinate parameterization,Sample-Specific Output Constraints for Neural Networks,arXiv,2020,https://arxiv.org/abs/2003.10258
 4.3.1 Feasible Combinations,Vertex Network,Safe reinforcement learning of control-affine systems with vertex networks,L4DC,2021,https://proceedings.mlr.press/v144/zheng21a.html
@@ -152,6 +158,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.3.3 Global Feasible-Set Maps,gauge map from virtual action to safe action,Computationally efficient safe reinforcement learning for power systems,ACC,2022,https://doi.org/10.23919/ACC53348.2022.9867652
 4.3.3 Global Feasible-Set Maps,Gauge NN / interior-point gauge map,Safe and efficient model predictive control using neural networks: An interior point approach,CDC,2022,https://ieeexplore.ieee.org/document/9992871
 4.3.3 Global Feasible-Set Maps,gauge map from unit ball,Learning to solve optimization problems with hard linear constraints,IEEE Access,2023,https://doi.org/10.1109/ACCESS.2023.3285199
+4.3.3 Global Feasible-Set Maps,"continuous action masking, zonotopes, radial mapping",Excluding the Irrelevant: Focusing Reinforcement Learning through Continuous Action Masking,NeurIPS,2024,https://proceedings.neurips.cc/paper_files/paper/2024/hash/acf4a08f67724e9d2de34099f57a9c25-Abstract-Conference.html
 4.3.3 Global Feasible-Set Maps,HoP polar homeomorphism,HoP: Homeomorphic Polar Learning for Hard Constrained Optimization,arXiv,2025,https://arxiv.org/pdf/2502.00304
 4.3.3 Global Feasible-Set Maps,expressivity under hard-constraint enforcement,When Does Constraint Enforcement Preserve Expressivity?,arXiv,2026,https://arxiv.org/abs/2612.03017
 4.4.1 Warm-Start Methods,AC-OPF warm start,Learning warm-start points for AC optimal power flow,MLSP,2019,https://doi.org/10.1109/MLSP.2019.8918690
@@ -164,15 +171,18 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.4.1 Warm-Start Methods,GNN active-set solver warm-starting,Warm-starting Active-set Solvers Using Graph Neural Networks,L4DC,2026,https://proceedings.mlr.press/v331/schmidtobreick26a.html
 4.4.2 Projection-Based Correction,RL-CBF action filtering,End-to-end safe reinforcement learning through barrier functions for safety-critical continuous control tasks,AAAI,2019,https://ojs.aaai.org/index.php/AAAI/article/view/4213
 4.4.2 Projection-Based Correction,equality reconstruction and LP recovery,DeepOPF: A deep neural network approach for security-constrained DC optimal power flow,IEEE TPS,2021,https://doi.org/10.1109/TPWRS.2020.3026379
+4.4.2 Projection-Based Correction,"action projection, policy gradient, safety filters",Safe Reinforcement Learning using Action Projection: Safeguard the Policy or the Environment?,TMLR,2026,https://openreview.net/forum?id=DDrGSEYxGU
 4.4.3 Projection-Analogous Correction,gradient-based constrained output inference,Gradient-Based Inference for Networks with Output Constraints,AAAI,2019,https://arxiv.org/abs/1707.08608
 4.4.3 Projection-Analogous Correction,Wasserstein-based projection,Wasserstein-Based Projections with Applications to Inverse Problems,SIAM J. Math. Data Sci.,2022,https://doi.org/10.1137/20M1376790
 4.4.3 Projection-Analogous Correction,homeomorphic projection,Low complexity homeomorphic projection to ensure neural-network Solution feasibility for optimization over (non-) convex set,ICML,2023,https://proceedings.mlr.press/v202/liang23a.html
 4.4.3 Projection-Analogous Correction,INN-based homeomorphic projection,Homeomorphic projection to ensure neural-network solution feasibility for constrained optimization,JMLR,2024,https://jmlr.org/papers/v25/23-1577.html
 4.4.3 Projection-Analogous Correction,bisection projection,Efficient Bisection Projection to Ensure Neural-Network Solution Feasibility for Optimization over General Set,ICML,2025,https://openreview.net/forum?id=HWN9CAfcav
 4.4.3 Projection-Analogous Correction,control bisection with fresh power-flow scenarios,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
+4.4.3 Projection-Analogous Correction,"ISSA, safety index, black-box dynamics",Implicit Safe Set Algorithm for Provably Safe Reinforcement Learning,JAIR,2025,https://jair.org/index.php/jair/article/view/17286
 4.5 Hybrid Pipelines,DC3 completion-correction,DC3: A learning method for optimization with hard constraints,ICLR,2021,https://openreview.net/forum?id=V1ZHVxJ6dSS
 4.5 Hybrid Pipelines,equality reconstruction and LP recovery,DeepOPF: A deep neural network approach for security-constrained DC optimal power flow,IEEE TPS,2021,https://doi.org/10.1109/TPWRS.2020.3026379
 4.5 Hybrid Pipelines,inactive-constraint filtering for AC-OPF,Hybrid learning aided inactive constraints filtering algorithm to enhance AC OPF solution time,IEEE TIA,2021,https://doi.org/10.1109/TIA.2021.3053516
+4.5 Hybrid Pipelines,"NFWPO, action projection, Frank-Wolfe policy optimization",Escaping from Zero Gradient: Revisiting Action-Constrained Reinforcement Learning via Frank-Wolfe Policy Optimization,UAI,2021,https://proceedings.mlr.press/v161/lin21b.html
 4.5 Hybrid Pipelines,convex NN DC-OPF with generalization bounds,A convex neural network solver for DCOPF with generalization guarantees,IEEE TCNS,2022,https://doi.org/10.1109/TCNS.2021.3124283
 4.5 Hybrid Pipelines,Lagrangian dual learning for scheduling,Fast Approximations for Job Shop Scheduling: A Lagrangian Dual Deep Learning Method,AAAI,2022,https://ojs.aaai.org/index.php/AAAI/article/download/20685/20444
 4.5 Hybrid Pipelines,optimal active-set prediction and solve,Learning for constrained optimization: Identifying optimal active constraint sets,INFORMS JOC,2022,https://pubsonline.informs.org/doi/10.1287/ijoc.2020.1037
@@ -193,11 +203,15 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 5.1 Direct Generation,Background · one-step consistency map,Consistency Models,ICML,2023,https://proceedings.mlr.press/v202/song23a.html
 5.1 Direct Generation,FlowPG feasible-action normalizing flows,FlowPG: Action-Constrained Policy Gradient with Normalizing Flows,NeurIPS,2023,https://openreview.net/forum?id=p1gzxzJ4Y5
 5.1 Direct Generation,multi-valued nonconvex solution generation,Generative Learning for Solving Non-Convex Problem with Multi-Valued Input-Solution Mapping,ICLR,2024,https://openreview.net/forum?id=8mMqlab1pn
+5.1 Direct Generation,distributional masking of continuous actions,Excluding the Irrelevant: Focusing Reinforcement Learning through Continuous Action Masking,NeurIPS,2024,https://proceedings.neurips.cc/paper_files/paper/2024/hash/acf4a08f67724e9d2de34099f57a9c25-Abstract-Conference.html
 5.1 Direct Generation,Background · mean-flow one-step generator,Mean Flows for One-step Generative Modeling,NeurIPS,2025,https://openreview.net/forum?id=uWj4s7rMnR
 5.1 Direct Generation,Background · shortcut one-step diffusion,One Step Diffusion via Shortcut Models,ICLR,2025,https://openreview.net/forum?id=OlzB6LnXcS
+5.1 Direct Generation,"ARAM, rejection sampling for convex or nonconvex action sets",Efficient Action-Constrained Reinforcement Learning via Acceptance-Rejection Method and Augmented MDPs,ICLR,2025,https://proceedings.iclr.cc/paper_files/paper/2025/hash/34b70ece5f8d273fd670a17e2248d034-Abstract-Conference.html
+5.1 Direct Generation,"CV-Flows, normalizing flows, action constraints",Leveraging Constraint Violation Signals for Action Constrained Reinforcement Learning,AAAI,2025,https://doi.org/10.1609/aaai.v39i15.33714
 5.1 Direct Generation,physics-informed diffusion distillation,Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation,ICML,2026,https://proceedings.mlr.press/v306/zhang26gl.html
 5.1 Direct Generation,PMosFM one-step feasible-coordinate transport,PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation,arXiv,2026,https://arxiv.org/abs/2609.40287
 5.1 Direct Generation,physics-informed generator distillation,Ultra Fast PDE Solving via Physics Guided Few-step Diffusion,NeurIPS,2026,https://arxiv.org/abs/2602.03627
+5.1 Direct Generation,"truncated distributions, hit-and-run, stochastic policies",Improving Stochastic Action-Constrained Reinforcement Learning via Truncated Distributions,AAAI,2026,https://doi.org/10.1609/aaai.v40i30.39758
 5.2 Autoregressive Generation,constrained beam search,Guided open vocabulary image captioning with constrained beam search,EMNLP,2017,https://aclanthology.org/D17-1098/
 5.2 Autoregressive Generation,lexically constrained decoding,Fast lexically constrained decoding with dynamic beam allocation for neural machine translation,NAACL,2018,https://aclanthology.org/N18-1119/
 5.2 Autoregressive Generation,Metropolis-Hastings constrained text sampling,CGMH: Constrained Sentence Generation by Metropolis-Hastings Sampling,AAAI,2019,https://arxiv.org/abs/1811.10996
@@ -405,11 +419,16 @@ Proposal Restriction and Correction,safe flow-matching robot policies from binar
 6.1.1 Optimal Power Flow,LUMINA cross-topology OPF benchmark,LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning,arXiv,2026,https://arxiv.org/abs/2605.02133
 6.1.1 Optimal Power Flow,projection-aware differentiable layer,MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF,IEEE PES IM,2026,https://doi.org/10.1109/PESIM67009.2026.11438430
 6.1.2 Trajectory Planning and Control,training-accounted invariant-set projection,Approximating Explicit Model Predictive Control Using Constrained Neural Networks,ACC,2018,https://erl.ucsd.edu/ref/Chen_DeepMPC_ACC18.pdf
+6.1.2 Trajectory Planning and Control,"safe reinforcement learning, shielding, safety games",Safe Reinforcement Learning via Shielding,AAAI,2018,https://doi.org/10.1609/aaai.v32i1.11797
 6.1.2 Trajectory Planning and Control,adaptive CBF-QP safety filter,Adaptive Safety with Control Barrier Functions,ACC,2020,https://arxiv.org/pdf/1910.00555
+6.1.2 Trajectory Planning and Control,"model predictive shielding, backup control, invariant sets",Safe Reinforcement Learning with Nonlinear Dynamics via Model Predictive Shielding,ACC,2021,https://doi.org/10.23919/ACC50511.2021.9483182
+6.1.2 Trajectory Planning and Control,"predictive safety filter, backup trajectory, terminal set",A predictive safety filter for learning-based control of constrained nonlinear dynamical systems,Automatica,2021,https://doi.org/10.1016/j.automatica.2021.109597
 6.1.2 Trajectory Planning and Control,differentiable CBF-QP safety layer,BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control,IEEE T-RO,2023,https://doi.org/10.1109/TRO.2023.3249564
 6.1.2 Trajectory Planning and Control,projected diffusion sampling,Constrained Synthesis with Projected Diffusion Models,NeurIPS,2024,https://openreview.net/forum?id=FsdB3I9Y24
 6.1.2 Trajectory Planning and Control,continuous MAPF projected diffusion,Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models,arXiv,2024,https://arxiv.org/pdf/2412.17993
 6.1.2 Trajectory Planning and Control,SCPO weight-space projection,Constrained Policy Optimization via Sampling-Based Weight-Space Projection,arXiv,2025,https://arxiv.org/abs/2512.13788
+6.1.2 Trajectory Planning and Control,"ATACOM, constraint manifold, tangent space",Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications,IEEE T-RO,2025,https://doi.org/10.1109/TRO.2025.3567477
+6.1.2 Trajectory Planning and Control,"intersample safety, control barrier functions, stochastic policies",Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees,arXiv,2026,https://arxiv.org/abs/2611.21987
 6.2.1 Physics-Informed Learning,analytic conservation completion layer,Enforcing Analytic Constraints in Neural Networks Emulating Physical Systems,arXiv,2019,https://arxiv.org/abs/1909.00912
 6.2.1 Physics-Informed Learning,linear-operator parameterization,Linearly Constrained Neural Networks,arXiv,2020,https://arxiv.org/abs/2002.01600
 6.2.1 Physics-Informed Learning,physics-informed ML overview,Physics-informed machine learning,Nat. Rev. Phys.,2021,https://doi.org/10.1038/s42254-021-00314-5

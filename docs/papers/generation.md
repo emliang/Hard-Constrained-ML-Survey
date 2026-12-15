@@ -30,12 +30,16 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 |---:|---|---|---|---:|
 | 1 | Background · one-step consistency map | [Consistency Models](https://proceedings.mlr.press/v202/song23a.html) | ICML | 2023 |
 | 2 | FlowPG feasible-action normalizing flows | [FlowPG: Action-Constrained Policy Gradient with Normalizing Flows](https://openreview.net/forum?id=p1gzxzJ4Y5) | NeurIPS | 2023 |
-| 3 | multi-valued nonconvex solution generation | [Generative Learning for Solving Non-Convex Problem with Multi-Valued Input-Solution Mapping](https://openreview.net/forum?id=8mMqlab1pn) | ICLR | 2024 |
-| 4 | Background · mean-flow one-step generator | [Mean Flows for One-step Generative Modeling](https://openreview.net/forum?id=uWj4s7rMnR) | NeurIPS | 2025 |
-| 5 | Background · shortcut one-step diffusion | [One Step Diffusion via Shortcut Models](https://openreview.net/forum?id=OlzB6LnXcS) | ICLR | 2025 |
-| 6 | physics-informed diffusion distillation | [Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation](https://proceedings.mlr.press/v306/zhang26gl.html) | ICML | 2026 |
-| 7 | PMosFM one-step feasible-coordinate transport | [PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation](https://arxiv.org/abs/2609.40287) | arXiv | 2026 |
-| 8 | physics-informed generator distillation | [Ultra Fast PDE Solving via Physics Guided Few-step Diffusion](https://arxiv.org/abs/2602.03627) | NeurIPS | 2026 |
+| 3 | distributional masking of continuous actions | [Excluding the Irrelevant: Focusing Reinforcement Learning through Continuous Action Masking](https://proceedings.neurips.cc/paper_files/paper/2024/hash/acf4a08f67724e9d2de34099f57a9c25-Abstract-Conference.html) | NeurIPS | 2024 |
+| 4 | multi-valued nonconvex solution generation | [Generative Learning for Solving Non-Convex Problem with Multi-Valued Input-Solution Mapping](https://openreview.net/forum?id=8mMqlab1pn) | ICLR | 2024 |
+| 5 | ARAM, rejection sampling for convex or nonconvex action sets | [Efficient Action-Constrained Reinforcement Learning via Acceptance-Rejection Method and Augmented MDPs](https://proceedings.iclr.cc/paper_files/paper/2025/hash/34b70ece5f8d273fd670a17e2248d034-Abstract-Conference.html) | ICLR | 2025 |
+| 6 | CV-Flows, normalizing flows, action constraints | [Leveraging Constraint Violation Signals for Action Constrained Reinforcement Learning](https://doi.org/10.1609/aaai.v39i15.33714) | AAAI | 2025 |
+| 7 | Background · mean-flow one-step generator | [Mean Flows for One-step Generative Modeling](https://openreview.net/forum?id=uWj4s7rMnR) | NeurIPS | 2025 |
+| 8 | Background · shortcut one-step diffusion | [One Step Diffusion via Shortcut Models](https://openreview.net/forum?id=OlzB6LnXcS) | ICLR | 2025 |
+| 9 | truncated distributions, hit-and-run, stochastic policies | [Improving Stochastic Action-Constrained Reinforcement Learning via Truncated Distributions](https://doi.org/10.1609/aaai.v40i30.39758) | AAAI | 2026 |
+| 10 | physics-informed diffusion distillation | [Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation](https://proceedings.mlr.press/v306/zhang26gl.html) | ICML | 2026 |
+| 11 | PMosFM one-step feasible-coordinate transport | [PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation](https://arxiv.org/abs/2609.40287) | arXiv | 2026 |
+| 12 | physics-informed generator distillation | [Ultra Fast PDE Solving via Physics Guided Few-step Diffusion](https://arxiv.org/abs/2602.03627) | NeurIPS | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
