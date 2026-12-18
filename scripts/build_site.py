@@ -183,6 +183,7 @@ def page_shell(
     extra_head: str = "",
     extra_scripts: str = "",
 ) -> str:
+    page_title = title if active == "preprint" else f"{title} — Hard-Constrained Machine Learning"
     prefix = "../" * depth
     nav_items = [
         ("home", "Overview", prefix if depth else "./"),
@@ -202,11 +203,11 @@ def page_shell(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)} — Hard-Constrained Machine Learning</title>
+  <title>{esc(page_title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{SITE_URL}{canonical_path}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{esc(title)} — Hard-Constrained Machine Learning">
+  <meta property="og:title" content="{esc(page_title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{SITE_URL}{canonical_path}">
   <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA}">
@@ -479,6 +480,45 @@ def render_year_chart(papers: list[dict]) -> str:
       </figure>"""
 
 
+def build_preprint(data: dict) -> str:
+    meta = data["meta"]
+    paper = meta["preprint"]
+    authors = meta["authors"]
+    year = paper["publication_year"]
+    pdf = paper["pdf_url"]
+    # Keep this page at the site root so the stable PDF is under its URL directory.
+    tags = [
+        ("citation_title", paper["title"]),
+        *(("citation_author", author) for author in authors),
+        ("citation_publication_date", year),
+        ("citation_pdf_url", SITE_URL + pdf),
+    ]
+    head = "".join(f'\n  <meta name="{name}" content="{esc(value)}">' for name, value in tags)
+    body = f"""
+  <main class="wrap" style="max-width: 48rem">
+    <article>
+      <header class="page-head">
+        <h1 style="text-wrap: balance; font-size: clamp(1.65rem, 3.2vw, 2.35rem)">{esc(paper["title"])}</h1>
+        <p class="byline"><strong>{esc(" and ".join(authors))}</strong> · Preprint,&#160;{esc(year)}</p>
+        <div class="front-links">
+          <a href="{esc(pdf)}">Full text (PDF) ↗</a>
+          <a href="./#citation">BibTeX</a>
+          <a href="papers/">Paper index</a>
+        </div>
+      </header>
+      <section class="section">
+        <h2>Abstract</h2>
+        <p class="abstract" style="max-width: none">{esc(paper["abstract"])}</p>
+      </section>
+    </article>
+  </main>"""
+    return page_shell(
+        title=paper["title"], description=paper["abstract"].split(". ")[0] + ".",
+        active="preprint", depth=0, last_updated=data["stats"]["last_updated"],
+        canonical_path="preprint.html", body=body, extra_head=head,
+    )
+
+
 def build_home(data: dict) -> str:
     s = data["stats"]
     meta = data.get("meta", {})
@@ -520,7 +560,7 @@ def build_home(data: dict) -> str:
         <h1>Hard-Constrained Machine Learning</h1>
         <p class="frontispiece-sub">{esc(meta['subtitle'])}</p>
         <p class="byline">
-          <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · {preprint_byline}</span>
+          <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · <a href="preprint.html">Abstract</a> · {preprint_byline}</span>
           <span class="byline-row">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) · <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
         </p>
         <p class="abstract">
@@ -3412,6 +3452,7 @@ def main() -> None:
 
     pages: dict[pathlib.Path, str] = {
         SITE_DIR / "index.html": build_home(data),
+        SITE_DIR / "preprint.html": build_preprint(data),
         SITE_DIR / "formulas" / "index.html": build_formulas(data),
         SITE_DIR / "papers" / "index.html": build_papers(data),
         SITE_DIR / "blogs" / "index.html": build_blogs(last_updated),

@@ -15,6 +15,8 @@
     "status": "Survey preprint (PDF)",
     "url": "",
     "pdf_url": "assets/preprint.pdf",
+    "publication_year": "2026",
+    "abstract": "Machine learning is increasingly used to predict decisions and generate designs that must satisfy physical laws, safety limits, or other hard constraints. Learning from data alone does not guarantee that these requirements will hold, even when predictions are accurate or generated samples appear realistic. This survey examines where to enforce constraints and how that choice affects the decisions and samples ultimately returned. For prediction, it compares training-based methods, structured neural network layers, constraint parameterizations, and post-processing. A prediction that violates a constraint cannot be used directly as a decision, but it can still help a solver find a feasible solution sooner. For direct, autoregressive, diffusion, and flow-based generators, enforcing feasibility can also change which outcomes occur and how often. Correcting every sample may leave a designer with fewer distinct options or make some outcomes more likely than the target distribution prescribes. Comparisons across applications show how to select and combine mechanisms to meet the required guarantees while balancing output quality against computational cost.",
     "appendix_page": 70,
     "arxiv_id": "",
     "paper_bibtex": "@misc{liang2026machinelearninghardconstraints,\n  title = {Machine Learning with Hard Constraints: From Prediction to Generation},\n  author = {Liang, Enming and Chen, Minghua},\n  year = {2026},\n  note = {Survey preprint},\n  url = {https://emliang.github.io/Hard-Constrained-ML-Survey/}\n}"
