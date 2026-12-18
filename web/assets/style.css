@@ -121,6 +121,9 @@ p { margin: 0 0 1rem; }
 }
 
 .frontispiece-sub {
+  display: block;
+  margin-top: 6px;
+  letter-spacing: normal;
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(1.1rem, 1.8vw, 1.24rem);
@@ -144,7 +147,7 @@ p { margin: 0 0 1rem; }
 .abstract {
   font-size: 0.97rem;
   line-height: 1.72;
-  max-width: 56ch;
+  max-width: 74ch;
   color: var(--body);
   margin-bottom: 20px;
 }
@@ -158,6 +161,7 @@ p { margin: 0 0 1rem; }
 }
 
 .canvas-plate {
+  align-self: center;
   min-width: 0;
   padding-top: 6px;
 }

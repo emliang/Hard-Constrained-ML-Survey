@@ -183,7 +183,7 @@ def page_shell(
     extra_head: str = "",
     extra_scripts: str = "",
 ) -> str:
-    page_title = title if active == "preprint" else f"{title} — Hard-Constrained Machine Learning"
+    page_title = title if active == "home" else f"{title} — Hard-Constrained Machine Learning"
     prefix = "../" * depth
     nav_items = [
         ("home", "Overview", prefix if depth else "./"),
@@ -480,7 +480,7 @@ def render_year_chart(papers: list[dict]) -> str:
       </figure>"""
 
 
-def build_preprint(data: dict) -> str:
+def citation_meta(data: dict) -> str:
     meta = data["meta"]
     paper = meta["preprint"]
     authors = meta["authors"]
@@ -493,30 +493,7 @@ def build_preprint(data: dict) -> str:
         ("citation_publication_date", year),
         ("citation_pdf_url", SITE_URL + pdf),
     ]
-    head = "".join(f'\n  <meta name="{name}" content="{esc(value)}">' for name, value in tags)
-    body = f"""
-  <main class="wrap" style="max-width: 48rem">
-    <article>
-      <header class="page-head">
-        <h1 style="text-wrap: balance; font-size: clamp(1.65rem, 3.2vw, 2.35rem)">{esc(paper["title"])}</h1>
-        <p class="byline"><strong>{esc(" and ".join(authors))}</strong> · Preprint,&#160;{esc(year)}</p>
-        <div class="front-links">
-          <a href="{esc(pdf)}">Full text (PDF) ↗</a>
-          <a href="./#citation">BibTeX</a>
-          <a href="papers/">Paper index</a>
-        </div>
-      </header>
-      <section class="section">
-        <h2>Abstract</h2>
-        <p class="abstract" style="max-width: none">{esc(paper["abstract"])}</p>
-      </section>
-    </article>
-  </main>"""
-    return page_shell(
-        title=paper["title"], description=paper["abstract"].split(". ")[0] + ".",
-        active="preprint", depth=0, last_updated=data["stats"]["last_updated"],
-        canonical_path="preprint.html", body=body, extra_head=head,
-    )
+    return "".join(f'\n  <meta name="{name}" content="{esc(value)}">' for name, value in tags)
 
 
 def build_home(data: dict) -> str:
@@ -553,22 +530,23 @@ def build_home(data: dict) -> str:
         cite_lead = f"The citation for {pre['title']} will be added when the preprint is available. To reference this companion index:"
         bibtex = meta.get("repo_bibtex", "").strip()
 
+    title, sep, subtitle = pre["title"].partition(": ")
+    heading = esc(title)
+    if sep:
+        heading += f': <span class="frontispiece-sub">{esc(subtitle)}</span>'
     body = f"""
   <main class="wrap">
     <section class="frontispiece">
       <div class="frontispiece-text">
-        <h1>Hard-Constrained Machine Learning</h1>
-        <p class="frontispiece-sub">{esc(meta['subtitle'])}</p>
+        <h1>{heading}</h1>
         <p class="byline">
-          <span class="byline-row"><strong>Enming Liang</strong> &amp; <strong>Minghua Chen</strong> · <a href="preprint.html">Abstract</a> · {preprint_byline}</span>
+          <span class="byline-row"><strong>{esc(" and ".join(meta["authors"]))}</strong> · {esc(pre["publication_year"])} · {preprint_byline}</span>
           <span class="byline-row">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) · <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
         </p>
-        <p class="abstract">
-          How can a model return a feasible decision or generate valid samples? Compare where methods enforce constraints, what they guarantee about the final output, and how they affect decision quality, sample distributions and computational cost.
-        </p>
+        <p class="abstract" id="abstract">{esc(pre["abstract"])}</p>
         <div class="front-links">
-          <a href="papers/">Browse {s['unique_papers']} papers →</a>
-          <a href="guide/">Reading guide</a>
+          <a href="papers/">Paper index →</a>
+          <a href="guide/">Guide</a>
           <a href="formulas/">Formulas</a>
           <a href="blogs/">Blogs</a>
           <a href="code/">Code</a>
@@ -733,9 +711,10 @@ def build_home(data: dict) -> str:
       }});
     </script>"""
     return page_shell(
-        title="Overview",
+        title=pre["title"],
         description=f"Living survey companion for hard-constrained machine learning: contents, reading guide, and {s['unique_papers']}-paper bibliography.",
         active="home",
+        extra_head=citation_meta(data),
         depth=0,
         last_updated=last_updated,
         canonical_path="",
@@ -3452,7 +3431,7 @@ def main() -> None:
 
     pages: dict[pathlib.Path, str] = {
         SITE_DIR / "index.html": build_home(data),
-        SITE_DIR / "preprint.html": build_preprint(data),
+        SITE_DIR / "preprint.html": redirect_page("./"),
         SITE_DIR / "formulas" / "index.html": build_formulas(data),
         SITE_DIR / "papers" / "index.html": build_papers(data),
         SITE_DIR / "blogs" / "index.html": build_blogs(last_updated),
