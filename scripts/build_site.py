@@ -540,19 +540,19 @@ def build_home(data: dict) -> str:
       <div class="frontispiece-text">
         <h1>{heading}</h1>
         <p class="byline">
-          <span class="byline-row"><strong>{esc(" and ".join(meta["authors"]))}</strong> · {esc(pre["publication_year"])} · {preprint_byline}</span>
-          <span class="byline-row">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) · <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
+          <span class="byline-row"><strong>{esc(" and ".join(meta["authors"]))}</strong> · {esc(pre["publication_year"])}</span>
+          <span class="byline-row paper-stats">{s['unique_papers']} curated papers ({s['min_year']}–{s['max_year']}) <span class="nowrap">Updated <time datetime="{esc(last_updated)}">{esc(last_updated)}</time></span></span>
         </p>
-        <p class="abstract" id="abstract">{esc(pre["abstract"])}</p>
         <div class="front-links">
-          <a href="papers/">Paper index →</a>
-          <a href="guide/">Guide</a>
-          <a href="formulas/">Formulas</a>
-          <a href="blogs/">Blogs</a>
-          <a href="code/">Code</a>
+          {preprint_byline}
           <a href="#citation">Citation</a>
         </div>
       </div>
+
+      <section class="frontispiece-abstract" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="abstract" id="abstract">{esc(pre["abstract"])}</p>
+      </section>
 
       <div class="canvas-plate">
         <div class="canvas-frame">
