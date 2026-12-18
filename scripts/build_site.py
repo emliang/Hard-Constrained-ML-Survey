@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ast
+import base64
 import hashlib
 import html
 import json
@@ -11,6 +12,7 @@ import math
 import pathlib
 import re
 import shutil
+import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from urllib.parse import urlencode
@@ -496,6 +498,33 @@ def citation_meta(data: dict) -> str:
     return "".join(f'\n  <meta name="{name}" content="{esc(value)}">' for name, value in tags)
 
 
+def overview_frames() -> str:
+    """Extract every eighth reflected particle, keeping its identity across steps."""
+    source = WEB_ASSETS_SRC / "benchmark-frames.json"
+    run = json.loads(source.read_text(encoding="utf-8"))["annulus"]["runs"]["reflected"]
+    count = len(run["endpoint"])
+    steps = len(run["n"])
+    data = zlib.decompress(base64.b64decode(run["xy"]))
+    if count != 800 or run["n"] != [count] * 36 or len(data) != steps * count * 2:
+        raise ValueError("Unexpected reflected-flow benchmark frames")
+    # Same delta coding and coordinate scale as benchmark-animations.js.
+    indices = range(0, count, 8)
+    coords = [0] * (count * 2)
+    frames = []
+    for step in range(steps - 1):
+        offset = step * count * 2
+        for j in range(count * 2):
+            coords[j] = (coords[j] + data[offset + j]) % 256
+        frames.append([
+            [round(coords[2 * i + a] * 7.6 / 255 - 3.8, 4) for a in (0, 1)]
+            for i in indices
+        ])
+    frames.append([run["endpoint"][i] for i in indices])
+    target = ASSETS_DST / "overview-flow.json"
+    target.write_text(json.dumps(frames, separators=(",", ":")), encoding="utf-8")
+    return asset_ver(target)
+
+
 def build_home(data: dict) -> str:
     s = data["stats"]
     meta = data.get("meta", {})
@@ -554,21 +583,9 @@ def build_home(data: dict) -> str:
         <p class="abstract" id="abstract">{esc(pre["abstract"])}</p>
       </section>
 
-      <div class="canvas-plate">
-        <div class="canvas-frame">
-          <canvas id="hcml-canvas" width="368" height="296" aria-label="Interactive 2D demonstration of hard-constrained prediction projection and constrained sampling"></canvas>
-        </div>
-        <div class="canvas-bar">
-          <div class="canvas-modes" role="group" aria-label="Interactive mode">
-            <button type="button" data-canvas-mode="predict" aria-pressed="true">Predict</button>
-            <button type="button" data-canvas-mode="sample" aria-pressed="false">Sample</button>
-          </div>
-          <span class="canvas-readout" id="canvas-readout">Move cursor to probe K</span>
-        </div>
-      </div>
     </section>
 
-    <section class="section">
+    <section class="section overview-pair" aria-label="Prediction and generation">
       <div class="figure-pair">
         <figure>
           <div class="fig-canvas">
@@ -578,7 +595,8 @@ def build_home(data: dict) -> str:
             </picture>
           </div>
           <figcaption>
-            <strong>Figure 1. Hard-Constrained Prediction.</strong> Given an instance, the model returns a single feasible decision inside the admissible region. <a href="papers/?group=prediction">View {gc.get('prediction', 0)} papers →</a>
+            <strong>Hard-Constrained Prediction.</strong> Projection moves one infeasible prediction to the nearest feasible decision.
+            <a href="papers/?group=prediction">View {gc.get('prediction', 0)} papers →</a>
           </figcaption>
         </figure>
 
@@ -590,7 +608,8 @@ def build_home(data: dict) -> str:
             </picture>
           </div>
           <figcaption>
-            <strong>Figure 2. Hard-Constrained Generation.</strong> Every sample lies in the ring. Whether the samples follow the target distribution is a separate question. <a href="papers/?group=generation">View {gc.get('generation', 0)} papers →</a>
+            <strong>Hard-Constrained Generation.</strong> Reflected flow starts uniformly in the ring and keeps each sampled state inside it.
+            <a href="papers/?group=generation">View {gc.get('generation', 0)} papers →</a>
           </figcaption>
         </figure>
       </div>
@@ -699,7 +718,8 @@ def build_home(data: dict) -> str:
     </section>
   </main>
 """
-    script = f"""<script src="assets/frontispiece-canvas.js?v={asset_ver(WEB_ASSETS_SRC / 'frontispiece-canvas.js')}"></script>
+    script = f"""<script src="assets/overview-pair.js?v={asset_ver(WEB_ASSETS_SRC / 'overview-pair.js')}"
+      data-frames="assets/overview-flow.json?v={overview_frames()}"></script>
     <script>
       document.getElementById("copy-home-bib")?.addEventListener("click", async (e) => {{
         const txt = document.getElementById("home-bib-code")?.textContent || "";
