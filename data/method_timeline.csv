@@ -159,7 +159,6 @@ Related Surveys,PINN techniques and trends,"Understanding physics-informed neura
 4.1.3 Verification-Guided Training,provable parameter editing,Provable Editing of Deep Neural Networks using Parametric Linear Relaxation,NeurIPS,2024,https://openreview.net/forum?id=IGhpUd496D
 4.2.1 Explicit Feasibility Layers,CCN+ ordered resolution for propositional label rules,CCN+: A neuro-symbolic framework for deep learning with requirements,Int. J. Approx. Reason.,2024,https://doi.org/10.1016/j.ijar.2024.109124
 4.2.1 Explicit Feasibility Layers,power-balance and reserve repair layers,End-to-end feasible optimization proxies for large-scale economic dispatch,IEEE TPS,2024,https://doi.org/10.1109/TPWRS.2023.3317352
-4.2.1 Explicit Feasibility Layers,Hard affine enforcement layer,HardNet: Hard-constrained neural networks with universal approximation guarantees,arXiv,2024,https://arxiv.org/pdf/2410.10807
 4.2.1 Explicit Feasibility Layers,compiled linear-constraint correction,How Realistic Is Your Synthetic Data? Constraining Deep Generative Models for Tabular Data,ICLR,2024,https://proceedings.iclr.cc/paper_files/paper/2024/file/887932131fddf943e8fe3310b62c0147-Paper-Conference.pdf
 4.2.1 Explicit Feasibility Layers,star-shaped ray-and-scale feasibility layer,Imposing Star-Shaped Hard Constraints on the Neural Network Output,Mathematics,2024,https://doi.org/10.3390/math12233788
 4.2.1 Explicit Feasibility Layers,integer rounding and continuous correction,Learning to optimize for mixed-integer non-linear programming with feasibility guarantees,arXiv,2024,https://arxiv.org/pdf/2410.11061
@@ -309,9 +308,10 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.1.3 Verification-Guided Training,enumeration-guided Hamilton-Jacobi certificates,Enumeration-Guided Training of Neural Hamilton-Jacobi Safety Certificates,arXiv,2026,https://arxiv.org/abs/2610.27870
 4.2.1 Explicit Feasibility Layers,CAffNet pseudoinverse candidates and nullspace adjustment,CAffNet: Hard Constraint-Affine Neural Networks,arXiv,2026,https://arxiv.org/pdf/2605.24437
 4.2.1 Explicit Feasibility Layers,Casper signed resolution and categorical score correction,Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction,NeurIPS,2026,https://arxiv.org/abs/2611.33527
+4.2.1 Explicit Feasibility Layers,Hard affine enforcement layer,HardNet: Hard-Constrained Neural Networks with Universal Approximation Guarantees,JMLR,2026,https://www.jmlr.org/papers/v27/25-2409.html
 4.2.1 Explicit Feasibility Layers,autoencoder-based projection,Improving Feasibility via Fast Autoencoder-Based Projections,ICLR,2026,https://openreview.net/forum?id=dVlkUtsyg7
 4.2.1 Explicit Feasibility Layers,CAffNet-Lite CBF-by-construction controller,Learning Safe-by-Design Neural Network Controllers,arXiv,2026,https://arxiv.org/abs/2605.26534
-4.2.1 Explicit Feasibility Layers,hard convex constraint imposition,RAYEN: Imposition of Hard Convex Constraints on Neural Networks,arXiv,2026,https://arxiv.org/abs/2307.08336v2
+4.2.1 Explicit Feasibility Layers,hard convex constraint imposition,RAYEN: Imposition of Hard Convex Constraints on Neural Networks,IJRR (accepted),2026,https://arxiv.org/abs/2307.08336v3
 4.2.1 Explicit Feasibility Layers,second-order-cone explicit lift layer,SOC-Net: Second-Order-Cone-Constrained Neural Networks,arXiv,2026,https://arxiv.org/abs/2611.34136
 4.2.1 Explicit Feasibility Layers,soft-radial candidate transformation,Soft-Radial Projection for Constrained End-to-End Learning,NeurIPS,2026,https://arxiv.org/pdf/2602.03461
 4.2.1 Explicit Feasibility Layers,feasibility-preserving Max-Cut GNN,Solving Max-Cut to Global Optimality via Feasibility-Preserving Graph Neural Networks,NeurIPS,2026,https://arxiv.org/abs/2605.07113
@@ -345,6 +345,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.4.2 Projection-Based Correction,"action projection, policy gradient, safety filters",Safe Reinforcement Learning using Action Projection: Safeguard the Policy or the Environment?,TMLR,2026,https://openreview.net/forum?id=DDrGSEYxGU
 4.5 Hybrid Pipelines,optimization-compatible energy GNN for CO,EnerGNN: Learning Optimization-Compatible Energy Functions for Exact Constrained Combinatorial Inference,NeurIPS,2026,https://arxiv.org/abs/2610.33930
 4.5 Hybrid Pipelines,differentiable projection for inventory policies,"Hard Constraints, Smooth Gradients: Learning Feasible Inventory Policies via Differentiable Projection",arXiv,2026,https://arxiv.org/abs/2608.02343
+4.5 Hybrid Pipelines,relaxation projection and Hamming-distance search,OPAQUE-Nets: Optimizing Prescriptive Analytics Queries with Constrained Neural Networks,arXiv,2026,https://arxiv.org/abs/2612.26405
 5.1 Direct Generation,"truncated distributions, hit-and-run, stochastic policies",Improving Stochastic Action-Constrained Reinforcement Learning via Truncated Distributions,AAAI,2026,https://doi.org/10.1609/aaai.v40i30.39758
 5.1 Direct Generation,physics-informed diffusion distillation,Physics-Informed Distillation of Diffusion Models for PDE-Constrained Generation,ICML,2026,https://proceedings.mlr.press/v306/zhang26gl.html
 5.1 Direct Generation,PMosFM one-step feasible-coordinate transport,PMosFM: Preconditioned Manifold Matching for One-Step Physics-Constrained Generation,arXiv,2026,https://arxiv.org/abs/2609.40287
@@ -451,6 +452,7 @@ Candidate Search and Particle Sampling,trajectory-exact twisted masked diffusion
 6.1.1 Optimal Power Flow,AC-OPF grid foundation model feasibility benchmark,Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids,arXiv,2026,https://arxiv.org/abs/2611.22181
 6.1.1 Optimal Power Flow,LUMINA cross-topology OPF benchmark,LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning,arXiv,2026,https://arxiv.org/abs/2605.02133
 6.1.1 Optimal Power Flow,projection-aware differentiable layer,MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF,IEEE PES IM,2026,https://doi.org/10.1109/PESIM67009.2026.11438430
+6.1.1 Optimal Power Flow,post-contingency power balance and cost error,Physics-Aware Evaluation of GridSFM for Post-Contingency AC Optimal Power Flow,arXiv,2026,https://arxiv.org/abs/2612.21069
 6.1.2 Trajectory Planning and Control,"intersample safety, control barrier functions, stochastic policies",Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees,arXiv,2026,https://arxiv.org/abs/2611.21987
 6.2.1 Physics-Informed Learning,flux-divergence conservation architecture,Flux-form Spatiotemporal Neural Operators for Coarse-Grained Dynamics of Multiscale PDEs,arXiv,2026,https://arxiv.org/abs/2608.18148
 6.2.1 Physics-Informed Learning,autoregressive neural operators on solver manifolds,Learning Autoregressive Neural Operators on Solver-Defined Physical Constraint Manifolds,arXiv,2026,https://arxiv.org/abs/2611.19753

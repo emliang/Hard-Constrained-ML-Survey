@@ -76,7 +76,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.1 Explicit Feasibility Layers,LOOP-LC 2.0 generalized gauge map,"Toward Rapid, Optimal, and Feasible Power Dispatch through Generalized Neural Mapping",arXiv,2023,https://arxiv.org/pdf/2311.04838
 4.2.1 Explicit Feasibility Layers,"action constraints, radial squashing, actor-critic methods",Benchmarking Actor-Critic Deep Reinforcement Learning Algorithms for Robotics Control With Action Constraints,IEEE RA-L,2023,https://doi.org/10.1109/LRA.2023.3284378
 4.2.1 Explicit Feasibility Layers,power-balance and reserve repair layers,End-to-end feasible optimization proxies for large-scale economic dispatch,IEEE TPS,2024,https://doi.org/10.1109/TPWRS.2023.3317352
-4.2.1 Explicit Feasibility Layers,Hard affine enforcement layer,HardNet: Hard-constrained neural networks with universal approximation guarantees,arXiv,2024,https://arxiv.org/pdf/2410.10807
+4.2.1 Explicit Feasibility Layers,Hard affine enforcement layer,HardNet: Hard-Constrained Neural Networks with Universal Approximation Guarantees,JMLR,2026,https://www.jmlr.org/papers/v27/25-2409.html
 4.2.1 Explicit Feasibility Layers,compiled linear-constraint correction,How Realistic Is Your Synthetic Data? Constraining Deep Generative Models for Tabular Data,ICLR,2024,https://proceedings.iclr.cc/paper_files/paper/2024/file/887932131fddf943e8fe3310b62c0147-Paper-Conference.pdf
 4.2.1 Explicit Feasibility Layers,star-shaped ray-and-scale feasibility layer,Imposing Star-Shaped Hard Constraints on the Neural Network Output,Mathematics,2024,https://doi.org/10.3390/math12233788
 4.2.1 Explicit Feasibility Layers,integer rounding and continuous correction,Learning to optimize for mixed-integer non-linear programming with feasibility guarantees,arXiv,2024,https://arxiv.org/pdf/2410.11061
@@ -87,7 +87,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.2.1 Explicit Feasibility Layers,CAffNet pseudoinverse candidates and nullspace adjustment,CAffNet: Hard Constraint-Affine Neural Networks,arXiv,2026,https://arxiv.org/pdf/2605.24437
 4.2.1 Explicit Feasibility Layers,autoencoder-based projection,Improving Feasibility via Fast Autoencoder-Based Projections,ICLR,2026,https://openreview.net/forum?id=dVlkUtsyg7
 4.2.1 Explicit Feasibility Layers,CAffNet-Lite CBF-by-construction controller,Learning Safe-by-Design Neural Network Controllers,arXiv,2026,https://arxiv.org/abs/2605.26534
-4.2.1 Explicit Feasibility Layers,hard convex constraint imposition,RAYEN: Imposition of Hard Convex Constraints on Neural Networks,arXiv,2026,https://arxiv.org/abs/2307.08336v2
+4.2.1 Explicit Feasibility Layers,hard convex constraint imposition,RAYEN: Imposition of Hard Convex Constraints on Neural Networks,IJRR (accepted),2026,https://arxiv.org/abs/2307.08336v3
 4.2.1 Explicit Feasibility Layers,second-order-cone explicit lift layer,SOC-Net: Second-Order-Cone-Constrained Neural Networks,arXiv,2026,https://arxiv.org/abs/2611.34136
 4.2.1 Explicit Feasibility Layers,soft-radial candidate transformation,Soft-Radial Projection for Constrained End-to-End Learning,NeurIPS,2026,https://arxiv.org/pdf/2602.03461
 4.2.1 Explicit Feasibility Layers,feasibility-preserving Max-Cut GNN,Solving Max-Cut to Global Optimality via Feasibility-Preserving Graph Neural Networks,NeurIPS,2026,https://arxiv.org/abs/2605.07113
@@ -195,6 +195,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 4.5 Hybrid Pipelines,deep augmented Lagrangian constrained optimization,Learning constrained optimization with deep augmented Lagrangian methods,arXiv,2024,https://arxiv.org/abs/2403.03454
 4.5 Hybrid Pipelines,learned fixed-point warm start and unrolled rollout,Learning to warm-start fixed-point optimization algorithms,JMLR,2024,https://jmlr.org/papers/v25/23-1174.html
 4.5 Hybrid Pipelines,conformal mixed-integer constraint learning,Conformal Mixed-Integer Constraint Learning with Feasibility Guarantees,NeurIPS,2025,https://openreview.net/forum?id=ZvUZvT8tgg
+4.5 Hybrid Pipelines,relaxation projection and Hamming-distance search,OPAQUE-Nets: Optimizing Prescriptive Analytics Queries with Constrained Neural Networks,arXiv,2026,https://arxiv.org/abs/2612.26405
 4.5 Hybrid Pipelines,ProbHardE2E parameter projection in training; sample projection at inference,End-to-end probabilistic framework for learning with hard constraints,arXiv,2025,https://arxiv.org/pdf/2506.07003
 4.5 Hybrid Pipelines,Caratheodory-style feasible decomposition,Geometric Algorithms for Neural Combinatorial Optimization with Constraints,NeurIPS,2025,https://openreview.net/forum?id=EPDLFWyNnF
 4.5 Hybrid Pipelines,self-supervised preventive SC-DCOPF pipeline,Self-supervised learning for large-scale preventive security constrained DC optimal power flow,IEEE TPS,2025,https://doi.org/10.1109/TPWRS.2024.3498705
@@ -417,6 +418,7 @@ Proposal Restriction and Correction,safe flow-matching robot policies from binar
 6.1.1 Optimal Power Flow,control bisection with fresh power-flow scenarios,Solving Chance-Constrained AC-OPF Problem by Neural Network with Bisection-Based Projection,e-Energy,2025,https://doi.org/10.1145/3679240.3734656
 6.1.1 Optimal Power Flow,hard-constrained AC-OPF restoration from DC-OPF,A Hard-Constrained NN Learning Framework for Rapidly Restoring AC-OPF from DC-OPF,arXiv,2026,https://arxiv.org/abs/2602.06255
 6.1.1 Optimal Power Flow,AC-OPF grid foundation model feasibility benchmark,Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids,arXiv,2026,https://arxiv.org/abs/2611.22181
+6.1.1 Optimal Power Flow,post-contingency power balance and cost error,Physics-Aware Evaluation of GridSFM for Post-Contingency AC Optimal Power Flow,arXiv,2026,https://arxiv.org/abs/2612.21069
 6.1.1 Optimal Power Flow,LUMINA cross-topology OPF benchmark,LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning,arXiv,2026,https://arxiv.org/abs/2605.02133
 6.1.1 Optimal Power Flow,projection-aware differentiable layer,MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF,IEEE PES IM,2026,https://doi.org/10.1109/PESIM67009.2026.11438430
 6.1.2 Trajectory Planning and Control,training-accounted invariant-set projection,Approximating Explicit Model Predictive Control Using Constrained Neural Networks,ACC,2018,https://erl.ucsd.edu/ref/Chen_DeepMPC_ACC18.pdf

@@ -43,6 +43,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 14 | AC-OPF grid foundation model feasibility benchmark | [Benchmarking a Grid Foundation Model for AC Optimal Power Flow: Feasibility and Warm-Start Results on Synthetic Texas and South Carolina Grids](https://arxiv.org/abs/2611.22181) | arXiv | 2026 |
 | 15 | LUMINA cross-topology OPF benchmark | [LUMINA: A Grid Foundation Model for Benchmarking AC Optimal Power Flow Surrogate Learning](https://arxiv.org/abs/2605.02133) | arXiv | 2026 |
 | 16 | projection-aware differentiable layer | [MPA-DNN: Projection-Aware Unsupervised Learning for Multi-period DC-OPF](https://doi.org/10.1109/PESIM67009.2026.11438430) | IEEE PES IM | 2026 |
+| 17 | post-contingency power balance and cost error | [Physics-Aware Evaluation of GridSFM for Post-Contingency AC Optimal Power Flow](https://arxiv.org/abs/2612.21069) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

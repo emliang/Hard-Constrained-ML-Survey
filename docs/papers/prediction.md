@@ -120,19 +120,19 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 8 | LOOP-LC 2.0 generalized gauge map | [Toward Rapid, Optimal, and Feasible Power Dispatch through Generalized Neural Mapping](https://arxiv.org/pdf/2311.04838) | arXiv | 2023 |
 | 9 | CCN+ ordered resolution for propositional label rules | [CCN+: A neuro-symbolic framework for deep learning with requirements](https://doi.org/10.1016/j.ijar.2024.109124) | Int. J. Approx. Reason. | 2024 |
 | 10 | power-balance and reserve repair layers | [End-to-end feasible optimization proxies for large-scale economic dispatch](https://doi.org/10.1109/TPWRS.2023.3317352) | IEEE TPS | 2024 |
-| 11 | Hard affine enforcement layer | [HardNet: Hard-constrained neural networks with universal approximation guarantees](https://arxiv.org/pdf/2410.10807) | arXiv | 2024 |
-| 12 | compiled linear-constraint correction | [How Realistic Is Your Synthetic Data? Constraining Deep Generative Models for Tabular Data](https://proceedings.iclr.cc/paper_files/paper/2024/file/887932131fddf943e8fe3310b62c0147-Paper-Conference.pdf) | ICLR | 2024 |
-| 13 | star-shaped ray-and-scale feasibility layer | [Imposing Star-Shaped Hard Constraints on the Neural Network Output](https://doi.org/10.3390/math12233788) | Mathematics | 2024 |
-| 14 | integer rounding and continuous correction | [Learning to optimize for mixed-integer non-linear programming with feasibility guarantees](https://arxiv.org/pdf/2410.11061) | arXiv | 2024 |
-| 15 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
-| 16 | adaptive constraint correction | [Adaptive Correction for Ensuring Conservation Laws in Neural Operators](https://arxiv.org/abs/2505.24579v2) | arXiv | 2025 |
-| 17 | compiled disjunctive-constraint correction | [Beyond the Convexity Assumption: Realistic Tabular Data Generation under Quantifier-Free Real Linear Constraints](https://proceedings.iclr.cc/paper_files/paper/2025/hash/47360925c45a166c96f652589265dee9-Abstract-Conference.html) | ICLR | 2025 |
-| 18 | safe-network decision rules | [Enforcing Hard Linear Constraints in Deep Learning Models with Decision Rules](https://papers.neurips.cc/paper_files/paper/2025/hash/975a1a8e86e72c148aa2152243953064-Abstract-Conference.html) | NeurIPS | 2025 |
-| 19 | CAffNet pseudoinverse candidates and nullspace adjustment | [CAffNet: Hard Constraint-Affine Neural Networks](https://arxiv.org/pdf/2605.24437) | arXiv | 2026 |
-| 20 | Casper signed resolution and categorical score correction | [Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction](https://arxiv.org/abs/2611.33527) | NeurIPS | 2026 |
+| 11 | compiled linear-constraint correction | [How Realistic Is Your Synthetic Data? Constraining Deep Generative Models for Tabular Data](https://proceedings.iclr.cc/paper_files/paper/2024/file/887932131fddf943e8fe3310b62c0147-Paper-Conference.pdf) | ICLR | 2024 |
+| 12 | star-shaped ray-and-scale feasibility layer | [Imposing Star-Shaped Hard Constraints on the Neural Network Output](https://doi.org/10.3390/math12233788) | Mathematics | 2024 |
+| 13 | integer rounding and continuous correction | [Learning to optimize for mixed-integer non-linear programming with feasibility guarantees](https://arxiv.org/pdf/2410.11061) | arXiv | 2024 |
+| 14 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
+| 15 | adaptive constraint correction | [Adaptive Correction for Ensuring Conservation Laws in Neural Operators](https://arxiv.org/abs/2505.24579v2) | arXiv | 2025 |
+| 16 | compiled disjunctive-constraint correction | [Beyond the Convexity Assumption: Realistic Tabular Data Generation under Quantifier-Free Real Linear Constraints](https://proceedings.iclr.cc/paper_files/paper/2025/hash/47360925c45a166c96f652589265dee9-Abstract-Conference.html) | ICLR | 2025 |
+| 17 | safe-network decision rules | [Enforcing Hard Linear Constraints in Deep Learning Models with Decision Rules](https://papers.neurips.cc/paper_files/paper/2025/hash/975a1a8e86e72c148aa2152243953064-Abstract-Conference.html) | NeurIPS | 2025 |
+| 18 | CAffNet pseudoinverse candidates and nullspace adjustment | [CAffNet: Hard Constraint-Affine Neural Networks](https://arxiv.org/pdf/2605.24437) | arXiv | 2026 |
+| 19 | Casper signed resolution and categorical score correction | [Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction](https://arxiv.org/abs/2611.33527) | NeurIPS | 2026 |
+| 20 | Hard affine enforcement layer | [HardNet: Hard-Constrained Neural Networks with Universal Approximation Guarantees](https://www.jmlr.org/papers/v27/25-2409.html) | JMLR | 2026 |
 | 21 | autoencoder-based projection | [Improving Feasibility via Fast Autoencoder-Based Projections](https://openreview.net/forum?id=dVlkUtsyg7) | ICLR | 2026 |
 | 22 | CAffNet-Lite CBF-by-construction controller | [Learning Safe-by-Design Neural Network Controllers](https://arxiv.org/abs/2605.26534) | arXiv | 2026 |
-| 23 | hard convex constraint imposition | [RAYEN: Imposition of Hard Convex Constraints on Neural Networks](https://arxiv.org/abs/2307.08336v2) | arXiv | 2026 |
+| 23 | hard convex constraint imposition | [RAYEN: Imposition of Hard Convex Constraints on Neural Networks](https://arxiv.org/abs/2307.08336v3) | IJRR (accepted) | 2026 |
 | 24 | second-order-cone explicit lift layer | [SOC-Net: Second-Order-Cone-Constrained Neural Networks](https://arxiv.org/abs/2611.34136) | arXiv | 2026 |
 | 25 | soft-radial candidate transformation | [Soft-Radial Projection for Constrained End-to-End Learning](https://arxiv.org/pdf/2602.03461) | NeurIPS | 2026 |
 | 26 | feasibility-preserving Max-Cut GNN | [Solving Max-Cut to Global Optimality via Feasibility-Preserving Graph Neural Networks](https://arxiv.org/abs/2605.07113) | NeurIPS | 2026 |
@@ -334,6 +334,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 19 | self-supervised preventive SC-DCOPF pipeline | [Self-supervised learning for large-scale preventive security constrained DC optimal power flow](https://doi.org/10.1109/TPWRS.2024.3498705) | IEEE TPS | 2025 |
 | 20 | optimization-compatible energy GNN for CO | [EnerGNN: Learning Optimization-Compatible Energy Functions for Exact Constrained Combinatorial Inference](https://arxiv.org/abs/2610.33930) | NeurIPS | 2026 |
 | 21 | differentiable projection for inventory policies | [Hard Constraints, Smooth Gradients: Learning Feasible Inventory Policies via Differentiable Projection](https://arxiv.org/abs/2608.02343) | arXiv | 2026 |
+| 22 | relaxation projection and Hamming-distance search | [OPAQUE-Nets: Optimizing Prescriptive Analytics Queries with Constrained Neural Networks](https://arxiv.org/abs/2612.26405) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
