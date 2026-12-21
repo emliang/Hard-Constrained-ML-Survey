@@ -288,6 +288,7 @@ Manifold Sampling,Stiefel flow matching for moment constraints,Stiefel Flow Matc
 Manifold Sampling,momentum-splitting manifold score matching,Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting,NeurIPS,2026,https://arxiv.org/abs/2612.02640
 Manifold Sampling,embedded-manifold adjoint Schrödinger bridges,Hard-Constrained Sampling on Embedded Riemannian Manifolds via Adjoint Schrödinger Bridges,arXiv,2026,https://arxiv.org/abs/2608.25838
 Manifold Sampling,physics-embedded rectified flow,PerFlow: Physics-Embedded Rectified Flow for Efficient Reconstruction and Uncertainty Quantification of Spatiotemporal Dynamics,IJCAI,2026,https://ijcai.org/proceedings/2026/630
+Manifold Sampling,masked velocity preserves observed traces,An Observation-Constrained Flow-Matching Solver for 3D Seismic Data Reconstruction,arXiv,2026,https://arxiv.org/abs/2612.28541
 Manifold Sampling,polynomial convergence of Riemannian diffusion,Polynomial Convergence of Riemannian Diffusion Models,ICLR,2026,https://openreview.net/forum?id=lL0FR3UPhZ
 Manifold Sampling,co-area measure correction for PDE inverse problems,The Right Measure for Physics-Constrained Generation: A Co-Area Correction for Posterior-Consistent PDE Inverse Problems,arXiv,2026,https://arxiv.org/abs/2606.04804v4
 Manifold Sampling,total-variation bounds for Riemannian flow matching,Total Variation Rates for Riemannian Flow Matching,NeurIPS,2026,https://arxiv.org/abs/2602.05174

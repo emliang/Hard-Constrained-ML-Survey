@@ -235,6 +235,7 @@
     "wang2022fast": {"generation": ["boxes-polyhedra"]},
     "wang2023linsatnet": {"prediction": ["boxes-polyhedra"]},
     "wang2026chanceflowopt": {"generation": ["risk-distribution"]},
+    "wang2026observation": {"generation": ["affine-equalities"]},
     "wang2026diffslack": {"prediction": ["boxes-polyhedra", "general-convex-sets", "nonconvex-continuous"]},
     "watanabe2026projflow": {"generation": ["physics-equations"]},
     "wu2023practical": {"generation": ["affine-equalities", "nonconvex-continuous", "manifolds"]},

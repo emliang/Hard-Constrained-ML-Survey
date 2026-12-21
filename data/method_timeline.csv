@@ -378,6 +378,7 @@ Related Surveys,constraint programming generative survey,Constraining Generative
 Reflected Sampling,intrinsic-dimension adaptation in reflected diffusion,Reflected diffusion models adapt to low-dimensional data,arXiv,2026,https://arxiv.org/abs/2603.24495
 Reflected Sampling,confined probability-flow ODEs,"Reflected diffusion, no-flux continuity equations and confined Lagrangian flows in bounded domains",arXiv,2026,https://arxiv.org/abs/2607.28344
 Reflected Sampling,statistical analysis of reflected diffusion,Statistical guarantees for denoising reflected diffusion models,JMLR,2026,https://jmlr.org/papers/v27/25-1588.html
+Manifold Sampling,masked velocity preserves observed traces,An Observation-Constrained Flow-Matching Solver for 3D Seismic Data Reconstruction,arXiv,2026,https://arxiv.org/abs/2612.28541
 Manifold Sampling,landing mechanism,Efficient Diffusion Models under Nonconvex Equality and Inequality Constraints via Landing,ICML,2026,https://arxiv.org/pdf/2604.17838
 Manifold Sampling,momentum-splitting manifold score matching,Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting,NeurIPS,2026,https://arxiv.org/abs/2612.02640
 Manifold Sampling,embedded-manifold adjoint Schrödinger bridges,Hard-Constrained Sampling on Embedded Riemannian Manifolds via Adjoint Schrödinger Bridges,arXiv,2026,https://arxiv.org/abs/2608.25838

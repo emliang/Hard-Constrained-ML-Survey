@@ -157,14 +157,15 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 12 | OLLA constrained Langevin | [Fast Non-Log-Concave Sampling under Nonconvex Equality and Inequality Constraints with Landing](https://arxiv.org/pdf/2510.22044) | arXiv | 2025 |
 | 13 | Riemannian consistency model | [Riemannian Consistency Model](https://proceedings.neurips.cc/paper_files/paper/2025/file/7422317f84e8c83e4c1ad2ff87e1e88e-Paper-Conference.pdf) | NeurIPS | 2025 |
 | 14 | Stiefel flow matching for moment constraints | [Stiefel Flow Matching for Moment-Constrained Structure Elucidation](https://proceedings.iclr.cc/paper_files/paper/2025/file/35fdecdf8861bc15110d48fbec3193cf-Paper-Conference.pdf) | ICLR | 2025 |
-| 15 | landing mechanism | [Efficient Diffusion Models under Nonconvex Equality and Inequality Constraints via Landing](https://arxiv.org/pdf/2604.17838) | ICML | 2026 |
-| 16 | momentum-splitting manifold score matching | [Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting](https://arxiv.org/abs/2612.02640) | NeurIPS | 2026 |
-| 17 | embedded-manifold adjoint Schrödinger bridges | [Hard-Constrained Sampling on Embedded Riemannian Manifolds via Adjoint Schrödinger Bridges](https://arxiv.org/abs/2608.25838) | arXiv | 2026 |
-| 18 | physics-embedded rectified flow | [PerFlow: Physics-Embedded Rectified Flow for Efficient Reconstruction and Uncertainty Quantification of Spatiotemporal Dynamics](https://ijcai.org/proceedings/2026/630) | IJCAI | 2026 |
-| 19 | polynomial convergence of Riemannian diffusion | [Polynomial Convergence of Riemannian Diffusion Models](https://openreview.net/forum?id=lL0FR3UPhZ) | ICLR | 2026 |
-| 20 | SSR-FM Gaussian bridge approximation in local coordinates | [Simulation-Free Schrödinger Bridges on Riemannian Manifolds](https://arxiv.org/abs/2612.17103) | arXiv | 2026 |
-| 21 | co-area measure correction for PDE inverse problems | [The Right Measure for Physics-Constrained Generation: A Co-Area Correction for Posterior-Consistent PDE Inverse Problems](https://arxiv.org/abs/2606.04804v4) | arXiv | 2026 |
-| 22 | total-variation bounds for Riemannian flow matching | [Total Variation Rates for Riemannian Flow Matching](https://arxiv.org/abs/2602.05174) | NeurIPS | 2026 |
+| 15 | masked velocity preserves observed traces | [An Observation-Constrained Flow-Matching Solver for 3D Seismic Data Reconstruction](https://arxiv.org/abs/2612.28541) | arXiv | 2026 |
+| 16 | landing mechanism | [Efficient Diffusion Models under Nonconvex Equality and Inequality Constraints via Landing](https://arxiv.org/pdf/2604.17838) | ICML | 2026 |
+| 17 | momentum-splitting manifold score matching | [Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting](https://arxiv.org/abs/2612.02640) | NeurIPS | 2026 |
+| 18 | embedded-manifold adjoint Schrödinger bridges | [Hard-Constrained Sampling on Embedded Riemannian Manifolds via Adjoint Schrödinger Bridges](https://arxiv.org/abs/2608.25838) | arXiv | 2026 |
+| 19 | physics-embedded rectified flow | [PerFlow: Physics-Embedded Rectified Flow for Efficient Reconstruction and Uncertainty Quantification of Spatiotemporal Dynamics](https://ijcai.org/proceedings/2026/630) | IJCAI | 2026 |
+| 20 | polynomial convergence of Riemannian diffusion | [Polynomial Convergence of Riemannian Diffusion Models](https://openreview.net/forum?id=lL0FR3UPhZ) | ICLR | 2026 |
+| 21 | SSR-FM Gaussian bridge approximation in local coordinates | [Simulation-Free Schrödinger Bridges on Riemannian Manifolds](https://arxiv.org/abs/2612.17103) | arXiv | 2026 |
+| 22 | co-area measure correction for PDE inverse problems | [The Right Measure for Physics-Constrained Generation: A Co-Area Correction for Posterior-Consistent PDE Inverse Problems](https://arxiv.org/abs/2606.04804v4) | arXiv | 2026 |
+| 23 | total-variation bounds for Riemannian flow matching | [Total Variation Rates for Riemannian Flow Matching](https://arxiv.org/abs/2602.05174) | NeurIPS | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
