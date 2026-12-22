@@ -1,5 +1,7 @@
 {
   "matches": {
+    "paulus2021comboptnet": {"prediction": ["discrete-combinatorial"]},
+    "wang2023softbarriers": {"prediction": ["risk-distribution"]},
     "agrawal2019differentiable": {"prediction": ["affine-equalities", "boxes-polyhedra", "cones-ellipsoids"]},
     "ahmed2022semantic": {"prediction": ["discrete-combinatorial"]},
     "ahmed2025resampling": {"generation": ["discrete-combinatorial", "sequence-rules"]},
@@ -275,6 +277,9 @@
     "zhu2026convexskm": {"prediction": ["affine-equalities", "boxes-polyhedra", "cones-ellipsoids", "general-convex-sets"]}
   },
   "no_match": [
+    "aubin2020shape",
+    "marquez2017imposing",
+    "shi2023instantaneous",
     "alesiani2026logdiff",
     "amos2022tutorial",
     "babiker2025opf",

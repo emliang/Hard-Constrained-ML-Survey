@@ -62,12 +62,14 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 3 | adaptive CBF-QP safety filter | [Adaptive Safety with Control Barrier Functions](https://arxiv.org/pdf/1910.00555) | ACC | 2020 |
 | 4 | predictive safety filter, backup trajectory, terminal set | [A predictive safety filter for learning-based control of constrained nonlinear dynamical systems](https://doi.org/10.1016/j.automatica.2021.109597) | Automatica | 2021 |
 | 5 | model predictive shielding, backup control, invariant sets | [Safe Reinforcement Learning with Nonlinear Dynamics via Model Predictive Shielding](https://doi.org/10.23919/ACC50511.2021.9483182) | ACC | 2021 |
-| 6 | differentiable CBF-QP safety layer | [BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control](https://doi.org/10.1109/TRO.2023.3249564) | IEEE T-RO | 2023 |
-| 7 | projected diffusion sampling | [Constrained Synthesis with Projected Diffusion Models](https://openreview.net/forum?id=FsdB3I9Y24) | NeurIPS | 2024 |
-| 8 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
-| 9 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
-| 10 | ATACOM, constraint manifold, tangent space | [Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications](https://doi.org/10.1109/TRO.2025.3567477) | IEEE T-RO | 2025 |
-| 11 | intersample safety, control barrier functions, stochastic policies | [Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees](https://arxiv.org/abs/2611.21987) | arXiv | 2026 |
+| 6 | safe subgraphs for instantaneous transition constraints | [A Near-Optimal Algorithm for Safe Reinforcement Learning Under Instantaneous Hard Constraints](https://proceedings.mlr.press/v202/shi23c.html) | ICML | 2023 |
+| 7 | differentiable CBF-QP safety layer | [BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control](https://doi.org/10.1109/TRO.2023.3249564) | IEEE T-RO | 2023 |
+| 8 | soft barrier bound on trajectory safety probability | [Enforcing Hard Constraints with Soft Barriers: Safe Reinforcement Learning in Unknown Stochastic Environments](https://proceedings.mlr.press/v202/wang23as.html) | ICML | 2023 |
+| 9 | projected diffusion sampling | [Constrained Synthesis with Projected Diffusion Models](https://openreview.net/forum?id=FsdB3I9Y24) | NeurIPS | 2024 |
+| 10 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
+| 11 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
+| 12 | ATACOM, constraint manifold, tangent space | [Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications](https://doi.org/10.1109/TRO.2025.3567477) | IEEE T-RO | 2025 |
+| 13 | intersample safety, control barrier functions, stochastic policies | [Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees](https://arxiv.org/abs/2611.21987) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 

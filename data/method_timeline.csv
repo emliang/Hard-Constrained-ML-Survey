@@ -1,5 +1,6 @@
 section,keywords,title,venue,year,url
 Related Surveys,geometric deep learning primer,Geometric deep learning: going beyond Euclidean data,IEEE SPM,2017,https://doi.org/10.1109/MSP.2017.2693418
+4.1.2 Lagrangian-Based Training,KKT updates for linearized training equalities,Imposing Hard Constraints on Deep Networks: Promises and Limitations,arXiv,2017,https://arxiv.org/abs/1706.02025
 4.1.3 Verification-Guided Training,MIP neural verification,Evaluating robustness of neural networks with mixed integer programming,arXiv,2017,https://arxiv.org/pdf/1711.07356
 4.2.3 Optimization-Based Layers,differentiable QP layer,OptNet: Differentiable optimization as a layer in neural networks,ICML,2017,https://proceedings.mlr.press/v70/amos17a.html
 5.2 Autoregressive Generation,constrained beam search,Guided open vocabulary image captioning with constrained beam search,EMNLP,2017,https://aclanthology.org/D17-1098/
@@ -25,6 +26,7 @@ Related Surveys,geometric deep learning primer,Geometric deep learning: going be
 4.1.2 Lagrangian-Based Training,Lagrangian-dual OPF prediction,Predicting AC optimal power flows: Combining deep learning and Lagrangian dual methods,AAAI,2020,https://ojs.aaai.org/index.php/AAAI/article/view/5403
 4.1.2 Lagrangian-Based Training,stochastic augmented-Lagrangian training,Training Neural Networks under Physical Constraints Using a Stochastic Augmented Lagrangian Approach,arXiv,2020,https://arxiv.org/abs/2009.07330
 4.1.3 Verification-Guided Training,constraint-limit calibration,DeepOPF+: A deep neural network approach for DC optimal power flow for ensuring feasibility,SmartGridComm,2020,https://doi.org/10.1109/SmartGridComm47815.2020.9303017
+4.1.3 Verification-Guided Training,regional derivative certificates via second-order cones,Hard Shape-Constrained Kernel Machines,NeurIPS,2020,https://proceedings.neurips.cc/paper/2020/hash/03fa2f7502f5f6b9169e67d17cbf51bb-Abstract.html
 4.1.3 Verification-Guided Training,OPF worst-case certificates,Learning optimal power flow: Worst-case guarantees for neural networks,SmartGridComm,2020,https://doi.org/10.1109/SmartGridComm47815.2020.9302963
 4.2.1 Explicit Feasibility Layers,safe predictor mixture,Safe predictors for enforcing input-output specifications,arXiv,2020,https://arxiv.org/abs/2001.11062
 4.2.3 Optimization-Based Layers,MIP-as-layer,MIPaaL: Mixed Integer Program as a Layer,AAAI,2020,https://doi.org/10.1609/aaai.v34i02.5509
@@ -49,6 +51,7 @@ Related Surveys,RL for combinatorial optimization,Reinforcement learning for com
 4.2.1 Explicit Feasibility Layers,hierarchical label consistency,Multi-Label Classification Neural Networks with Hard Logical Constraints,JAIR,2021,https://doi.org/10.1613/jair.1.12850
 4.2.1 Explicit Feasibility Layers,forward-pass theory-guided projection,Theory-Guided Hard Constraint Projection (HCP): A Knowledge-Based Data-Driven Scientific Machine Learning Method,J. Comput. Phys.,2021,https://doi.org/10.1016/j.jcp.2021.110624
 4.2.2 Equality Completion Layers,DC3 completion-correction,DC3: A learning method for optimization with hard constraints,ICLR,2021,https://openreview.net/forum?id=V1ZHVxJ6dSS
+4.2.3 Optimization-Based Layers,surrogate gradients for learned integer constraints,CombOptNet: Fit the Right NP-Hard Problem by Learning Integer Programming Constraints,ICML,2021,https://proceedings.mlr.press/v139/paulus21a.html
 4.2.3 Optimization-Based Layers,DC3 completion-correction,DC3: A learning method for optimization with hard constraints,ICLR,2021,https://openreview.net/forum?id=V1ZHVxJ6dSS
 4.2.3 Optimization-Based Layers,forward-pass differentiable projection,Differentiable Projection for Constrained Deep Learning,arXiv,2021,https://arxiv.org/abs/2111.10785
 4.2.3 Optimization-Based Layers,PROF differentiable projection,Enforcing policy feasibility constraints through differentiable projection for energy optimization,e-Energy,2021,https://dl.acm.org/doi/10.1145/3447555.3464874
@@ -144,7 +147,9 @@ Candidate Search and Particle Sampling,twisted SMC conditional diffusion samplin
 6.1.1 Optimal Power Flow,bounded AC-OPF prediction; power-flow completion,DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems,IEEE Systems Journal,2023,https://doi.org/10.1109/JSYST.2022.3201041
 6.1.1 Optimal Power Flow,dual-feasible SOC-relaxation proxy,Dual Conic Proxies for AC Optimal Power Flow,arXiv,2023,https://arxiv.org/abs/2310.02969
 6.1.1 Optimal Power Flow,generator output bounds and clipped refinement; learned power imbalance score,Fast optimal power flow with guarantees via an unsupervised generative model,IEEE TPS,2023,https://doi.org/10.1109/TPWRS.2022.3212925
+6.1.2 Trajectory Planning and Control,safe subgraphs for instantaneous transition constraints,A Near-Optimal Algorithm for Safe Reinforcement Learning Under Instantaneous Hard Constraints,ICML,2023,https://proceedings.mlr.press/v202/shi23c.html
 6.1.2 Trajectory Planning and Control,differentiable CBF-QP safety layer,BarrierNet: Differentiable Control Barrier Functions for Learning of Safe Robot Control,IEEE T-RO,2023,https://doi.org/10.1109/TRO.2023.3249564
+6.1.2 Trajectory Planning and Control,soft barrier bound on trajectory safety probability,Enforcing Hard Constraints with Soft Barriers: Safe Reinforcement Learning in Unknown Stochastic Environments,ICML,2023,https://proceedings.mlr.press/v202/wang23as.html
 6.2.1 Physics-Informed Learning,hard-constrained neural fields,Neural Fields with Hard Constraints of Arbitrary Differential Order,NeurIPS,2023,https://openreview.net/forum?id=oO1IreC6Sd
 6.2.2 Molecular and Material Design,SE(3) protein diffusion,SE(3) diffusion model with application to protein backbone generation,ICML,2023,https://proceedings.mlr.press/v202/yim23a.html
 6.4 Cross-Domain Evaluation Guidance,shared benchmark for logical label constraints,ROAD-R: the autonomous driving dataset with logical requirements,Machine Learning,2023,https://doi.org/10.1007/s10994-023-06322-z
