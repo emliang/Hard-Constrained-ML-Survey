@@ -32,9 +32,9 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 3 | ML for optimal power flows | [Machine learning for optimal power flows](https://doi.org/10.1287/educ.2021.0234) | INFORMS Tutorials | 2021 |
 | 4 | projection-aware DC-OPF | [Projection-aware Deep Neural Network for DC Optimal Power Flow Without Constraint Violations](https://doi.org/10.1109/SmartGridComm52983.2022.9961047) | SmartGridComm | 2022 |
 | 5 | bounded AC-OPF prediction; power-flow completion | [DeepOPF: A feasibility-optimized deep neural network approach for AC optimal power flow problems](https://doi.org/10.1109/JSYST.2022.3201041) | IEEE Systems Journal | 2023 |
-| 6 | dual-feasible SOC-relaxation proxy | [Dual Conic Proxies for AC Optimal Power Flow](https://arxiv.org/abs/2310.02969) | arXiv | 2023 |
-| 7 | generator output bounds and clipped refinement; learned power imbalance score | [Fast optimal power flow with guarantees via an unsupervised generative model](https://doi.org/10.1109/TPWRS.2022.3212925) | IEEE TPS | 2023 |
-| 8 | AC-OPF ML critical review | [Advancements and future directions in the application of machine learning to AC optimal power flow: A critical review](https://doi.org/10.3390/en17061381) | Energies | 2024 |
+| 6 | generator output bounds and clipped refinement; learned power imbalance score | [Fast optimal power flow with guarantees via an unsupervised generative model](https://doi.org/10.1109/TPWRS.2022.3212925) | IEEE TPS | 2023 |
+| 7 | AC-OPF ML critical review | [Advancements and future directions in the application of machine learning to AC optimal power flow: A critical review](https://doi.org/10.3390/en17061381) | Energies | 2024 |
+| 8 | dual-feasible SOC-relaxation proxy | [Dual Conic Proxies for AC Optimal Power Flow](https://doi.org/10.1016/j.epsr.2024.110661) | Electric Power Systems Research | 2024 |
 | 9 | OPF state-of-the-art review | [Optimal Power Flow: A Review of State-of-the-Art Techniques and Future Perspectives](https://doi.org/10.1109/ACCESS.2025.3556168) | IEEE Access | 2025 |
 | 10 | optimization learning survey; OPF repair at inference | [Optimization learning](https://arxiv.org/abs/2501.03443) | arXiv | 2025 |
 | 11 | OptNet-embedded OPF proxy | [OptNet-Embedded Data-Driven Approach for Optimal Power Flow Proxy](https://doi.org/10.1109/TIA.2024.3462658) | IEEE TIA | 2025 |
@@ -69,7 +69,8 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 10 | continuous MAPF projected diffusion | [Multi-Agent Path Finding in Continuous Spaces with Projected Diffusion Models](https://arxiv.org/pdf/2412.17993) | arXiv | 2024 |
 | 11 | SCPO weight-space projection | [Constrained Policy Optimization via Sampling-Based Weight-Space Projection](https://arxiv.org/abs/2512.13788) | arXiv | 2025 |
 | 12 | ATACOM, constraint manifold, tangent space | [Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications](https://doi.org/10.1109/TRO.2025.3567477) | IEEE T-RO | 2025 |
-| 13 | intersample safety, control barrier functions, stochastic policies | [Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees](https://arxiv.org/abs/2611.21987) | arXiv | 2026 |
+| 13 | Choquet-IABP, behavior modes, trajectory projection | [Beyond Physical Feasibility: Choquet-Calibrated Behavioral Admissibility for Constrained Diffusion Planning](https://arxiv.org/abs/2612.30418) | arXiv | 2026 |
+| 14 | intersample safety, control barrier functions, stochastic policies | [Safe Reinforcement Learning with Hard Constraints: Policy Gradient Methods with Intersample Guarantees](https://arxiv.org/abs/2611.21987) | arXiv | 2026 |
 
 [Back to contents](#contents) · [All categories](../../README.md#browse-papers)
 
@@ -83,8 +84,8 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 
 | # | Keywords | Paper | Venue | Year |
 |---:|---|---|---|---:|
-| 1 | analytic conservation completion layer | [Enforcing Analytic Constraints in Neural Networks Emulating Physical Systems](https://arxiv.org/abs/1909.00912) | arXiv | 2019 |
-| 2 | linear-operator parameterization | [Linearly Constrained Neural Networks](https://arxiv.org/abs/2002.01600) | arXiv | 2020 |
+| 1 | linear-operator parameterization | [Linearly Constrained Neural Networks](https://arxiv.org/abs/2002.01600) | arXiv | 2020 |
+| 2 | analytic conservation completion layer | [Enforcing Analytic Constraints in Neural Networks Emulating Physical Systems](https://doi.org/10.1103/PhysRevLett.126.098302) | Physical Review Letters | 2021 |
 | 3 | physics-informed ML overview | [Physics-informed machine learning](https://doi.org/10.1038/s42254-021-00314-5) | Nat. Rev. Phys. | 2021 |
 | 4 | training-side constrained optimization | [Physics-Informed Neural Networks with Hard Constraints for Inverse Design](https://arxiv.org/abs/2102.04626) | arXiv | 2021 |
 | 5 | distance-function boundary construction | [Exact imposition of boundary conditions with distance functions in physics-informed deep neural networks](https://doi.org/10.1016/j.cma.2021.114333) | Comput. Methods Appl. Mech. Eng. | 2022 |
@@ -92,7 +93,7 @@ Paper lists follow the companion survey. Papers may appear in multiple categorie
 | 7 | PIML problems / methods / applications | [Physics-informed machine learning: A survey on problems, methods and applications](https://arxiv.org/pdf/2211.08064) | arXiv | 2022 |
 | 8 | hard-constrained neural fields | [Neural Fields with Hard Constraints of Arbitrary Differential Order](https://openreview.net/forum?id=oO1IreC6Sd) | NeurIPS | 2023 |
 | 9 | physics-informed computer vision | [Physics-informed computer vision: A review and perspectives](https://dl.acm.org/doi/10.1145/3689037) | ACM CSUR | 2024 |
-| 10 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://arxiv.org/abs/2402.07251) | arXiv | 2024 |
+| 10 | KKT-hPINN closed-form equality projection | [Physics-Informed Neural Networks with Hard Linear Equality Constraints](https://doi.org/10.1016/j.compchemeng.2024.108764) | Computers & Chemical Engineering | 2024 |
 | 11 | PINN techniques and trends | [Understanding physics-informed neural networks: techniques, applications, trends, and challenges](https://doi.org/10.3390/ai5030074) | AI | 2024 |
 | 12 | physics-informed diffusion training | [Physics-Informed Diffusion Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/096347b4efc264ae7f07742fea34af1f-Abstract-Conference.html) | ICLR | 2025 |
 | 13 | physics-informed ML survey | [When physics meets machine learning: A survey of physics-informed machine learning](https://doi.org/10.1007/s44379-025-00016-0) | ML Comput. Sci. Eng. | 2025 |

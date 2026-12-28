@@ -20,8 +20,8 @@
       },
       {
         "id": "li2025deep",
-        "section": "3.3.1",
-        "note": "Samples the Gaussian law conditioned on the stated linear equalities when the constraint covariance is invertible. Exactness applies to the variable conditioned in the forward pass."
+        "section": "3.3.4.restriction",
+        "note": "Conditions the final Gaussian denoising step on linear equalities. With invertible constraint covariance, the draw follows that transition's conditional law."
       },
       {
         "id": "jayaram2025linearly",

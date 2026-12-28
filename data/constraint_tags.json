@@ -1,5 +1,16 @@
 {
   "matches": {
+    "liu2026choquet": {"generation": ["physics-equations", "nonconvex-continuous"]},
+    "keller2026uncertainty": {"generation": ["boxes-polyhedra", "cones-ellipsoids", "general-convex-sets", "nonconvex-continuous"]},
+    "romer2025dpcc": {"generation": ["boxes-polyhedra", "physics-equations", "nonconvex-continuous"]},
+    "liang2026deconflow": {"generation": ["affine-equalities", "physics-equations"]},
+    "della2026hierarchical": {"generation": ["affine-equalities"]},
+    "hokamp2017lexically": {"generation": ["discrete-combinatorial", "sequence-rules"]},
+    "docekal2026copying": {"generation": ["discrete-combinatorial", "sequence-rules"]},
+    "lyu2026finite": {"generation": ["physics-equations"]},
+    "liu2026apsnet": {"prediction": ["boxes-polyhedra"]},
+    "anisimov2026pspo": {"prediction": ["discrete-combinatorial", "risk-distribution"]},
+    "lee2026librax": {"prediction": ["discrete-combinatorial"]},
     "paulus2021comboptnet": {"prediction": ["discrete-combinatorial"]},
     "wang2023softbarriers": {"prediction": ["risk-distribution"]},
     "agrawal2019differentiable": {"prediction": ["affine-equalities", "boxes-polyhedra", "cones-ellipsoids"]},

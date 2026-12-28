@@ -1971,7 +1971,7 @@ def build_formulas(data: dict) -> str:
             r' Projection alone need not produce any of these laws. For a positive-probability event, <a href="#formula-full-output-rejection">whole-output rejection</a> is the basic exact comparison.',
             [
                 Formula(
-                    "affine-conditional-gaussian", "Gaussian conditioning on affine equalities", "3.3.1",
+                    "affine-conditional-gaussian", "Gaussian conditioning on affine equalities", "3.3.4.restriction",
                     r"$\mathbf{z}\sim\mathcal{N}(\boldsymbol{\mu},\Sigma)$<br>"
                     r"$\mathbf{x}=\mathbf{z}+\Sigma A^\top(A\Sigma A^\top)^{-1}(\mathbf{b}-A\mathbf{z})$",
                     r"The sample satisfies $A\mathbf{x}=\mathbf{b}$ and follows the conditional Gaussian on that affine set. Ordinary Euclidean projection need not preserve this law.",
