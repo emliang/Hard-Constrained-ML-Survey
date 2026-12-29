@@ -1,0 +1,90 @@
+/* Compare the same quantity across methods, then follow a row to the full update. */
+.formulas-main { max-width: 1160px; }
+.formula-content .formula-page-head { padding-bottom: 0; border: 0; }
+.formula-layout .guide-toc { max-height: calc(100vh - 56px); overflow-y: auto; padding-left: 10px; margin-left: -10px; }
+.comparison-tabs { display: flex; gap: 26px; margin: 0 0 25px; border-bottom: 1px solid var(--rule-strong); }
+.comparison-tabs a { padding: 4px 0 9px; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: .94rem; }
+.comparison-tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--link); font-weight: 600; }
+.formula-comparison + .formula-comparison { margin-top: 32px; }
+.comparison-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 7px; }
+.comparison-heading h2 { font-family: var(--serif); font-size: 1.43rem; margin: 0; text-wrap: balance; }
+.comparison-heading > a { font-size: .8rem; white-space: nowrap; }
+.formulas-main .formula-comparison .katex { display: inline-block; white-space: nowrap; }
+.comparison-setup .katex { padding-inline-end: .14em; }
+.comparison-setup .method-name { white-space: nowrap; }
+#compare-skm .comparison-equation, #compare-hardnet .comparison-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 1.5em;
+}
+.formula-comparison th small { display: block; color: var(--muted); font-size: .8rem; font-weight: normal; }
+.comparison-setup { font-size: .94rem; line-height: 1.55; margin: 0 0 12px; }
+.comparison-equation, .comparison-term { color: var(--ink); overflow-x: auto; }
+.comparison-term { padding: 2px 0; }
+.comparison-term br { line-height: 1.65; }
+.comparison-equation { padding: 10px 12px; font-size: 1rem; text-align: center; background: var(--paper-alt); }
+.formula-comparison table { table-layout: fixed; background: transparent; }
+.formula-comparison table :is(th, td) { vertical-align: middle; line-height: 1.45; background: transparent; border: none; border-bottom: 1px solid var(--rule); padding: 10px 9px; }
+.formula-comparison table thead th { font-size: .8rem; padding-block: 7px; color: var(--muted); border-block: 1px solid var(--rule-strong); }
+.formula-comparison table :is(th, td):first-child { padding-left: 0; width: 21%; }
+.formula-comparison table :is(th, td):nth-child(2) { width: 34%; }
+.formula-comparison table :is(th, td):last-child { padding-right: 0; }
+.formula-comparison table tbody th { font-size: .9rem; overflow-wrap: anywhere; }
+.formula-comparison table tbody tr:hover { background: #f3f6f8; }
+.formula-comparison table tbody :is(th, td) .katex { font-size: 1.12em; }
+.formula-comparison .katex { font-size: 1.13em; }
+.formula-comparison .comparison-equation .katex { font-size: 1.18em; }
+.formula-entry .f-contract > div { grid-template-columns: 4.6rem minmax(0,1fr); }
+.formula-entry .f-eq { line-height: 1.95; }
+.formula-entry .f-eq .katex { font-size: 1.14em; }
+.f-contract .katex, .formula-condition .katex { font-size: 1.08em; }
+#compare-endpoint .comparison-equation { line-height: 2.15; }
+@media (min-width: 681px) {
+  #compare-weights table :is(th, td):first-child,
+  #compare-weights table :is(th, td):nth-child(2) { width: 19%; }
+  #compare-weights table :is(th, td):nth-child(3) { width: 33%; }
+  #compare-skm table :is(th, td):nth-child(2) { width: 35%; }
+  #compare-balance table :is(th, td):nth-child(2) { width: 40%; }
+  #compare-hardnet table :is(th, td):nth-child(2) { width: 36%; }
+}
+@media (min-width: 681px) and (max-width: 712px), (min-width: 821px) and (max-width: 935px) {
+  #compare-hardnet table :is(th, td):nth-child(2) { width: 42%; }
+}
+@media (max-width: 960px) {
+  .formula-comparison table { font-size: .875rem; }
+  .formula-comparison table :is(th, td):nth-child(2) { width: 38%; }
+}
+.formula-comparison table tbody tr:last-child > :is(td, th) { border-bottom: 1px solid var(--rule-strong); }
+.formulas-main [tabindex="-1"]:focus { outline: none; }
+.formulas-main [tabindex="-1"]:focus-visible > :is(h2,h3,h4,.comparison-heading,.f-name) { outline: 1px solid var(--link); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .comparison-tabs { justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+  .comparison-tabs a { display: flex; text-align: center; align-items: center; font-size: .83rem; line-height: 1.3; }
+  .comparison-heading h2 { font-size: 1.26rem; }
+  .comparison-equation { padding: 10px 4px; font-size: .87rem; }
+  .formula-comparison table, .formula-comparison tbody, .formula-comparison tr { display: block; }
+  .formula-comparison table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .formula-comparison table tr { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .formula-comparison table tbody tr :is(th, td):nth-child(n) { display: block; width: 100%; border: none; padding: 0; }
+  .formula-comparison .comparison-term { margin: 4px 0; font-size: .94rem; }
+  #compare-weights table tbody tr td {
+    display: grid;
+    grid-template-columns: 6.8rem minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+  }
+  #compare-weights td::before { content: attr(data-label); color: var(--muted); font-size: .8rem; }
+  .formula-entry .f-eq { font-size: .89rem; }
+  #compare-skm .comparison-equation { gap: 6px 1em; }
+  .formula-comparison th small { display: inline; margin-left: .6em; }
+  .formula-content .formula-page-head > h1 { font-size: clamp(1.28rem, 6.65vw, 1.8rem); }
+  .formula-comparison table tbody tr:last-child > :is(td, th) { border-bottom: none; }
+  .formula-comparison table tr:last-child { border-bottom: 1px solid var(--rule-strong); }
+}
+
+@media (max-width: 350px) {
+  .formula-comparison .comparison-equation .katex { font-size: 1.07em; }
+  #compare-skm .comparison-equation { flex-direction: column; }
+}

@@ -952,6 +952,284 @@ class Formula:
 FormulaGroup = tuple[str, str, str, list[Formula]]
 
 
+@dataclass(frozen=True)
+class FormulaComparison:
+    slug: str
+    label: str
+    title: str
+    page: int
+    setup: str
+    equation: str
+    columns: tuple[str, ...]  # Headers after the method name
+    rows: tuple[tuple[str, ...], ...]  # Formula slug, short name, one cell per header
+
+
+# The comparison view puts a shared calculation above the terms that vary.
+# Each row links back to a full Formula, which owns the sources and conditions.
+COMPARISONS = (
+    ("compare-prediction", "Prediction", "A", (
+        FormulaComparison(
+            "hardnet", "HardNet", "HardNet · From affine correction to screened nonlinear steps", 75,
+            r"The residual $\mathbf r_j$ is the difference between the current measurements and their clipped values. "
+            r"The update uses the rows in $S_j$ of both the residual and the measurement Jacobian $J_j$.",
+            r"$\boldsymbol\Delta_j\in\arg\min_{\boldsymbol\Delta}\ \|(\mathbf r_j+J_j\boldsymbol\Delta)_{S_j}\|_2^2"
+            r"+\delta\|\boldsymbol\Delta\|_2^2$"
+            r" $\mathbf s_{j+1}=\mathbf s_j+\boldsymbol\Delta_j$",
+            ("Jacobian, damping and rows", "How the correction changes"),
+            (
+                ("hardnet-aff", "HardNet-Aff", r"$J_j=A,\quad\delta=0$<br>All rows",
+                 r"When $A$ has full row rank, the minimum-norm step reaches the clipped values in one solve."),
+                ("hardnet-plus-plus", "HardNet++", r"$J_j=D\mathbf g(\mathbf s_j),\quad\delta>0$<br>All rows",
+                 r"Relinearize at each step and damp the update. Even a satisfied row contributes $(\nabla g_i^\top\boldsymbol\Delta)^2$ to the cost."),
+                ("screened-hardnet-plus-plus", "Screened HardNet++",
+                 r"$J_j=D\mathbf g(\mathbf s_j),\quad\delta>0$<br>"
+                 r"$S_j=S_{\rm always}\cup\{i\in I:m_{ij}\le\tau\}$",
+                 r"Keep equalities and unscreened rows. Drop a row in $I$ from both $J_j$ and $\mathbf r_j$ if its minimum scaled slack $m_{ij}$ across the batch exceeds $\tau$."),
+            ),
+        ),
+        FormulaComparison(
+            "caffnet", "CAffNet", "CAffNet · Reducing the candidate set", 74,
+            r"Let $d=\min(m,n)$ for $m$ inequalities in $n$ variables. Both layers keep a feasible input $\mathbf u$. "
+            r"Otherwise they build candidates from row subsets $S$ of $A\mathbf y\le\mathbf b$ with a shared learned vector $\mathbf w$. "
+            r"They test all $m$ inequalities and choose the feasible candidate minimizing $\|\mathbf v_S-\mathbf u\|_p$.",
+            r"$\mathbf v_S=\mathbf u+A_S^\dagger(\mathbf b_S-A_S\mathbf u)+(I-A_S^\dagger A_S)\mathbf w$",
+            ("Subsets tested", "Which sizes contribute?"),
+            (
+                ("caffnet", "CAffNet", r"$\displaystyle\sum_{k=1}^{d}\binom{m}{k}$",
+                 r"Use every size from $1$ to $d$. With six inequalities in three variables, this gives 41 subsets."),
+                ("caffnet-lite", "CAffNet-Lite", r"$\displaystyle\sum_{k\in\{1,d\}}\binom{m}{k}$",
+                 r"Keep only sizes $1$ and $d$. Skipping the 15 pairs leaves 26 subsets in the same example."),
+            ),
+        ),
+        FormulaComparison(
+            "skm", "SKM layers", "SKM layers · Row sampling and block correction", 77,
+            r"Use coordinates $\mathbf w$ that preserve equalities. For a row with normal $\mathbf a_i$, the signed residual is "
+            r"$r_i=\mathbf a_i^\top\mathbf w-b_i$. <span class='method-name'>T-SKM-Net</span> and <span class='method-name'>AT-SKM-Net</span> draw $\beta$ rows differently but apply the same single-row update to the most violated row in the sample $S$.",
+            r"$i^\star\in\arg\max_{i\in S}[r_i]_+$"
+            r" $\Delta\mathbf w=-\eta\,\dfrac{[r_{i^\star}]_+}{\|\mathbf a_{i^\star}\|_2^2}\mathbf a_{i^\star}$",
+            ("Constraint selection", "Correction"),
+            (
+                ("t-skm-net", "T-SKM-Net", r"Draw all $\beta$ rows uniformly.",
+                 r"At $\eta=1$ the step projects onto the selected halfspace."),
+                ("at-skm-net", "AT-SKM-Net",
+                 r"$p_i\propto\sigma(z_i)$<br>Draw $\lfloor\rho\beta\rfloor$ rows using activity logits $z_i$. Fill the remaining slots uniformly without replacement.",
+                 r"Activity scores change which rows compete. The step size still depends on the measured violation."),
+                ("convex-skm-net", "Convex-SKM-Net",
+                 r"$B=\operatorname{Top}_k\!\left(\dfrac{[r_i]_+}{\|\mathbf a_i\|_2}\right)$<br>"
+                 r"Rank supporting halfspaces of convex constraints by distance.",
+                 r"$\Delta\mathbf w=-U_B^\top\boldsymbol\lambda^J$<br>"
+                 r"Approximate the joint projection with $J$ dual steps using the normalized rows $U_B$ and their signed residuals."),
+            ),
+        ),
+        FormulaComparison(
+            "loop-lc", "LOOP-LC", "LOOP-LC · Scaling a coordinate or clipping a step", 75,
+            r"Start at an interior point $\mathbf p$ and write $\mathbf u=t\mathbf d$ with $t\ge0$ and unit direction $\mathbf d$. "
+            r"If the polyhedral boundary lies a finite distance $R$ along this ray, the gauge is $\gamma(\mathbf u)=t/R$.",
+            r"$\mathbf z_L=\mathbf p+r\mathbf d$",
+            ("Returned radius", "What the model predicts"),
+            (
+                ("loop-lc-gauge-map", "LOOP-LC", r"$r=R\|\mathbf u\|_\infty$",
+                 r"A coordinate in the unit box specifies a fraction of the finite distance to the boundary."),
+                ("generalized-gauge-clamp", "LOOP-LC 2.0", r"$r=\min\{t,R\}$",
+                 r'As in <a href="#formula-rayen">RAYEN</a>, clip only displacements that cross the boundary. On an unbounded ray every proposed step passes through unchanged.'),
+            ),
+        ),
+        FormulaComparison(
+            "bisection", "Bisection paths", "Bisection · Where does the search take place?", 79,
+            r"Start with $(\ell,r)=(0,1)$ on a path from a feasible anchor to the infeasible prediction $\widehat{\mathbf y}$. "
+            r"Test the midpoint in the original feasible set. Keep it as the lower endpoint if feasible and the upper endpoint otherwise.",
+            r"$a=(\ell+r)/2,\qquad \mathbf y=\boldsymbol\gamma(\ell_J)$ after $J$ steps",
+            ("Path in output space", "Effect"),
+            (
+                ("bisection-projection", "Bisection Projection", r"$\boldsymbol\gamma(a)=\mathbf p+a(\widehat{\mathbf y}-\mathbf p)$",
+                 r"Move on the line segment from the interior point $\mathbf p$ to the prediction."),
+                ("homeomorphic-projection", "Homeomorphic Projection",
+                 r"$\boldsymbol\gamma(a)=\Phi_{\mathbf x}\big(a\Phi_{\mathbf x}^{-1}(\widehat{\mathbf y})\big)$",
+                 r"Move along a straight line in learned coordinates. Its image can curve in output space, starting at $\Phi_{\mathbf x}(\mathbf0)$."),
+            ),
+        ),
+    )),
+    ("compare-continuous", "Continuous samples", "B", (
+        FormulaComparison(
+            "velocity", "Affine constraints", "Affine constraints · Project the state or the velocity?", 83,
+            r"Suppose $\mathbf x_k$ satisfies the fixed equalities $A\mathbf x=\mathbf b_{\mathbf c}$. "
+            r"Projecting the Euler proposal onto this affine set gives the same next state as removing the normal part of the proposed velocity.",
+            r"$\Pi_{\mathcal K_{\mathbf c}}(\mathbf x_k+\Delta t_k\widetilde{\mathbf v}_k)"
+            r"=\mathbf x_k+\Delta t_k(I-A^\dagger A)\widetilde{\mathbf v}_k$",
+            ("Quantity updated", "Effect"),
+            (
+                ("state-projection", "State projection", r"$\mathbf x_{k+1}=\Pi_{\mathcal K_{\mathbf c}}(\widetilde{\mathbf x}_{k+1})$",
+                 "Take the full Euler step first. Euclidean projection removes the resulting error in the equalities."),
+                ("affine-velocity-projection", "PerFlow", r"$\mathbf v_k=(I-A^\dagger A)\widetilde{\mathbf v}_k$",
+                 r"Project the velocity before stepping. Since $A\mathbf v_k=\mathbf0$, the equalities hold throughout the step."),
+                ("masked-observation-velocity", "Fixed observations", r"$\mathbf v_k=(\mathbf1-\mathbf m)\odot\widetilde{\mathbf v}_k$",
+                 r"When $A$ selects individual coordinates, the binary mask $\mathbf m$ simply freezes the observed entries."),
+            ),
+        ),
+        FormulaComparison(
+            "ray-steps", "Ray steps", "Ray steps · How far can the sampler move?", 86,
+            r'From a feasible point $\mathbf x_k$, choose a unit direction $\mathbf d_k$. In a polytope, the boundary distance $R_k$ '
+            r'can scale or limit a step, as in the two <a href="#compare-loop-lc">LOOP-LC variants</a>. A binary oracle requires a search along the segment.',
+            r"$\mathbf x_{k+1}=\mathbf x_k+s_k\mathbf d_k$",
+            ("Step length", "How the step is chosen"),
+            (
+                ("polyflow", "PolyFlow", r"$s_k=\alpha_k R_k,\quad 0\le\alpha_k\le1$",
+                 r"The model predicts a fraction of the available distance in its chosen direction."),
+                ("actsafeguard-step", "ActSafeGuard", r"$s_k=\min\{L_k,R_k\}$",
+                 r"Clip the proposed length $L_k$ only when the step crosses the boundary."),
+                ("binary-oracle-ray-step", "Binary oracle",
+                 r"$s_k=\begin{cases}L_k&\text{all checks pass}\\\ell_J&\text{otherwise}\end{cases}$",
+                 r"Scan up to $L_k$. At the first detected crossing, bisect the bracket $J$ times. Its feasible end $\ell_J$ gives the checked step length."),
+            ),
+        ),
+        FormulaComparison(
+            "balance", "Flow balance", "Flow balance · Preserving sampled leaks", 84,
+            r"Given sampled pipe flows $\mathbf w$ and leaks $\boldsymbol\ell$, construct flows $\mathbf f$ and leaks $\boldsymbol\ell'$ that balance the network. "
+            r"Let $C=[A\ B]$ with $A$ of full row rank.",
+            r"$\mathbf r=A\mathbf w+B\boldsymbol\ell,\qquad A\mathbf f+B\boldsymbol\ell'=\mathbf0$",
+            ("Output construction", "Effect on leaks"),
+            (
+                ("joint-balance-projection", "Joint projection",
+                 r"$\dbinom{\mathbf f}{\boldsymbol\ell'}=\dbinom{\mathbf w}{\boldsymbol\ell}-C^\dagger\mathbf r$",
+                 r"Flows and leaks share the correction. For independent standard Gaussian inputs this can reduce the variance of the leaks."),
+                ("deconflow", "DeConFlow",
+                 r"$\mathbf f=(I-A^\dagger A)\mathbf w-A^\dagger B\boldsymbol\ell$<br>$\boldsymbol\ell'=\boldsymbol\ell$",
+                 r"The first term redistributes flow without changing the balance. The second supplies exactly the sampled leaks."),
+            ),
+        ),
+        FormulaComparison(
+            "endpoint", "Endpoint correction", "Endpoint correction · Updating the sampling step", 85,
+            r"Both samplers estimate a clean endpoint $\widehat{\mathbf x}$ from the proposal $\widetilde{\mathbf x}_{k+1}$ and find a feasible endpoint $\mathbf y^\star$. "
+            r"At intermediate steps they scale the correction by $\alpha$, the coefficient of the clean sample at $t_{k+1}$, and add it to the proposal. "
+            r"The last step returns $\mathbf y^\star$.",
+            r"$\mathbf y^\star\in\arg\min_{\mathbf y\in\mathcal K_{\mathbf c}}\bigl[C(\mathbf y)"
+            r"+\dfrac{\rho\alpha^2}{2\Delta t_k}\|\mathbf y-\widehat{\mathbf x}\|_2^2\bigr]$<br>"
+            r"$\mathbf x_{k+1}=\widetilde{\mathbf x}_{k+1}+\alpha(\mathbf y^\star-\widehat{\mathbf x})$",
+            ("Penalty factor", "Cost of moving the endpoint"),
+            (
+                ("hardflow-terminal-control", "HardFlow", r"$\rho=\lambda_{\rm oc}$",
+                 "The control weight sets the displacement penalty for a deterministic Euler proposal."),
+                ("direct-terminal-solve", "DiRecT", r"$\rho=1/(\lambda g^2)$",
+                 r"With cost weight $\lambda>0$, a larger diffusion variance $g^2\Delta t_k$ makes the same displacement cheaper."),
+            ),
+        ),
+        FormulaComparison(
+            "weights", "Particle weights", "Particle weights · Proposals and terminal targets", 86,
+            r"Start each particle with weight $\psi_0(\mathbf x_0)$ and multiply by $G_{k+1}$ after each move. "
+            r"The first ratio corrects for using proposal $Q$ in place of the base transition $P$. "
+            r"The second guides resampling. Multiplying the potential ratios by the initial weight leaves only $\psi_N$.",
+            r"$G_{k+1}=\dfrac{P(\mathbf x'\mid\mathbf x)}{Q(\mathbf x'\mid\mathbf x)}"
+            r"\dfrac{\psi_{k+1}(\mathbf x')}{\psi_k(\mathbf x)}$",
+            ("Proposal", "Intermediate potential", "Terminal weight"),
+            (
+                ("twisted-diffusion-weights", "TDS", r"Guided by $\nabla\log\psi_k$",
+                 r"$\psi_k$ estimates the terminal likelihood.",
+                 r"$W_{\mathbf c}(\mathbf x_N)$<br>Target likelihood"),
+                ("feynman-kac-steering", "Feynman–Kac steering\nDifference potential", r"$Q=P$",
+                 r"$e^{\lambda r_k(\mathbf x_k)}$<br>Weight by the change in estimated reward $r_{k+1}-r_k$.",
+                 r"$e^{\lambda r(\mathbf x_N)}$<br>Finite rewards give positive weights."),
+                ("ua-smc", "UA-SMC", r"$Q=P$",
+                 r"$\sigma(\alpha_k m(\widehat{\mathbf x}_{T\mid k}))$<br>Increasing $\alpha_k$ sharpens the test on the estimated margin $m$.",
+                 r"$\mathbf1_{\mathcal K_{\mathbf c}}(\mathbf x_N)$<br>Only feasible samples retain weight."),
+            ),
+        ),
+    )),
+    ("compare-discrete", "Discrete outputs", "C", (
+        FormulaComparison(
+            "tokens", "Token proposals", "Token proposals · The probability of a valid suffix", 88,
+            r"After a prefix $\mathbf u$, the language model assigns probability $p_a$ to token $a$. "
+            r"For a fixed sequence length, exact conditioning also accounts for the probability $H_a^{\rm LM}$ that the model generates a valid suffix after $a$. "
+            r"A hidden Markov model provides the corresponding estimates $r_a$ and $H_a^r$.",
+            r"$q^\star(a\mid\mathbf u)\propto p_a H_a^{\rm LM}$",
+            ("Relative token weight", "How completions affect the draw"),
+            (
+                ("grammar-token-mask", "Legality mask", r"$p_a\,\mathbf1\{a\in\mathcal A_i\}$",
+                 r"Keep the set $\mathcal A_i$ of tokens that admit a valid completion. Their relative odds stay the same."),
+                ("ctrl-g", "Ctrl-G", r"$p_a H_a^r$",
+                 "Favor tokens whose valid completions carry more probability under the proxy."),
+                ("p-gcd", "P-GCD", r"$p_a^w(r_a H_a^r)^{1-w},\quad 0<w<1$",
+                 r'Blend the base token scores with the proxy’s conditional scores. <a href="#compare-weights">Particle weights</a> correct the proposal to target the conditioned language model.'),
+            ),
+        ),
+        FormulaComparison(
+            "beams", "Beam allocation", "Beam allocation · Which prefixes compete?", 87,
+            r"A prefix can drop out of a beam before it completes a required phrase. For $m$ required tokens, the number of retained prefixes $|\mathcal B_t|$ "
+            r"depends on how the search groups them and whether $b$ slots go to each group or to the entire beam.",
+            "",
+            ("Total capacity", "How slots are allocated"),
+            (
+                ("state-beams", "State beams", r"$|\mathcal B_t|\le b|\mathcal S|$",
+                 r"Each automaton state in $\mathcal S$ gets $b$ slots. Prefixes covering different phrases can survive in separate beams."),
+                ("grid-beam-search", "Grid beam search", r"$|\mathcal B_t|\le b(m+1)$",
+                 r"Each coverage count from $0$ to $m$ gets $b$ slots. Prefixes covering the same number of required tokens compete."),
+                ("dynamic-beam-allocation", "Dynamic allocation", r"$|\mathcal B_t|\le\sum_j b_{t,j}\le b$",
+                 r"Coverage groups share $b$ slots. At step $t$, group $j$ receives $b_{t,j}$ slots and releases any it cannot fill."),
+            ),
+        ),
+        FormulaComparison(
+            "factors", "Field constraints", "Field constraints · Existence and probability mass", 90,
+            r"Let $\mathcal X_v$ contain all completions of the fixed fields with $x_i=v$. "
+            r"The Boolean function $F$ checks all the rules on a completed record.",
+            "",
+            ("Elimination over completions", "How the result is used"),
+            (
+                ("factorspec-support", "FactorSpec\nAutoregressive", r"$\displaystyle\bigvee_{\mathbf x\in\mathcal X_v} F(\mathbf x)$",
+                 r"A single valid completion makes $v$ eligible for field $i$."),
+                ("factordlm-mass", "FactorDLM\nMasked diffusion", r"$\displaystyle\sum_{\mathbf x\in\mathcal X_v} r_k(\mathbf x)F(\mathbf x)$",
+                 r"Sum the current proposal mass $r_k$ of valid completions. Normalizing over $v$ gives the field marginal for this step when the total is positive."),
+            ),
+        ),
+    )),
+)
+
+
+COMPARISON_FOR = {
+    slug: group for _, _, _, groups in COMPARISONS for group in groups
+    for slug, *_ in group.rows
+}
+
+
+def _render_comparisons(pdf_url: str) -> str:
+    parts = []
+    for anchor, label, appendix, groups in COMPARISONS:
+        parts.append(f'<section class="formula-output" id="{anchor}" tabindex="-1" aria-label="{esc(label)}">')
+        for group in groups:
+            heading = f"compare-{group.slug}"
+            title = esc(group.title).replace(" · ", "&nbsp;· ")
+            source = (
+                f'<a href="{esc(pdf_url)}#page={group.page}" target="_blank" rel="noopener noreferrer">'
+                f'Appendix {appendix} · p. {group.page}&nbsp;↗</a>' if pdf_url else ""
+            )
+            parts.append(
+                f'<section class="formula-group formula-comparison" id="{heading}" tabindex="-1">'
+                f'<div class="comparison-heading"><h2 id="{heading}-title">{title}</h2>'
+                f'{source}</div>'
+                f'<p class="comparison-setup">{_escape_inline_math(group.setup)}</p>'
+            )
+            if group.equation:
+                parts.append(f'<div class="comparison-equation">{_escape_inline_math(group.equation)}</div>')
+            headers = "".join(f'<th scope="col">{esc(title)}</th>' for title in group.columns)
+            parts.append(
+                f'<table aria-labelledby="{heading}-title"><thead><tr><th scope="col">Method</th>'
+                f'{headers}</tr></thead><tbody>'
+            )
+            for slug, name, *cells in group.rows:
+                if len(cells) != len(group.columns):
+                    raise ValueError(f"Wrong number of comparison cells for {slug}")
+                method, _, context = name.partition("\n")
+                subtitle = f'<small>{esc(context)}</small>' if context else ""
+                parts.append(f'<tr><th scope="row"><a href="#formula-{slug}">{esc(method)}</a>{subtitle}</th>')
+                for title, cell in zip(group.columns, cells):
+                    parts.append(
+                        f'<td data-label="{esc(title)}"><div class="comparison-term">'
+                        f'{_escape_inline_math(cell)}</div></td>'
+                    )
+                parts.append('</tr>')
+            parts.append('</tbody></table></section>')
+        parts.append('</section>')
+    return "".join(parts)
+
+
 def _render_formula_chapter(
     slug: str, title: str, choices: list[tuple[str, str]] | None = None,
     jumps: dict[str, list[tuple[str, str]]] | None = None,
@@ -975,7 +1253,7 @@ def _render_formula_rows(
     section_index: dict[str, dict],
     *,
     heading_level: int = 3,
-    result_label: str = "Guarantee",
+    result_label: str = "Result",
     details: dict[str, str] | None = None,
 ) -> str:
     groups: list[str] = []
@@ -987,7 +1265,9 @@ def _render_formula_rows(
         for row in rows:
             tag = _sec_tag(row.section, site_prefix, section_index) if row.section else ""
             code = f'<a href="{esc(row.code)}">Reference code</a>' if row.code else ""
-            links = f'<span class="f-links">{code}{tag}</span>' if code or tag else ""
+            group = COMPARISON_FOR.get(row.slug)
+            compare = f'<a href="#compare-{group.slug}">Compare methods</a>' if group else ""
+            links = f'<span class="f-links">{compare}{code}{tag}</span>' if compare or code or tag else ""
             note = details.get(row.anchor, "") if details else ""
             items.append(
                 f'<li class="formula-entry" id="{row.anchor}" tabindex="-1">'
@@ -1088,8 +1368,7 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "linear-inequalities", "Linear inequalities",
-            r"For bounds on $A\mathbf y_L$, box projection clips coordinates ($A=I$); HardNet-Aff clips measurements and lifts the change;"
-            r" CAffNet selects among feasible candidates. Vertex and ray combinations construct an output; T-SKM-Net corrects the most violated row in a random subset.",
+            r"Box projection clips coordinates. For general linear inequalities, a layer can adjust measurements, construct a feasible candidate or correct selected rows.",
             [
                 Formula(
                     "box-projection", "Box projection", "2.2.1",
@@ -1117,30 +1396,47 @@ def build_formulas(data: dict) -> str:
                 ),
                 Formula(
                     "hardnet-aff", "HardNet-Aff", "2.2.1",
-                    r"$\mathbf{y}_L = \mathbf{u} + A^\dagger[\operatorname{clip}(A\mathbf{u}) - A\mathbf{u}]$",
-                    r"Returns a prediction whose measurements $A\mathbf{y}_L$ equal the clipped targets.",
-                    r"Full row rank for $A$; clip componentwise to nonempty intervals.",
-                    _formula_ref("Paper", "https://arxiv.org/html/2410.10807v4#S4.E5", "Eq. 5"),
+                    r"$\mathbf r=A\mathbf u-\operatorname{clip}(A\mathbf u)$<br>"
+                    r"$\mathbf y_L=\mathbf u-A^\dagger\mathbf r$",
+                    r"The minimum-norm correction gives $A\mathbf y_L=\operatorname{clip}(A\mathbf u)$ in one step.",
+                    r'$A$ has full row rank. Clip each measurement to its nonempty interval. For nonlinear measurements, see <a href="#formula-hardnet-plus-plus">HardNet++</a>.',
+                    _formula_ref("HardNet", "https://www.jmlr.org/papers/volume27/25-2409/25-2409.pdf#page=8", "Eq. 5"),
                 ),
                 Formula(
                     "caffnet", "CAffNet", "2.2.1",
-                    r"$\mathbf{v}_S = \mathbf{u} + A_S^\dagger(\mathbf{b}_S - A_S\mathbf{u}) + (I - A_S^\dagger A_S)\mathbf{w}$<br>"
-                    r"$\mathbf{y}_L = \mathbf{u}$ if $A\mathbf{u}\le\mathbf{b}$, else $\mathbf{v}_{S^\star}$, &nbsp;"
-                    r"$S^\star\in\arg\min_{S:\,A\mathbf{v}_S\le\mathbf{b}}\|\mathbf{v}_S - \mathbf{u}\|_p$",
-                    "Returns the original feasible prediction or the closest feasible point in the candidate list, not a metric projection over the full polyhedron.",
-                    r"The full method uses shared learned $\mathbf w$ and all row subsets $1\le |S|\le\min(m,n)$."
-                    r" Theorem 3.4 assumes continuous $A(\mathbf x),\mathbf b(\mathbf x)$ and nonempty feasible sets. Verify candidate coverage separately if pruning.",
-                    _formula_ref("Zhao et al.", "https://arxiv.org/html/2605.24437v2#S3.SS2", "Eq. 7, Lemma 3.3 and Thm. 3.4; adapted"),
+                    r"$1\le |S|\le d,\quad P_S=I-A_S^\dagger A_S$<br>"
+                    r"$\mathbf v_S=\mathbf u+A_S^\dagger(\mathbf b_S-A_S\mathbf u)+P_S\mathbf w$<br>"
+                    r"$S^\star\in\arg\min_{S:\,A\mathbf v_S\le\mathbf b}\|\mathbf v_S-\mathbf u\|_p$",
+                    r"Keep $\mathbf u$ if feasible. Otherwise return $\mathbf v_{S^\star}$, the nearest feasible candidate in the list.",
+                    r"For $A\in\mathbb R^{m\times n}$, set $d=\min(m,n)$. All subsets share the learned $\mathbf w$. The construction assumes a nonempty polyhedron and continuous $A(\mathbf x),\mathbf b(\mathbf x)$.",
+                    _formula_ref("CAffNet", "https://arxiv.org/html/2605.24437v2#S3.SS2", "Eq. 7, Lemma 3.3 and Thm. 3.4"),
                 ),
                 Formula(
-                    "t-skm-net", "Correct one sampled affine row (T-SKM-Net)", "2.2.3",
+                    "caffnet-lite", "CAffNet-Lite", "2.2.1",
+                    r"$\mathcal S_{\rm Lite}=\{S:|S|\in\{1,d\}\}$<br>"
+                    r"$S^\star\in\arg\min_{S\in\mathcal S_{\rm Lite}:\,A\mathbf v_S\le\mathbf b}\|\mathbf v_S-\mathbf u\|_p$",
+                    r"Lite skips intermediate subset sizes. It keeps feasible inputs and otherwise selects the closest candidate that passes all $m$ inequalities.",
+                    r'Use the <a href="#formula-caffnet">CAffNet</a> candidates and feasibility test with $d=\min(m,n)$. For $d\le 2$ the two lists coincide.',
+                    _formula_ref("CAffNet-Lite", "https://arxiv.org/html/2605.26534v1#S3.SS1", "§III-A, Eqs. 7–9"),
+                ),
+                Formula(
+                    "t-skm-net", "T-SKM-Net", "2.2.3",
                     r"$r_i(\mathbf w)=\mathbf a_i^\top\mathbf w-b_i$<br>"
                     r"$i^\star\in\arg\max_{i\in S}[r_i(\mathbf w)]_+$<br>"
                     r"$\mathbf w^+=\mathbf w-\eta\,\dfrac{[r_{i^\star}(\mathbf w)]_+}{\|\mathbf a_{i^\star}\|_2^2}\mathbf a_{i^\star}$",
-                    "Decoding preserves the equalities. Unit relaxation projects onto the selected halfspace; it does not enforce all inequalities in a fixed number of steps.",
-                    skm_coordinates + r" Start at $\mathbf w=0$. Select the largest raw violation in the sampled subset $S$, use a nonzero row for a nonzero correction, and take $0<\eta<2$. Check all original inequalities on return."
-                    ' <a href="#row-block-corrections">Compare with convex block correction</a>.',
-                    _formula_ref("T-SKM-Net", "https://ojs.aaai.org/index.php/AAAI/article/download/38459/42421#page=3", "Alg. 1, lines 2–16; survey Appendix A notation"),
+                    r"Sample $\beta$ rows uniformly and correct the largest raw violation. At $\eta=1$ this projects onto the selected halfspace while preserving the equalities.",
+                    skm_coordinates + r" Start at $\mathbf w=\mathbf 0$. Use a nonzero row for a correction and $0<\eta<2$. Check all inequalities at the final iterate."
+                    ' <a href="#row-block-corrections">Compare row and block updates</a>.',
+                    _formula_ref("T-SKM-Net", "https://ojs.aaai.org/index.php/AAAI/article/download/38459/42421#page=3", "Alg. 1, lines 8–10"),
+                ),
+                Formula(
+                    "at-skm-net", "AT-SKM-Net", "2.2.3",
+                    r"$p_i=\dfrac{\sigma(z_i)}{\sum_\ell\sigma(z_\ell)},\quad k=\lfloor\rho\beta\rfloor$<br>"
+                    r"$S=S_{\rm guided}\cup S_{\rm uniform}$<br>"
+                    r"$i^\star\in\arg\max_{i\in S}[r_i(\mathbf w)]_+$",
+                    r'Predicted activity changes which rows compete. The largest measured violation still determines the <a href="#formula-t-skm-net">T-SKM-Net correction</a>.',
+                    r"Apply the sigmoid $\sigma$ to graph-predicted activity logits $z_i$. Draw $k$ rows with weights $p_i$, then draw $\beta-k$ uniformly from the remaining rows, with $0<\rho\le1$.",
+                    _formula_ref("AT-SKM-Net", "https://arxiv.org/html/2609.30088v1#S4.SS1", "§4.1.1, Eqs. 3 and 6"),
                 ),
             ],
         ),
@@ -1196,17 +1492,15 @@ def build_formulas(data: dict) -> str:
             "The original inequalities may be nonlinear. Supporting halfspaces are an intermediate approximation, not the original constraints.",
             [
                 Formula(
-                    "convex-skm-net", "Block halfspace correction (Convex-SKM-Net)", "2.2.3",
-                    r"$\mathbf a_i\in\partial g_i(\mathbf w),\quad b_i=\mathbf a_i^\top\mathbf w-g_i(\mathbf w)$<br>"
-                    r"$\mathbf r_B=U_B\mathbf w-\boldsymbol\beta_B$<br>"
-                    r"$\boldsymbol\lambda^{j+1}=[\boldsymbol\lambda^j+(\mathbf r_B-U_BU_B^\top\boldsymbol\lambda^j)/L_B]_+$<br>"
+                    "convex-skm-net", "Convex-SKM-Net", "2.2.3",
+                    r"$\mathbf a_i\in\partial g_i(\mathbf s),\quad b_i=\mathbf a_i^\top\mathbf s-g_i(\mathbf s)$<br>"
+                    r"$\mathbf r_B=U_B\mathbf w-\boldsymbol\beta_B,\quad G_B=U_BU_B^\top$<br>"
+                    r"$\boldsymbol\lambda^{j+1}=\left[\boldsymbol\lambda^j+\dfrac{\mathbf r_B-G_B\boldsymbol\lambda^j}{L_B}\right]_+$<br>"
                     r"$\mathbf w^+=\mathbf w-U_B^\top\boldsymbol\lambda^J$",
-                    "Each supporting halfspace contains the feasible set. A fixed number of dual steps approximates projection onto the block with the largest normalized violations. Convergence of the outer iterates does not certify feasibility after a fixed number of steps.",
-                    skm_coordinates + r" Use convex $g_i$ in the reduced coordinates. $U_B,\boldsymbol\beta_B$ are the normalized selected rows and offsets; start the Euclidean dual block at $\boldsymbol\lambda^0=0$."
-                    r" Use $0<\lambda_{\max}(U_BU_B^\top)\le L_B\le\bar L$ for nonzero blocks; skip zero blocks."
-                    r" Uncapped convergence assumes exact arithmetic, a nonempty feasible set and bounded violated-row subgradients. Check the original residuals at a finite stop."
-                    ' <a href="#row-block-corrections">Compare with single-row correction</a>.',
-                    _formula_ref("Convex-SKM-Net", "https://arxiv.org/html/2610.38197v1#S3", "Eqs. 2–4, Alg. 1, Cor. 4.2; Euclidean block"),
+                    r"At outer iterate $\mathbf s$, each supporting halfspace contains the feasible set. The inner steps approximate projection onto the block $B$ with the largest normalized violations. Check the original $g_i$ at a finite stop.",
+                    skm_coordinates + r" For convex $g_i$, normalize each nonzero row and bound by $\|\mathbf a_i\|_2$ to form $U_B,\boldsymbol\beta_B$. Keep $\mathbf r_B$ signed. Start at $\boldsymbol\lambda^0=\mathbf0$ and use $\lambda_{\max}(G_B)\le L_B\le\bar L$ for nonzero blocks. Skip zero blocks."
+                    ' <a href="#row-block-corrections">Compare row and block updates</a>.',
+                    _formula_ref("Convex-SKM-Net", "https://arxiv.org/html/2610.38197v1#S3", "Eqs. 2–4 and Alg. 1, Euclidean block"),
                 ),
             ],
         ),
@@ -1225,10 +1519,10 @@ def build_formulas(data: dict) -> str:
                 ),
                 Formula(
                     "generalized-gauge-clamp", "Candidate gauge clamp (LOOP-LC 2.0)", "2.2.1",
-                    r"$\gamma(\mathbf r)=\max_i\frac{a_i^\top\mathbf r}{b_i-a_i^\top\mathbf p}$<br>"
-                    r"$\mathbf z_L=\mathbf p+\frac{\mathbf r}{\max\{1,\gamma(\mathbf r)\}}$",
-                    r"Keeps the feasible candidate $\mathbf p+\mathbf r$ unchanged; otherwise resizes the displacement to the boundary. It is not a nearest-point projection.",
-                    r"Polytope $a_i^\top\mathbf z\le b_i$ and strictly interior $\mathbf p$. Here $\mathbf r$ is a candidate displacement, not a reference-cube coordinate.",
+                    r"$\gamma(\mathbf u)=\max_i\frac{a_i^\top\mathbf u}{b_i-a_i^\top\mathbf p}$<br>"
+                    r"$\mathbf z_L=\mathbf p+\frac{\mathbf u}{\max\{1,\gamma(\mathbf u)\}}$",
+                    r"If $\mathbf p+\mathbf u$ is feasible, the layer keeps it. Otherwise it clips the displacement along the same ray to reach the boundary.",
+                    r"Use a polyhedron with rows $a_i^\top\mathbf z\le b_i$ and strictly interior $\mathbf p$. Here $\mathbf u$ is the proposed displacement.",
                     _formula_ref("Li and Mohammadi", "https://arxiv.org/html/2311.04838v1#S3.E9", "Eqs. 8–9"),
                 ),
                 Formula(
@@ -1247,11 +1541,11 @@ def build_formulas(data: dict) -> str:
                 ),
                 Formula(
                     "loop-lc-gauge-map", "Gauge map (LOOP-LC)", "2.3.3",
-                    r"$\gamma(\mathbf v)=\max_i\frac{a_i^\top\mathbf v}{b_i-a_i^\top\mathbf p}$<br>"
-                    r"$\mathbf z_L=\mathbf p+\frac{\|\mathbf v\|_\infty}{\gamma(\mathbf v)}\,\mathbf v$",
-                    "Maps a reference coordinate into the reduced feasible polytope. Unlike radial correction, it does not start from an output-space prediction.",
-                    r"Use the same centered gauge as the candidate clamp, but with a reference vector $\|\mathbf v\|_\infty\le1$."
-                    r" Requires a bounded polytope and strictly interior $\mathbf p$; define $\mathbf z_L=\mathbf p$ at $\mathbf v=\mathbf0$.",
+                    r"$\gamma(\mathbf u)=\max_i\frac{a_i^\top\mathbf u}{b_i-a_i^\top\mathbf p}$<br>"
+                    r"$\mathbf z_L=\mathbf p+\frac{\|\mathbf u\|_\infty}{\gamma(\mathbf u)}\,\mathbf u$",
+                    r"The reference coordinate selects a fraction $\|\mathbf u\|_\infty$ of the distance from the anchor to the boundary.",
+                    r"Use the centered gauge with a reference vector $\|\mathbf u\|_\infty\le1$."
+                    r" In a bounded polytope with strictly interior $\mathbf p$, set $\mathbf z_L=\mathbf p$ at $\mathbf u=\mathbf0$.",
                     _formula_ref("Paper", "https://arxiv.org/html/2208.10611v3#S5.SS2", "Eqs. 9, 11"),
                 ),
                 Formula(
@@ -1291,7 +1585,7 @@ def build_formulas(data: dict) -> str:
                     r"$\mathbf y_L=[\mathcal A_{\mathbf u}(\mathbf s_J)]_{\mathbf y}$",
                     r"The final affine map pairs $\mathbf y_L$ with $F(\mathbf y_L)$. Only the separate $\mathbf v$ step enforces positive semidefiniteness. At finite depth, check the smallest eigenvalue of $F(\mathbf y_L)$ against tolerance.",
                     r"Use a symmetric affine $F$, $\sigma>0$ and input state $\bar{\mathbf s}=(\bar{\mathbf y},\operatorname{vec}\bar X)$. The map $\mathcal P_+$ keeps the vector and clips negative matrix eigenvalues to zero.",
-                    _formula_ref("LMI-Net", "https://arxiv.org/html/2604.05374v1#S3.SS3", "Eqs. 9, 11, 15 and Alg. 1; survey Appendix A, Eqs. 45–46"),
+                    _formula_ref("LMI-Net", "https://arxiv.org/html/2604.05374v1#S3.SS3", "Eqs. 9, 11, 15 and Alg. 1"),
                 ),
             ],
         ),
@@ -1354,39 +1648,48 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "nonlinear-inequalities", "Nonlinear inequalities",
-            r"HardNet++ fits a clipped residual with a damped Jacobian step."
-            r' A general nonlinear linearization need not contain the original feasible set, unlike the construction for <a href="#general-convex-inequalities">convex inequalities</a>.',
+            r'Both variants of HardNet++ linearize the measurements at each step. They differ in which rows enter the solve.',
             [
                 Formula(
                     "hardnet-plus-plus", "HardNet++", "2.2.3",
-                    r"$\mathbf{r}_j = \mathbf{g}(\mathbf{s}_j) - \operatorname{clip}(\mathbf{g}(\mathbf{s}_j)),\quad J_j = D\mathbf{g}(\mathbf{s}_j)$<br>"
-                    r"$\mathbf{s}_{j+1} = \mathbf{s}_j - J_j^\top(J_jJ_j^\top + \delta I)^{-1}\mathbf{r}_j$",
-                    r"The residual $\mathbf{r}_J$ reports constraint violation at the returned iterate. A fixed number of updates alone does not guarantee feasibility.",
-                    r"Differentiable $\mathbf{g}$, start $\mathbf{s}_0=\mathbf{u}$, and $\delta>0$; the $\delta=0$ affine full-row-rank case recovers HardNet-Aff.",
-                    _formula_ref("Paper", "https://arxiv.org/html/2604.19669v2#S3.E4", "Eq. 4"),
+                    r"$\mathbf r_j=\mathbf g(\mathbf s_j)-\operatorname{clip}(\mathbf g(\mathbf s_j))$<br>"
+                    r"$J_j=D\mathbf g(\mathbf s_j),\quad H_j=J_jJ_j^\top+\delta I$<br>"
+                    r"$\mathbf s_{j+1}=\mathbf s_j-J_j^\top H_j^{-1}\mathbf r_j$",
+                    r"All measurement rows enter the damped step. Even a satisfied row penalizes movement along its gradient. The final residual $\mathbf r_J$ measures the remaining violation.",
+                    r'Start at $\mathbf s_0=\mathbf u$ with differentiable $\mathbf g$ and $\delta>0$. For $\mathbf g(\mathbf s)=A\mathbf s$ with full row rank, setting $\delta=0$ recovers <a href="#formula-hardnet-aff">HardNet-Aff</a>.',
+                    _formula_ref("HardNet++", "https://arxiv.org/pdf/2604.19669#page=3", "Eqs. 4 and 10"),
+                ),
+                Formula(
+                    "screened-hardnet-plus-plus", "Screened HardNet++", "2.2.3",
+                    r"$m_{ij}=\min_b\{d_{ij}^{(b)}/a_i^{(b)}\}$<br>"
+                    r"$S_j=S_{\rm always}\cup\{i\in I:m_{ij}\le\tau\}$<br>"
+                    r"$\widetilde J_j=(J_j)_{S_j},\quad\widetilde{\mathbf r}_j=(\mathbf r_j)_{S_j}$",
+                    r'Use these rows in the <a href="#formula-hardnet-plus-plus">HardNet++ step</a>. A row near or beyond a bound for any sample stays in the solve for the entire batch.',
+                    r"For eligible inequalities $i\in I$, $d_{ij}^{(b)}$ is sample $b$'s smallest signed slack. Scale by the interval half-width $a_i^{(b)}>0$ or a positive one-sided scale. Keep equalities and unscreened rows in $S_{\rm always}$. Use $0\le\tau\le1$.",
+                    _formula_ref("Screened HardNet++", "https://arxiv.org/html/2611.41793v1#S3", "Eqs. 5–7"),
                 ),
             ],
         ),
         (
             "other-continuous-sets", "Nonconvex sets with a membership test",
-            r"Both methods bisect from a feasible anchor toward the same candidate $\mathbf u$."
-            r" They differ in the path $\boldsymbol\gamma$, not in which feasible set is checked.",
+            r"For an infeasible prediction $\widehat{\mathbf y}$, start with $(\ell_0,r_0)=(0,1)$ and test $a_j=(\ell_j+r_j)/2$. "
+            r"If $\boldsymbol\gamma(a_j)\in\mathcal K_{\mathbf x}$, replace the lower endpoint by $a_j$. Otherwise replace the upper endpoint. "
+            r"Both paths return the last checked feasible endpoint. A feasible prediction passes through unchanged.",
             [
                 Formula(
-                    "bisection-projection", "Bisection projection", "2.4.3",
-                    r"$\mathbf{x}(\alpha)=\mathbf{p}+\alpha(\mathbf{u}-\mathbf{p}),\quad (a,b)=(0,1)$<br>"
-                    r"$m=(a+b)/2;\quad a\gets m\ \text{if }\mathbf{x}(m)\in\mathcal{K},\ \text{else }b\gets m$<br>"
-                    r"$\mathbf{y}_L=\mathbf{x}(a)$ after the last step.",
-                    "Returns the checked feasible endpoint, not necessarily the nearest point or the farthest feasible point along a nonmonotone path.",
-                    r"For an infeasible candidate $\mathbf{u}$, use a valid interior point $\mathbf{p}$ and reliable membership checks. Leave feasible candidates unchanged.",
+                    "bisection-projection", "Bisection Projection", "2.4.3",
+                    r"$\boldsymbol\gamma(a)=\mathbf p+a(\widehat{\mathbf y}-\mathbf p)$<br>"
+                    r"$\mathbf y=\boldsymbol\gamma(\ell_J)$",
+                    "The returned point lies on the straight segment. When the segment crosses several feasible intervals, bisection can miss the one closest to the prediction.",
+                    r"Start at an interior point $\mathbf p$ and test membership in $\mathcal K_{\mathbf x}$ at each step.",
                     _formula_ref("Liang and Chen", "https://raw.githubusercontent.com/mlresearch/v267/main/assets/liang25b/liang25b.pdf#page=4", "Eq. 2, Alg. 1"),
                 ),
                 Formula(
                     "homeomorphic-projection", "Homeomorphic Projection (H-Proj)", "2.4.3",
-                    r"$\boldsymbol\gamma(a)=\Phi_{\mathbf x}(a\,\Phi_{\mathbf x}^{-1}(\mathbf u))$<br>"
-                    r"$\mathbf y_L=\boldsymbol\gamma(a_J)$",
-                    r"Returns the checked feasible point $\boldsymbol\gamma(a_J)$, not necessarily the nearest point. The learned map changes the search path, not the feasibility test.",
-                    r"Use an invertible $\Phi_{\mathbf x}$ and verify that $\Phi_{\mathbf x}(\mathbf 0)$ is feasible. Test each candidate in the original set. Return an already feasible $\mathbf u$ unchanged.",
+                    r"$\boldsymbol\gamma(a)=\Phi_{\mathbf x}\big(a\,\Phi_{\mathbf x}^{-1}(\widehat{\mathbf y})\big)$<br>"
+                    r"$\mathbf y=\boldsymbol\gamma(\ell_J)$",
+                    "The learned map can bend the search path in output space. The same membership test certifies the returned point.",
+                    r"Use an invertible $\Phi_{\mathbf x}$ with a feasible $\Phi_{\mathbf x}(\mathbf0)$. Check each mapped midpoint in the original set.",
                     _formula_ref("Liang, Chen and Low", "https://www.jmlr.org/papers/volume25/23-1577/23-1577.pdf#page=9", "Eq. 5, Alg. 1"),
                 ),
             ],
@@ -1724,6 +2027,24 @@ def build_formulas(data: dict) -> str:
                     r"A continuously differentiable bijection between equal-dimensional Euclidean domains with nonsingular Jacobian. Both densities here are relative to Lebesgue measure; lower-dimensional targets need a different volume element.",
                     "Survey §5.3.3 (change of variables)",
                 ),
+                Formula(
+                    "joint-balance-projection", "Joint projection of flows and leaks", "3.3.3",
+                    r"$C=[A\ B],\quad\mathbf r=A\mathbf w+B\boldsymbol\ell$<br>"
+                    r"$\binom{\mathbf f}{\boldsymbol\ell'}=\binom{\mathbf w}{\boldsymbol\ell}-C^\dagger\mathbf r$<br>"
+                    r"$\operatorname{Cov}(\boldsymbol\ell')=I-B^\top(CC^\top)^{-1}B$",
+                    r"Adjusting both blocks balances the network, $A\mathbf f+B\boldsymbol\ell'=\mathbf0$, but can reduce the variance of the sampled leaks.",
+                    r"Use scaled network variables with $A$ of full row rank. Balance holds for any input. The initial covariance assumes independent standard Gaussian flows $\mathbf w$ and leaks $\boldsymbol\ell$.",
+                    _formula_ref("DeConFlow", "https://arxiv.org/html/2612.27854v1#S3.SS2", "Eqs. 4–6, joint projection"),
+                ),
+                Formula(
+                    "deconflow", "Preserving the sampled leaks (DeConFlow)", "3.3.3",
+                    r"$\mathbf r=A\mathbf w+B\boldsymbol\ell$<br>"
+                    r"$\mathbf f=\mathbf w-A^\dagger\mathbf r,\quad \boldsymbol\ell'=\boldsymbol\ell$<br>"
+                    r"$\operatorname{Cov}(\boldsymbol\ell')=I$",
+                    r"Only the flows absorb the imbalance. The term $(I-A^\dagger A)\mathbf w$ redistributes flow, while $-A^\dagger B\boldsymbol\ell$ supplies the leaks.",
+                    r"If $A$ has full row rank, the output satisfies $A\mathbf f+B\boldsymbol\ell'=\mathbf0$ for any input. The initial covariance shown is for standard Gaussian leaks.",
+                    _formula_ref("DeConFlow", "https://arxiv.org/html/2612.27854v1#S3.SS2", "Eqs. 4–6, decoupled map"),
+                ),
             ],
         ),
         (
@@ -1762,9 +2083,9 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "endpoint-correction", "Clean endpoint estimates and terminal control",
-            r"Correcting a clean estimate $\widehat{\mathbf x}_{T\mid k}$ is not the same as projecting the noisy state."
-            r" ECI interpolates from the starting noise. DiRecT and HardFlow solve for a feasible endpoint and add a scaled displacement to the proposal. Only the final successful solve returns the endpoint itself."
-            r" MintFlow perturbs an earlier state using the remaining flow's sensitivity, then integrates the unchanged flow.",
+            r"ECI interpolates from the starting noise. HardFlow and DiRecT solve for a feasible endpoint and transfer its displacement to the proposal."
+            r" Write $\widehat{\mathbf x}_{T\mid k+1}$ for the clean estimate from $\widetilde{\mathbf x}_{k+1}$ and $\alpha$ for the clean coefficient at $t_{k+1}$."
+            r" MintFlow changes an earlier state and lets the original flow carry that change to the endpoint.",
             [
                 Formula(
                     "clean-endpoint-recovery", "Recover a feasible clean estimate", "3.3.4.restriction",
@@ -1785,14 +2106,24 @@ def build_formulas(data: dict) -> str:
                     _formula_ref("Cheng et al.", "https://arxiv.org/html/2412.01786v2#S3.SS2", "Alg. 2 and §3.3; fixed-noise case"),
                 ),
                 Formula(
-                    "direct-terminal-solve", "Receding-horizon clean solve (DiRecT)", "3.3.4.restriction",
+                    "hardflow-terminal-control", "Euler proposal (HardFlow)", "3.3.4.restriction",
+                    r"$\rho=\lambda_{\rm oc}$<br>"
                     r"$\mathbf y^\star\in\arg\min_{\mathbf y\in\mathcal K_{\mathbf c}}"
-                    r"\big[\lambda C(\mathbf y)+\tfrac{\alpha^2}{2g^2\Delta t}\|\mathbf y-\widehat{\mathbf x}_{T\mid k+1}\|_2^2\big]$<br>"
+                    r"\big[C(\mathbf y)+\tfrac{\rho\alpha^2}{2\Delta t_k}\|\mathbf y-\widehat{\mathbf x}_{T\mid k+1}\|_2^2\big]$<br>"
                     r"$\mathbf x_{k+1}=\widetilde{\mathbf x}_{k+1}+\alpha(\mathbf y^\star-\widehat{\mathbf x}_{T\mid k+1})$",
-                    r"Intermediate noisy proposals need not be feasible. The sampler returns the final $\mathbf y^\star$ directly, not the latent correction, so final feasibility requires a successful final solve.",
-                    r"$\widehat{\mathbf x}_{T\mid k+1}$ is the denoised estimate of the noisy proposal $\widetilde{\mathbf x}_{k+1}$."
-                    r" Use proposal-time diffusion scaling $\alpha$ and $g^2\Delta t>0$. Check the residual of a numerical solve.",
-                    _formula_ref("DiRecT", "https://arxiv.org/html/2606.15359v1#S4.SS2", "Alg. 1, Prop. 1; survey Appendix B, Eq. 64"),
+                    r"The control weight $\lambda_{\rm oc}$ penalizes displacement from the clean estimate. At the last step $\mathbf x_N=\mathbf y^\star$, so the final solve determines feasibility.",
+                    r"Use the deterministic Euler proposal, $\alpha\dot\beta-\dot\alpha\beta\ne0$ at evaluation times and terminal coefficients $(\alpha(T),\beta(T))=(1,0)$.",
+                    _formula_ref("HardFlow", "https://arxiv.org/html/2511.08425v3#S5", "Eqs. 9–11, Alg. 1, Prop. 1"),
+                ),
+                Formula(
+                    "direct-terminal-solve", "Diffusion proposal (DiRecT)", "3.3.4.restriction",
+                    r"$\rho=1/(\lambda g^2)$<br>"
+                    r"$\mathbf y^\star\in\arg\min_{\mathbf y\in\mathcal K_{\mathbf c}}"
+                    r"\big[C(\mathbf y)+\tfrac{\rho\alpha^2}{2\Delta t_k}\|\mathbf y-\widehat{\mathbf x}_{T\mid k+1}\|_2^2\big]$<br>"
+                    r"$\mathbf x_{k+1}=\widetilde{\mathbf x}_{k+1}+\alpha(\mathbf y^\star-\widehat{\mathbf x}_{T\mid k+1})$",
+                    r"A larger step variance $g^2\Delta t_k$ reduces the displacement penalty. At the last step the sampler returns the constrained solution $\mathbf y^\star$ directly.",
+                    r"Divide the original cost by its weight $\lambda>0$. Evaluate the diffusion coefficient $g$ at the start of the step and require $g^2\Delta t_k>0$.",
+                    _formula_ref("DiRecT", "https://arxiv.org/html/2606.15359v1#alg1", "Alg. 1, Eq. 10, Prop. 1"),
                 ),
                 Formula(
                     "mintflow-intervention", "Minimum-norm state intervention (MintFlow)", "3.3.4.restriction",
@@ -1800,19 +2131,9 @@ def build_formulas(data: dict) -> str:
                     r"$A_k=D H(\mathbf x^{\rm base}_{T\mid k})\,D\mathcal F_{T,t_k}(\mathbf x_k)$<br>"
                     r"$\boldsymbol\delta_k^\star=-A_k^\dagger H(\mathbf x^{\rm base}_{T\mid k})$<br>"
                     r"$\mathbf x_T^{\mathrm{corr}}=\mathcal F_{T,t_k}(\mathbf x_k+\boldsymbol\delta_k^\star)$",
-                    r"With full row rank of $A_k$, this is the minimum-norm correction for the linearized equality. Unlike DiRecT, MintFlow returns the endpoint of the remaining flow, not a constrained solution.",
+                    r"With full row rank of $A_k$, this is the minimum-norm correction for the linearized equality. MintFlow then integrates the original flow from the corrected state.",
                     r"Compute $A_k$ through the unchanged flow. If $H\circ\mathcal F_{T,t_k}$ has bounded second derivative along the correction segment, the terminal residual is $O(\|\boldsymbol\delta_k^\star\|_2^2)$ under that rank condition. Check the final endpoint.",
-                    _formula_ref("MintFlow", "https://arxiv.org/html/2610.02260v2#S3.SS2", "Eqs. 4–7, Thm. A.1; survey Appendix B, Eq. 65"),
-                ),
-                Formula(
-                    "hardflow-terminal-control", "Constrained endpoint correction (HardFlow)", "3.3.4.restriction",
-                    r"$\mathbf{y}^\star\in\arg\min_{\mathbf{y}\in\mathcal K_{\mathbf{c}}}"
-                    r"\big[C(\mathbf{y})+\frac{\lambda a_i^2}{2\Delta t_i}\|\mathbf{y}-\bar{\mathbf{y}}\|_2^2\big]$<br>"
-                    r"$\mathbf{x}_{i+1}=\bar{\mathbf{x}}_{i+1}+a_i(\mathbf{y}^\star-\bar{\mathbf{y}})$",
-                    r"The final state $\mathbf{x}_N$ equals the final optimized endpoint and is feasible to the enforced solve tolerance. Earlier states need not be feasible.",
-                    r"$\bar{\mathbf{x}}_{i+1}$ is the base Euler proposal, $\bar{\mathbf{y}}$ its terminal estimate, and $a_i=\alpha(t_{i+1})$."
-                    r" Require $\alpha\dot\beta-\dot\alpha\beta\ne0$ at queried times, $(\alpha(T),\beta(T))=(1,0)$, and a successful final solve on a nonempty set.",
-                    _formula_ref("HardFlow", "https://arxiv.org/html/2511.08425v3#S5", "Eqs. 9–11, Alg. 1, Prop. 1; rewritten update"),
+                    _formula_ref("MintFlow", "https://arxiv.org/html/2610.02260v2#S3.SS2", "Eqs. 4–7, Thm. A.1"),
                 ),
                 Formula(
                     "lagrangian-dual-flow", "Lagrangian dual flow (terminal limit)", "3.3.4.guidance",
@@ -1829,9 +2150,8 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "sampling-states", "Intermediate sampling states",
-            r"Projection constrains the corrected grid state; splitting constrains only the projected copy."
-            r" Reflection and a tangent flow constrain continuous paths; an exponential-map update constrains numerical grid states."
-            r" The barrier tube need only match $\mathcal K_{\mathbf c}$ at the end.",
+            'On a fixed affine set, <a href="#compare-velocity">projecting the state or its velocity</a> gives the same Euler step from a feasible point. '
+            'On a curved surface a straight tangent step can leave the surface, so the choice of update matters.',
             [
                 Formula(
                     "state-projection", "State projection", "3.3.4.restriction",
@@ -1841,21 +2161,31 @@ def build_formulas(data: dict) -> str:
                     _formula_ref("Projected Diffusion Models", "https://arxiv.org/html/2402.03559v3#S4.SS2", "Eqs. 7–8, Alg. 1; survey notation"),
                 ),
                 Formula(
+                    "affine-velocity-projection", "Null-space velocity (PerFlow)", "3.3.2.2",
+                    r"$\mathcal K_{\mathbf c}=\{\mathbf x:A\mathbf x=\mathbf b_{\mathbf c}\}$<br>"
+                    r"$\mathbf v_k=(I-A^\dagger A)\widetilde{\mathbf v}_k$<br>"
+                    r"$\mathbf x_{k+1}=\mathbf x_k+\Delta t_k\,\mathbf v_k$",
+                    r"Since $A\mathbf v_k=\mathbf0$, the Euler step preserves the equalities. It gives the same state as projecting the full Euler proposal onto $\mathcal K_{\mathbf c}$.",
+                    r"Start feasible and keep the affine constraints fixed. The equivalence uses Euclidean projection and need not hold on a curved manifold.",
+                    _formula_ref("PerFlow", "https://ijcai.org/proceedings/2026/630", "§3.5, Eq. 14, Thm. 1, affine Euler form"),
+                ),
+                Formula(
+                    "masked-observation-velocity", "Fixed observations by velocity masking", "3.3.2.2",
+                    r"$\mathbf m\odot\mathbf x_0=\mathbf y$<br>"
+                    r"$\mathbf v_k=(\mathbf1-\mathbf m)\odot\widetilde{\mathbf v}_k$<br>"
+                    r"$\mathbf x_{k+1}=\mathbf x_k+\Delta t_k\,\mathbf v_k$",
+                    r"When $A$ selects observed coordinates, the null-space projection simply zeros their velocities. Only missing traces evolve.",
+                    r"The binary mask $\mathbf m$ marks observations. Set unobserved entries of $\mathbf y$ to zero and mask every velocity evaluation.",
+                    _formula_ref("Wang et al.", "https://arxiv.org/pdf/2612.28541#page=6", "Eqs. 10–12, Euler step"),
+                ),
+                Formula(
                     "chance-flow-state-projection", "Noise-level chance projection (CCFM)", "3.3.4.restriction",
                     r"$s=t/T,\quad\mathbf Z_0\sim\mu_0,\quad\mathbf y=(\mathbf x-(1-s)\mathbf Z_0)/s$<br>"
                     r"$\mathcal K_t^{\rm cc}=\{\mathbf x:\Pr_{\mathbf Z_0}[\mathbf g(\mathbf y)\le\mathbf 0]\ge a_t\}$<br>"
                     r"$\mathbf x_{k+1}=\Pi_{\mathcal K_{t_{k+1}}^{\rm cc}}(\widetilde{\mathbf x}_{k+1})$",
                     r"The probability is over an auxiliary prior draw, not the sampler's success rate. At $s=1$, $\mathbf y=\mathbf x$, so any $a_T>0$ recovers the original set and exact final projection gives a feasible sample.",
                     r"Use $0<s\le1$ and $0<a_t\le1$. A high threshold can empty the intermediate set. Require a well-defined projection at every step and check approximate returns.",
-                    _formula_ref("CCFM", "https://arxiv.org/html/2509.25157v2#S4.SS1", "Eqs. 6–8, Cor. 4.3; survey Appendix B, Eq. 66"),
-                ),
-                Formula(
-                    "polyflow", "PolyFlow", "3.3.3",
-                    r"$\mathbf{x}_{k+1} = (1 - \alpha_k)\mathbf{x}_k + \alpha_k\mathbf{b}_k,$<br>"
-                    r"$0\le\alpha_k\le 1,\quad \mathbf{x}_k, \mathbf{b}_k \in \mathcal{K}_{\mathbf{c}}$",
-                    "Each updated state is feasible; the segment between its endpoints stays feasible too.",
-                    r"Convex set, feasible start, and feasible endpoints $\mathbf{b}_k$ (PolyFlow computes polytope boundary hits).",
-                    _formula_ref("PolyFlow", "https://arxiv.org/html/2606.13400v1#S4.SS3", "Eq. 13, Alg. 2; convex-combination form"),
+                    _formula_ref("CCFM", "https://arxiv.org/html/2509.25157v2#S4.SS1", "Eqs. 6–8, Cor. 4.3"),
                 ),
                 Formula(
                     "casal-split-langevin", "Split projected Langevin (CASAL)", "3.3.4.restriction",
@@ -1908,7 +2238,7 @@ def build_formulas(data: dict) -> str:
                     r"$b_{t_{k+1}}(\mathbf x_{k+1})\ge(1-\kappa\Delta t_k)b_{t_k}(\mathbf x_k)$",
                     r"Each state stays inside its time-dependent tube. Only the final state must satisfy the original constraint $b(\mathbf x_N)\ge0$.",
                     r"Start with $b_0(\mathbf x_0)\ge0$ and use $0\le\kappa\Delta t_k\le1$. Choose the control after observing the step noise. Check the nonlinear inequality at every step; the linearized QP alone is insufficient.",
-                    _formula_ref("Gadginmath et al.", "https://arxiv.org/html/2602.21429v3#S4.SS2", "Eqs. 11–12, Thm. 4.2, §4.3; increasing time as in survey Appendix B, Eq. 67"),
+                    _formula_ref("Gadginmath et al.", "https://arxiv.org/html/2602.21429v3#S4.SS2", "Eqs. 11–12, Thm. 4.2, §4.3; increasing time as in survey Appendix B"),
                 ),
             ],
         ),
@@ -1941,34 +2271,44 @@ def build_formulas(data: dict) -> str:
             ],
         ),
         (
-            "ray-safeguard-comparison", "Safeguarding sampling steps",
-            r"Both shorten the same nominal displacement $\mathbf d_k$ from a feasible sampler state:"
-            r" $\mathbf z_k(a)=\mathbf x_k+a\mathbf d_k$. An explicit polytope certifies the segment; finite oracle queries certify only tested points.",
+            "ray-safeguard-comparison", "Step lengths along a ray",
+            r"From a feasible $\mathbf x_k$, move along $\mathbf z_k(s)=\mathbf x_k+s\mathbf d_k$ with unit direction $\mathbf d_k$."
+            r" For a polytope $A\mathbf x\le\mathbf b$ with rows $\mathbf a_i^\top$, the distance to the boundary is"
+            r" $R_k=\min_{i:\mathbf a_i^\top\mathbf d_k>0}(b_i-\mathbf a_i^\top\mathbf x_k)/(\mathbf a_i^\top\mathbf d_k)$."
+            r" With only a membership test, the sampler must search the ray.",
             [
                 Formula(
-                    "actsafeguard-step", "Analytic ray restriction (ActSafeGuard)", "3.3.4.restriction",
-                    r"$\alpha_k=\min\left\{1,\min_{i:\,\mathbf a_i^\top\mathbf d_k>0}"
-                    r"\dfrac{b_i-\mathbf a_i^\top\mathbf x_k}{\mathbf a_i^\top\mathbf d_k}\right\}$<br>"
-                    r"$\mathbf x_{k+1}=\mathbf z_k(\alpha_k)$",
-                    "The accepted segment stays inside the encoded polytope, and every generated state is feasible from a feasible start. This is not a certificate for unmodeled physical dynamics.",
-                    r"At fixed condition use $A\mathbf x\le\mathbf b$ on the constrained dimensions. Rows $\mathbf a_i^\top$ limit the step only when their directional product is positive; an empty inner minimum is $+\infty$. The paper uses $\mathbf d_k=\mathbf v_\phi/N$.",
-                    _formula_ref("ActSafeGuard", "https://arxiv.org/html/2609.11697v1#S4", "Eqs. 5–9, Prop. 1"),
+                    "polyflow", "Learned fraction of the ray (PolyFlow)", "3.3.3",
+                    r"$s_k=\alpha_k R_k,\quad 0\le\alpha_k\le1$<br>"
+                    r"$\mathbf x_{k+1}=\mathbf z_k(s_k)$",
+                    r"The network predicts a direction and a fraction of the available distance. The full segment stays feasible by convexity.",
+                    r"Start in the polytope and use its exact boundary distance $R_k$ along the predicted direction.",
+                    _formula_ref("PolyFlow", "https://arxiv.org/html/2606.13400v1#S4.SS3", "Eq. 13, Alg. 2, unit direction"),
                 ),
                 Formula(
-                    "binary-oracle-ray-step", "Checked ray restriction (binary oracle)", "3.3.4.restriction",
-                    r"$\alpha_k^\star=\sup\{a\in[0,1]:O(\mathbf z_k(s))=1\ \forall s\in[0,a]\}$<br>"
-                    r"$\mathbf x_{k+1}=\mathbf z_k(\widehat\alpha_k),\quad O(\mathbf z_k(\widehat\alpha_k))=1$",
-                    "Finite queries certify the returned configurations, not every point on the segment. A scan can miss an infeasible interval between feasible queries.",
-                    r"Start feasible and use a correct binary oracle for each horizon configuration. Scan, bisect a local bracket and keep a checked point or the current state. At a smooth transverse crossing, the estimated normal gives a surrogate gradient, not the derivative of the search.",
+                    "actsafeguard-step", "Clipped proposal (ActSafeGuard)", "3.3.4.restriction",
+                    r"$L_k\mathbf d_k=\mathbf v_\phi/N$<br>"
+                    r"$s_k=\min\{L_k,R_k\}$<br>"
+                    r"$\mathbf x_{k+1}=\mathbf z_k(s_k)$",
+                    r"Feasible proposals pass through unchanged. A longer proposal stops at the boundary, keeping the full segment in the polytope.",
+                    r"Use a feasible start and the exact ray bound for the constrained dimensions. A zero proposal leaves the state unchanged.",
+                    _formula_ref("ActSafeGuard", "https://arxiv.org/html/2609.11697v1#Sx4.SSx2", "Eqs. 5–9, Prop. 1"),
+                ),
+                Formula(
+                    "binary-oracle-ray-step", "Checked step (binary oracle)", "3.3.4.restriction",
+                    r"$s_k^\star=\sup\{s\in[0,L_k]:O(\mathbf z_k(a))=1\ \forall a\in[0,s]\}$<br>"
+                    r"$\mathbf x_{k+1}=\mathbf z_k(\widehat s_k),\quad O(\mathbf x_{k+1})=1$",
+                    r"The ideal step ends at the first exit or the proposed length $L_k$. A finite scan can miss an infeasible interval between checked points.",
+                    r"Use a correct oracle $O$. Bisect the first detected feasible–infeasible bracket and return a checked point or keep $\mathbf x_k$.",
                     _formula_ref("Ma et al.", "https://arxiv.org/html/2610.40075v1#S3", "Eqs. 4–5, Apps. B and D.1"),
                 ),
             ],
         ),
         (
-            "final-distribution", "Conditioning the final distribution",
-            r"Here the law, not only support, is specified. Gaussian conditioning handles an affine equality using its covariance;"
-            r" the coarea density is a small-residual-noise limit on a regular level set. Doob guidance handles an event of positive base probability."
-            r' Projection alone need not produce any of these laws. For a positive-probability event, <a href="#formula-full-output-rejection">whole-output rejection</a> is the basic exact comparison.',
+            "final-distribution", "Conditional and weighted distributions",
+            'Two samplers can return feasible points with different frequencies. For a positive-probability event, '
+            '<a href="#formula-full-output-rejection">whole-output rejection</a> gives a reference conditional law. '
+            'An equality on a surface of zero probability requires a model of how the observations arise.',
             [
                 Formula(
                     "affine-conditional-gaussian", "Gaussian conditioning on affine equalities", "3.3.4.restriction",
@@ -2001,33 +2341,51 @@ def build_formulas(data: dict) -> str:
                 ),
                 Formula(
                     "endpoint-weighted-law", "Hard-event versus soft-reward weighting", "3.3.4.search",
-                    r"$\pi(\mathrm d\mathbf x\mid\mathbf c)=Z^{-1}W(\mathbf x)\,p_\theta(\mathrm d\mathbf x\mid\mathbf c)$<br>"
-                    r"$W(\mathbf x)=\mathbf1\{\mathbf x\in\mathcal K_{\mathbf c}\}\quad\text{or}\quad W(\mathbf x)=e^{-\beta V(\mathbf x)}$",
+                    r"$\pi(\mathrm d\mathbf x\mid\mathbf c)=Z^{-1}W_{\mathbf c}(\mathbf x)\,p_\theta(\mathrm d\mathbf x\mid\mathbf c)$<br>"
+                    r"$W_{\mathbf c}(\mathbf x)=\mathbf1\{\mathbf x\in\mathcal K_{\mathbf c}\}\quad\text{or}\quad W_{\mathbf c}(\mathbf x)=e^{-\beta V(\mathbf x)}$",
                     "The indicator gives the exact conditional target. A strictly positive reward weight favors lower violations without removing invalid base mass.",
-                    r"$Z=\mathbb E_{p_\theta}[W]$ must be finite and positive; the soft case uses finite $V$ and $\beta>0$. This defines a target, not a guarantee about finite particles or a construction for zero-mass events.",
+                    r"$Z=\mathbb E_{p_\theta}[W_{\mathbf c}]$ must be finite and positive; the soft case uses finite $V$ and $\beta>0$. This defines a target, not a guarantee about finite particles or a construction for zero-mass events.",
                     "Survey §5.3.4 (weighted endpoint law; hard and soft cases)",
                 ),
                 Formula(
                     "continuous-doob-guidance", "Doob guidance (continuous diffusion)", "3.3.4.guidance",
                     r"$h_t(\mathbf{x})=\Pr_\theta(\mathbf{X}_T\in\mathcal{K}_{\mathbf{c}}\mid\mathbf{X}_t=\mathbf{x})$<br>"
-                    r"$b_t^{\mathcal K}=b_t+\sigma(t)^2\nabla_{\mathbf x}\log h_t$<br>"
-                    r"$\mu_0^{\mathcal K}(\mathrm d\mathbf x)"
+                    r"$\mathbf v_t^*=\mathbf v_\theta(\mathbf x,t)+\sigma(t)^2\nabla_{\mathbf x}\log h_t$<br>"
+                    r"$\mu_0^*(\mathrm d\mathbf x)"
                     r"=\frac{h_0(\mathbf x)\mu_0(\mathrm d\mathbf x)}{\Pr_\theta(\mathbf X_T\in\mathcal K_{\mathbf c})}$",
                     "The exact conditioned diffusion has the base model's final law conditioned on feasibility. Intermediate states need not be feasible.",
                     r"Require a positive event probability, exact dynamics with scalar noise $\sigma(t)$ and a regular Doob transform with $h_t>0$ where evaluated. A learned $h_t$ or an untilted random start generally changes the terminal law.",
                     _formula_ref("Guo et al.", "https://arxiv.org/html/2602.05533v1#S3.SS1", "Eqs. 3.3, 3.6–3.7, Prop. 3.1; normalized initial tilt"),
                 ),
                 Formula(
-                    "twisted-diffusion-weights", "Twisted Diffusion Sampler (TDS)", "3.3.4.search",
-                    r"$\psi_k(\mathbf x)\approx\mathbb E_P[W_{\mathbf c}(\mathbf X_N)\mid\mathbf X_k=\mathbf x]$<br>"
+                    "twisted-diffusion-weights", "Guided proposal (TDS)", "3.3.4.search",
                     r"$\mathbf x_0\sim\mu_0,\quad\omega_0=\psi_0(\mathbf x_0),\quad\psi_N=W_{\mathbf c}$<br>"
                     r"$\mathbf x'\sim Q_{k+1}(\cdot\mid\mathbf x)$<br>"
-                    r"$G_{k+1}=\dfrac{P_{k+1}(\mathbf x'\mid\mathbf x)\psi_{k+1}(\mathbf x')}"
-                    r"{Q_{k+1}(\mathbf x'\mid\mathbf x)\psi_k(\mathbf x)}$<br>"
+                    r"$G_{k+1}=\dfrac{P_{k+1}(\mathbf x'\mid\mathbf x)}{Q_{k+1}(\mathbf x'\mid\mathbf x)}"
+                    r"\dfrac{\psi_{k+1}(\mathbf x')}{\psi_k(\mathbf x)}$<br>"
                     + particle_weight_update,
-                    r"Intermediate twists cancel. As the particle count grows, the weighted distribution converges to the base terminal law reweighted by $W_{\mathbf c}$ and normalized. A finite pool can miss a hard event entirely.",
-                    r"The guided proposal $Q$ must cover the target. Use exact ratios, a positive normalizer and the paper's SMC regularity assumptions. If resampling, select parents by normalized weight.",
-                    _formula_ref("Wu et al.", "https://proceedings.neurips.cc/paper_files/paper/2023/file/63e8bc7bbf1cfea36d1d1b6538aecce5-Paper-Conference.pdf", "Alg. 1, Eq. 11, Thm. 1; survey notation"),
+                    r"The Twisted Diffusion Sampler guides $Q$ with $\nabla\log\psi_k$. The first ratio corrects for changing the base transition $P$. The second telescopes to the terminal weight after including $\omega_0$.",
+                    r"With proposal coverage, exact ratios, a positive normalizer and the paper's regularity conditions, the weighted population converges to the target as its size grows.",
+                    _formula_ref("Wu et al.", "https://proceedings.neurips.cc/paper_files/paper/2023/file/63e8bc7bbf1cfea36d1d1b6538aecce5-Paper-Conference.pdf#page=4", "Alg. 1, Eq. 11, Thm. 1"),
+                ),
+                Formula(
+                    "feynman-kac-steering", "Reward differences (Feynman–Kac steering)", "3.3.4.search",
+                    r"$Q=P,\quad\psi_0=1,\quad\psi_k=e^{\lambda r_k(\mathbf x_k)}$<br>"
+                    r"$G_{k+1}=e^{\lambda(r_{k+1}-r_k)}$<br>"
+                    r"$\psi_N=e^{\lambda r(\mathbf x_N)}$",
+                    r"With the base proposal the transition ratio is one. Reward increments favor improving trajectories during resampling. Finite rewards leave positive weight on infeasible outputs.",
+                    r"Use the difference potential with $r_0=0$, estimates $r_k$ of the final reward, $r_N=r$ and a finite normalizer. The target is proportional to $p_\theta e^{\lambda r}$.",
+                    _formula_ref("FK Steering", "https://arxiv.org/html/2501.06848v5#S3.SS3", "§3.3, difference potential, Alg. 1"),
+                    code="https://github.com/zacharyhorvitz/FK-Diffusion-Steering",
+                ),
+                Formula(
+                    "ua-smc", "From soft margins to a hard test (UA-SMC)", "3.3.4.search",
+                    r"$Q=P,\quad\psi_0=1,\quad G_{k+1}=\psi_{k+1}(\mathbf x')/\psi_k(\mathbf x)$<br>"
+                    r"$\psi_k=\sigma(\alpha_k m(\widehat{\mathbf x}_{T\mid k})),\quad 0<k<N$<br>"
+                    r"$\psi_N=\mathbf1_{\mathcal K_{\mathbf c}}(\mathbf x_N)$",
+                    r"As uncertainty falls, increasing $\alpha_k$ sharpens the sigmoid test on the estimated endpoint. Only feasible terminal particles retain positive weight.",
+                    r"Use a margin $m$ with $m\ge0$ exactly on the feasible set and test the final sample itself. If all final weights vanish, sampling fails.",
+                    _formula_ref("UA-SMC", "https://arxiv.org/html/2612.29660v1#S3", "Alg. 1, increasing sampling time"),
                 ),
             ],
         ),
@@ -2095,8 +2453,9 @@ def build_formulas(data: dict) -> str:
             ],
         ),
         (
-            "soft-generation-methods", "Guidance, candidate selection, and reward weighting",
-            "Guidance changes an update. Search can rank proposals, sample one by score or retain several paths. A higher reward alone does not certify feasibility.",
+            "soft-generation-methods", "Gradient guidance and candidate selection",
+            'Guidance changes a proposed state or its predicted noise. Search ranks candidate states directly. '
+            'For methods that retain and reweight several paths, see <a href="#compare-weights">particle weights</a>.',
             [
                 Formula(
                     "additive-endpoint-guidance", "Add guidance to a proposed state", "3.3.4.guidance",
@@ -2123,15 +2482,6 @@ def build_formulas(data: dict) -> str:
                     "Advances the state whose estimated endpoint scores best, not the estimated endpoint itself. This does not certify the final sample.",
                     r"The DDPM algorithm ranks candidate-specific clean estimates for nonfinal updates and uses the reverse mean alone at the last step. $V_{\mathbf c}$ need not be differentiable.",
                     _formula_ref("SCG", "https://arxiv.org/html/2402.14285v4#S4.SS3", "Eq. 15 and Alg. 1; survey schematic"),
-                ),
-                Formula(
-                    "feynman-kac-steering", "Feynman-Kac reward weighting", "3.3.4.search",
-                    r"$p_{\mathrm{target}}(\mathbf{x}\mid\mathbf{c})"
-                    r"=\frac{p_\theta(\mathbf{x}\mid\mathbf{c})\,\exp(\lambda r(\mathbf{x},\mathbf{c}))}{Z_{\mathbf{c}}}$",
-                    "Targets a reward-weighted final law, not hard feasibility. Finite rewards leave invalid samples in the support if the base model can generate them.",
-                    r"$Z_{\mathbf{c}}=\mathbb{E}_{p_\theta}[\exp(\lambda r)]$ must be finite and positive. Particle resampling approximates this target with finitely many samples.",
-                    _formula_ref("FK Steering", "https://arxiv.org/html/2501.06848v4#S3.SS2", "Eq. 2"),
-                    code="https://github.com/zacharyhorvitz/FK-Diffusion-Steering",
                 ),
             ],
         ),
@@ -2162,12 +2512,12 @@ def build_formulas(data: dict) -> str:
             [
                 Formula(
                     "factorspec-support", "Joint field support (FactorSpec)", "3.2",
-                    r"$C_i(e)=\{v\in D_i:\exists\,\mathbf x\text{ extending }e,\ x_i=v,$<br>"
-                    r"$\qquad f_\alpha(\mathbf x_{S_\alpha})=1\text{ for all }\alpha\}$",
-                    "An admitted token retains a valid completion in the supported rendering. An accepted record meets the encoded schema and all relations, not just one local check.",
-                    r"$e$ is the committed evidence; finite field domains and exact Boolean inference give feasible values."
-                    r" Tokenize supported continuations in context; retokenization errors can stop a request. Singleton masks give certain drafts; exact speculative rejection sampling preserves the serial masked law, not the base conditional law.",
-                    _formula_ref("FactorSpec", "https://arxiv.org/html/2611.02297v1#S3.SS4", "§§2.3, 3.4–3.5; value-to-token support")
+                    r"$F(\mathbf x)=\prod_\alpha f_\alpha(\mathbf x_{S_\alpha})$<br>"
+                    r"$\mathbf1\{v\in C_i(e)\}=\bigvee_{\mathbf x\in\mathcal X_v}F(\mathbf x)$",
+                    r'A field value $v$ needs only one valid completion. Exact speculative verification preserves the serial masked law. <a href="#formula-factordlm-mass">FactorDLM</a> also weighs the completions.',
+                    r"$\mathcal X_v$ contains the records extending committed fields $e$ with $x_i=v$. Each Boolean factor checks a relation on fields $S_\alpha$."
+                    " Use exact inference over finite domains and tokenize supported continuations in context.",
+                    _formula_ref("FactorSpec", "https://arxiv.org/html/2611.02297v1#S3.SS4", "§§2.3, 3.4–3.5")
                     + _formula_ref("Speculative verification", "https://arxiv.org/html/2611.02297v1#S3.SS1", "§3.1"),
                 ),
                 Formula(
@@ -2178,6 +2528,37 @@ def build_formulas(data: dict) -> str:
                     r"$G[\Gamma]$ inserts escaped candidates from the active environment, which later holes see after declaration updates."
                     " The whole-program guarantee needs exact recognition, faithful scope tracking, and nonempty scoped slots at every reference. Open-identifier fallback loses the guarantee there.",
                     _formula_ref("Decode-Time Grammars", "https://arxiv.org/html/2607.18357v1#S4.SS2", "§§4.1–4.3, Thm. 1 and Cor. 2"),
+                ),
+            ],
+        ),
+        (
+            "beam-search", "Beam allocation for required phrases",
+            r"A single beam can discard a promising prefix before it completes a required phrase. Grouping prefixes changes which ones compete for slots."
+            r" $\mathcal B_t$ denotes the prefixes retained at step $t$. Only completed hypotheses satisfying every requirement qualify for return.",
+            [
+                Formula(
+                    "state-beams", "Automaton state beams", "3.2",
+                    r"$|\mathcal B_{t,s}|\le b,\quad s\in\mathcal S$<br>"
+                    r"$|\mathcal B_t|\le b|\mathcal S|$",
+                    "Two prefixes that cover different phrases can survive in separate beams even if they cover the same number of tokens.",
+                    r"Each state $s$ of the constraint automaton has up to $b$ slots. Its incoming transitions determine which extensions compete for them.",
+                    _formula_ref("Constrained beam search", "https://arxiv.org/pdf/1612.00576#page=3", "Eq. 2"),
+                ),
+                Formula(
+                    "grid-beam-search", "Grid beam search", "3.2",
+                    r"$|\mathcal B_{t,j}|\le b,\quad j=0,\ldots,m$<br>"
+                    r"$|\mathcal B_t|\le b(m+1)$",
+                    "Prefixes with equal coverage compete in one beam, even if they cover different phrases.",
+                    r"Group prefixes by the number $j$ of required tokens covered out of $m$. Each prefix tracks completed phrases and any phrase in progress.",
+                    _formula_ref("Grid beam search", "https://aclanthology.org/P17-1141.pdf#page=4", "Alg. 1"),
+                ),
+                Formula(
+                    "dynamic-beam-allocation", "Dynamic beam allocation", "3.2",
+                    r"$|\mathcal B_{t,j}|\le b_{t,j}$<br>"
+                    r"$|\mathcal B_t|\le\sum_{j=0}^m b_{t,j}\le b$",
+                    r"The total number of retained prefixes stays within $b$ as the number of required tokens grows.",
+                    r"The coverage groups share one budget. At each step, groups with too few candidates release unused slots to other groups.",
+                    _formula_ref("Dynamic beam allocation", "https://arxiv.org/pdf/1804.06609#page=4", "§§3.1–3.3, Alg. 2"),
                 ),
             ],
         ),
@@ -2196,6 +2577,16 @@ def build_formulas(data: dict) -> str:
                     _formula_ref("FactorDLM", "https://arxiv.org/html/2609.32900v1#S3.SS1", "Eq. 1, Alg. 1; MAP")
                     + _formula_ref("Dang–Ermon", "https://arxiv.org/html/2607.07026v1#S4.E4", "Eq. 4; sampling")
                     + _formula_ref("COFFEE", "https://arxiv.org/html/2609.35924v1#A1.SS6", "Eqs. 15, 19, Prop. A.2"),
+                ),
+                Formula(
+                    "factordlm-mass", "Valid completion mass (FactorDLM)", "3.3.4.restriction",
+                    r"$Z_{k,i}(v)=\sum_{\mathbf x\in\mathcal X_v}r_k(\mathbf x\mid\mathbf s,\mathbf c)F(\mathbf x)$<br>"
+                    r"$q_{k,i}(v)=Z_{k,i}(v)/Z_k,\quad Z_k=\sum_v Z_{k,i}(v)$",
+                    "The marginal gives the probability of $v$ given validity at this step. Backward sampling preserves dependencies among fields in the joint draw.",
+                    r'As in <a href="#formula-factorspec-support">FactorSpec</a>, $F$ checks all relations and $\mathcal X_v$ extends the fixed fields with $x_i=v$.'
+                    r" Use the current factorized proposal, exact sum-product elimination and $Z_k>0$.",
+                    _formula_ref("FactorDLM", "https://arxiv.org/html/2609.32900v1#S3.SS1", "§3.1, Eq. 1")
+                    + _formula_ref("Backward sampling", "https://arxiv.org/html/2609.32900v1#A4.SS1", "Alg. 1"),
                 ),
                 Formula(
                     "cdd", "Categorical probability correction (CDD)", "3.3.4.restriction",
@@ -2289,17 +2680,36 @@ def build_formulas(data: dict) -> str:
         ),
         (
             "conditional-distribution", "Conditional sampling of complete sequences",
-            r"The target is the base sequence law $p(\mathbf x)=p_\theta(\mathbf x\mid\mathbf c)$ conditioned on final validity."
-            r" The exact token rule weights by the chance of a valid completion. CARS only removes known-invalid prefixes, then rejects."
-            r" Locally Constrained Resampling instead conditions a tractable proposal and uses weights on complete samples.",
+            r"Let $p(\mathbf x)=p_\theta(\mathbf x\mid\mathbf c)$ and $\mathbf u=\mathbf x_{\lt i}$. A legality mask preserves a tie between two equally likely legal tokens."
+            r" If a valid completion is twice as likely after one token, conditioning on validity favors it two to one.",
             [
                 Formula(
                     "grammar-aligned-decoding", "Grammar-Aligned Decoding", "3.2",
-                    r"$p_\theta(x_i\mid\mathbf{x}_{\lt i},\mathbf{c},\mathbf{X}\in\mathcal{K}_{\mathbf{c}})$<br>"
-                    r"$= p_\theta(x_i\mid\mathbf{x}_{\lt i},\mathbf{c})\,\dfrac{H_i(\mathbf{x}_{\le i},\mathbf{c})}{H_{i-1}(\mathbf{x}_{\lt i},\mathbf{c})}$",
-                    "The exact next-token rule samples from the base autoregressive law conditioned on completing a valid sequence. Masking alone does not preserve that law.",
-                    r"$H_i=\Pr_{p_\theta}(\mathbf{X}\in\mathcal{K}_{\mathbf{c}}\mid\mathbf{X}_{\le i}=\mathbf{x}_{\le i},\mathbf c)$ must be exact, with $H_{i-1}>0$. ASAp estimates these probabilities; its exactness is asymptotic under almost-sure base termination.",
+                    r"$p(a\mid\mathbf u,\mathbf X\in\mathcal K_{\mathbf c})"
+                    r"=p(a\mid\mathbf u)\dfrac{H_i(\mathbf u a)}{H_{i-1}(\mathbf u)}$",
+                    "The exact rule samples from the base autoregressive law conditioned on final validity.",
+                    r"$H_i$ is the base probability of a valid completion after $\mathbf u a$. Require $H_{i-1}(\mathbf u)>0$."
+                    " ASAp estimates these probabilities and recovers the target asymptotically under almost-sure base termination.",
                     _formula_ref("GAD", "https://arxiv.org/html/2405.21047v4#S2.E2", "Eq. 2, Thm. 2"),
+                ),
+                Formula(
+                    "ctrl-g", "Completion probabilities from a proxy (Ctrl-G)", "3.2",
+                    r"$q_{\rm Ctrl}(a\mid\mathbf u)\propto p(a\mid\mathbf u)H_i^r(\mathbf u a)$",
+                    "Ctrl-G favors tokens with a high chance of a valid continuation under the proxy. This can differ from the base model’s preference.",
+                    r"For fixed length $n$, $H_i^r$ is the probability that a deterministic finite automaton accepts after the remaining $n-i$ tokens under a distilled hidden Markov model $r$."
+                    " The proxy must support the evaluated prefixes and the proposal must have positive total mass.",
+                    _formula_ref("Ctrl-G", "https://proceedings.neurips.cc/paper_files/paper/2024/file/d15c16cf5619a2b1606da5fc88e3f1a9-Paper-Conference.pdf#page=4", "Eq. 1"),
+                ),
+                Formula(
+                    "p-gcd", "Proxy proposals with particle weights (P-GCD)", "3.2",
+                    r"$q_{\rm P}(a\mid\mathbf u)\propto p(a\mid\mathbf u)^w"
+                    r"[r(a\mid\mathbf u)H_i^r(\mathbf u a)]^{1-w}$<br>"
+                    r"$G_i=\dfrac{p(a\mid\mathbf u)}{q_{\rm P}(a\mid\mathbf u)}"
+                    r"\dfrac{H_i^r(\mathbf u a)}{H_{i-1}^r(\mathbf u)}$",
+                    r"P-GCD also uses the proxy’s next-token probabilities. The intermediate completion probabilities cancel in the product of weights $G_i$, leaving the base law conditioned on validity as the target. A finite particle pool approximates it.",
+                    r'Use the <a href="#formula-ctrl-g">proxy</a> with $0\lt w\lt1$ and $H_n^r(\mathbf x)=\mathbf1\{\mathbf x\in\mathcal K_{\mathbf c}\}$.'
+                    " Validity must have positive base probability and the proposal must cover every valid base path.",
+                    _formula_ref("P-GCD", "https://arxiv.org/html/2606.01926v2#S4.SS3", "§§4.2–4.3, Alg. 1"),
                 ),
                 Formula(
                     "constrained-adaptive-rejection", "Adaptive prefix rejection (CARS)", "3.2",
@@ -2358,7 +2768,7 @@ def build_formulas(data: dict) -> str:
                     "Normalizing the proposal path law weighted by the product of increments gives the base law conditioned on final validity. A finite particle population only approximates it.",
                     r'Use a fixed start, positive validity probability and a <a href="#formula-twister-proposal">proposal</a> covering every valid base path.'
                     r" The numerator refreshes predictions; the denominator freezes them. The final increment is one. Resampling by normalized parent weight already accounts for $\omega_k$.",
-                    _formula_ref("TWISTER", f"{twister_paper}#S4.SS1", "Thm. 4.2, Alg. 1; survey Appendix C, Eq. 80"),
+                    _formula_ref("TWISTER", f"{twister_paper}#S4.SS1", "Thm. 4.2, Alg. 1"),
                 ),
             ],
         ),
@@ -2379,9 +2789,13 @@ def build_formulas(data: dict) -> str:
         <details class="formula-support" id="row-block-corrections" tabindex="-1">
           <summary>Compare single-row and block correction</summary>
           <div class="formula-note">
-            <p><a href="#formula-t-skm-net">T-SKM-Net</a> selects the largest raw violation in a random subset of affine rows.
-            <a href="#formula-convex-skm-net">Convex-SKM-Net</a> ranks all supporting halfspaces by normalized violation and corrects the most violated block.</p>
-            <p>For the same nonzero affine row, one dual step from zero with $J=1$ and $L_B=1$ matches the T-SKM-Net step with $\eta=1$. The selection rules still differ. Neither step certifies all the original inequalities.</p>
+            <p>For the normalized rows $U_B$ and bounds $\boldsymbol\beta_B$ of a selected block, the joint correction solves</p>
+            $$\min_{\mathbf z}\tfrac12\|\mathbf z-\mathbf w\|_2^2
+              \quad\text{subject to}\quad U_B\mathbf z\le\boldsymbol\beta_B.$$
+            <p><a href="#formula-convex-skm-net">Convex-SKM-Net</a> approximates this projection by dual updates.
+            For one nonzero affine row, a single update from zero with $L_B=1$ gives exactly the
+            <a href="#formula-t-skm-net">T-SKM-Net</a> step at $\eta=1$.
+            The <a href="#compare-skm">row selection rules</a> determine whether the two methods choose that same row.</p>
           </div>
         </details>""",
         "formula-dc3-completion-correction": dc3_derivation,
@@ -2443,7 +2857,7 @@ def build_formulas(data: dict) -> str:
          ("final-sample", "terminal-repair", "endpoint-correction")),
         ("sampling-feasibility", "Feasibility during sampling",
          ("sampling-states", "boundary-step-comparison", "ray-safeguard-comparison")),
-        ("sampling-distributions", "Conditional distributions", ("final-distribution",)),
+        ("sampling-distributions", "Sampling distributions", ("final-distribution",)),
         ("training-and-guidance", "Training and guidance",
          ("generation-training", "soft-generation-methods")),
     ]
@@ -2454,7 +2868,7 @@ def build_formulas(data: dict) -> str:
         for slug, title, groups in continuous_topics
     )
     discrete_groups = {group[0]: group for group in discrete}
-    autoregressive = [discrete_groups[key] for key in ("prefix-validity", "structured-continuation", "conditional-distribution")]
+    autoregressive = [discrete_groups[key] for key in ("prefix-validity", "structured-continuation", "beam-search", "conditional-distribution")]
     masked = [discrete_groups[key] for key in ("masked-grammar-commit", "local-validity", "masked-conditional-distribution")]
     structured = [discrete_groups["discrete-structured-generation"], discrete_groups["categorical-probabilities"]]
     autoregressive_rows = _render_formula_rows(autoregressive, site_prefix, section_index, heading_level=4)
@@ -2483,15 +2897,24 @@ def build_formulas(data: dict) -> str:
     def group_jumps(groups: list[FormulaGroup]) -> list[tuple[str, str]]:
         return [(slug, short_labels.get(slug, title)) for slug, title, _, _ in groups]
 
+    available = {row.slug for groups in (prediction, continuous, discrete)
+                 for _, _, _, rows in groups for row in rows}
+    if missing := COMPARISON_FOR.keys() - available:
+        raise ValueError(f"Missing comparison targets: {sorted(missing)}")
+    comparisons = _render_comparisons(site_prefix + pre["pdf_url"] if pre.get("pdf_url") else "")
     sidebar = "".join([
-        _render_formula_chapter("feasibility-layers", "Prediction",
+        _render_formula_chapter("comparisons", "Compare methods",
+                                [(key, label) for key, label, _, _ in COMPARISONS],
+                                {key: [(f"compare-{group.slug}", group.label) for group in groups]
+                                 for key, _, _, groups in COMPARISONS}),
+        _render_formula_chapter("feasibility-layers", "Prediction formulas",
                                 [("prediction-by-constraint", "By constraint"),
                                  ("prediction-distributions", "Feasible distributions"),
                                  ("prediction-technical", "Training and solvers")],
                                 {"prediction-by-constraint": group_jumps(constraint_groups),
                                  "prediction-technical": group_jumps(technical_groups)
                                  + [("backward-rules", "Backward differentiation")]}),
-        _render_formula_chapter("generation", "Generation",
+        _render_formula_chapter("generation", "Generation formulas",
                                 [("continuous-generation", "Continuous samples"),
                                  ("discrete-decoding", "Discrete outputs")],
                                 {"continuous-generation": [(slug, title) for slug, title, _ in continuous_topics],
@@ -2509,9 +2932,15 @@ def build_formulas(data: dict) -> str:
       <div class="formula-content">
         <header class="formula-page-head" id="find-a-method">
           <h1>Core Mechanism Formulas</h1>
-          <p class="formula-provenance small muted">Equations and worked examples are adapted from the cited papers and the {appendices}.</p>
+          <p class="formula-provenance small muted">Follow a method name to its full formula and source, or open the {appendices}.</p>
         </header>
 
+      <section class="formula-view" id="comparisons" tabindex="-1" aria-label="Compare methods">
+        <nav class="comparison-tabs" aria-label="Compare by task">
+          {"".join(f'<a href="#{key}">{esc(label)}</a>' for key, label, _, _ in COMPARISONS)}
+        </nav>
+        {comparisons}
+      </section>
       <section class="formula-view" id="feasibility-layers" tabindex="-1" aria-label="Prediction">
         <section class="formula-output" id="prediction-by-constraint" tabindex="-1" aria-label="Prediction by constraint">
           {constraint_rows}
@@ -2572,13 +3001,14 @@ def build_formulas(data: dict) -> str:
     extra_head = (
         '\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">'
     )
+    extra_head += f'\n  <link rel="stylesheet" href="../assets/formulas.css?v={asset_ver(WEB_ASSETS_SRC / "formulas.css")}">'
     extra_scripts = f'<script defer src="../assets/formulas.js?v={asset_ver(WEB_ASSETS_SRC / "formulas.js")}"></script>' + """
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('main.formulas-main'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>"""
 
     return page_shell(
         title="Formulas",
-        description="Compare hard-constrained prediction formulas by constraint, and generation formulas for continuous samples or discrete sequences. Find methods, guarantees, conditions, and paper references.",
+        description="Compare related methods for constrained prediction and generation, then explore their update rules, feasibility conditions and sources.",
         active="formulas",
         depth=1,
         last_updated=last_updated,

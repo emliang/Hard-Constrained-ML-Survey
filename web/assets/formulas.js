@@ -4,7 +4,7 @@
 
   const reference = nav.parentElement;
   const mobileMenu = reference.querySelector(".guide-toc-mobile");
-  const menuLinks = [...reference.querySelectorAll(".formula-toc a")];
+  const menuLinks = [...reference.querySelectorAll(".formula-toc a, .comparison-tabs a")];
   const linksFor = (menu, selector = "a") => [...(menu?.querySelectorAll(selector) ?? [])].map((link) => ({
     link,
     links: menuLinks.filter((item) => item.hash === link.hash),
@@ -32,7 +32,7 @@
     const target = document.getElementById(window.location.hash.slice(1));
     const view = views.find(({ panel }) => panel.contains(target)) ?? views[0];
     const choice = view.choices.find(({ panel }) => panel.contains(target))
-      ?? view.selectedChoice ?? view.choices[0];
+      ?? (target && view.selectedChoice) ?? view.choices[0];
     setVisible(views, view.panel, "page");
     for (const item of views) {
       for (const { nextElementSibling: submenu } of item.links) {
@@ -88,10 +88,17 @@
     const hash = choice?.link.hash ?? link.hash;
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
     if (mobileMenu.contains(link)) mobileMenu.open = false;
-    selectLocation({ focusTarget: true });
+    selectLocation({ focusTarget: event.detail === 0 });
   });
 
   window.addEventListener("hashchange", () => selectLocation());
   selectLocation({ scroll: false });
-  if (window.location.hash) requestAnimationFrame(() => selectLocation());
+  // Wait for math and fonts before positioning links into a long list of formulas.
+  const initialHash = window.location.hash;
+  if (initialHash) {
+    window.addEventListener("load", async () => {
+      await document.fonts.ready;
+      if (window.location.hash === initialHash) selectLocation();
+    }, { once: true });
+  }
 })();

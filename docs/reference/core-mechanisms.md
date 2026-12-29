@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Documentation Index](../index.md) · [Prediction Papers](../papers/prediction.md) · [Generation Papers](../papers/generation.md)
 
-Two methods can satisfy the exact same hard constraint and return different outputs or sampling distributions. This page gathers the core mathematical updates from Appendices A–C of the survey—covering predictive feasibility layers, optimization backward rules, continuous diffusion and flow updates, and discrete constrained decoding—alongside geometric and procedural comparisons.
+Two methods can satisfy the same constraint and return different outputs or sampling distributions. This reference collects selected updates from Appendices A–C. Compare related methods side by side for [prediction](https://emliang.github.io/Hard-Constrained-ML-Survey/formulas/#compare-prediction), [continuous sampling](https://emliang.github.io/Hard-Constrained-ML-Survey/formulas/#compare-continuous) and [discrete generation](https://emliang.github.io/Hard-Constrained-ML-Survey/formulas/#compare-discrete).
 
 ## 1. Predictive Feasibility Layers
 
@@ -38,7 +38,9 @@ whose perturbations cancel identically in $B\mathbf{y}$.
 | --- | --- | --- |
 | **HardNet-Aff** | $\mathbf{y}_L = \mathbf{u} + A^\dagger [\operatorname{clip}(A\mathbf{u}) - A\mathbf{u}]$ | Realizes the clipped measurements in one closed-form step when $A$ has full row rank. |
 | **HardNet++** | $\mathbf{r}_j = \mathbf{g}(\mathbf{s}_j) - \operatorname{clip}(\mathbf{g}(\mathbf{s}_j)),\ J_j = D\mathbf{g}(\mathbf{s}_j)$;<br>$\mathbf{s}_{j+1} = \mathbf{s}_j - J_j^\top (J_j J_j^\top + \delta I)^{-1}\mathbf{r}_j$ | Starts at $\mathbf{s}_0 = \mathbf{u}$ ($\delta > 0$). Recovers HardNet-Aff in one step for affine full-row-rank $\mathbf{g}$ at $\delta = 0$. Residual $\mathbf{r}_J$ measures remaining violation. |
-| **CAffNet** | $\mathbf{v}_S = \mathbf{u} + A_S^\dagger(\mathbf{b}_S - A_S\mathbf{u}) + (I - A_S^\dagger A_S)\mathbf{w}$;<br>$\mathbf{y}_L = \mathbf{u}$ if $A\mathbf{u} \le \mathbf{b}$, else $\mathbf{y}_L = \mathbf{v}_{S^\star}$ with $S^\star \in \arg\min_{S:\,A\mathbf{v}_S \le \mathbf{b}} \|\mathbf{v}_S - \mathbf{u}\|_p$ | Uses learned $\mathbf{w}$ and row subsets of size $1 \le |S| \le \min(m, n)$ for $A \in \mathbb{R}^{m \times n}$. |
+| **Screened HardNet++** | $S_j=S_{\rm always}\cup\{i\in I:\min_b d_{ij}^{(b)}/a_i^{(b)}\le\tau\}$ | Restrict the HardNet++ residual and Jacobian to these rows. Keep equalities and unscreened rows. For an eligible row, compare the smallest signed slack $d_{ij}^{(b)}$ relative to a positive scale $a_i^{(b)}$ across the batch against $\tau$. |
+| **CAffNet** | $\mathbf{v}_S = \mathbf{u} + A_S^\dagger(\mathbf{b}_S - A_S\mathbf{u}) + (I - A_S^\dagger A_S)\mathbf{w}$;<br>$\mathbf{y}_L = \mathbf{u}$ if $A\mathbf{u} \le \mathbf{b}$, else $\mathbf{y}_L = \mathbf{v}_{S^\star}$ with $S^\star \in \arg\min_{S:\,A\mathbf{v}_S \le \mathbf{b}} \lVert\mathbf{v}_S - \mathbf{u}\rVert_p$ | Uses learned $\mathbf{w}$ and row subsets of size $1 \le \lvert S\rvert \le \min(m, n)$ for $A \in \mathbb{R}^{m \times n}$. |
+| **CAffNet-Lite** | $\lvert S\rvert\in\{1,\min(m,n)\}$ | Keep the same candidate formula and check every inequality, but omit intermediate subset sizes. |
 
 ### Radial Maps and Second-Order Cones
 
@@ -46,6 +48,8 @@ Write a candidate along a ray from an interior or star center $\mathbf{p}$ as $\
 
 | Layer | Forward map or update | Returned output |
 | --- | --- | --- |
+| **LOOP-LC** | $\mathbf z_L=\mathbf p+R\lVert\mathbf u\rVert_\infty\mathbf d$ | A reference coordinate $\mathbf u=t\mathbf d$ in the unit box specifies a fraction of a finite ray length. |
+| **LOOP-LC 2.0** | $\mathbf z_L=\mathbf p+\min\{t,R\}\mathbf d$ | Here $\mathbf u=t\mathbf d$ is a proposed displacement. Only steps that exceed the boundary distance are shortened. |
 | **RAYEN** | $\mathbf{z}_L = \mathbf{p} + \min\{t, R\}\,\mathbf{d}$ | Keeps feasible ray lengths and caps exterior ones at the boundary. Eliminates affine equalities first via $\mathbf{y}_L = \mathbf{y}_p + N\mathbf{z}_L$. |
 | **Soft-radial projection** | $\mathbf{z}_L = \mathbf{p} + \omega(t^2)\min\{t, R\}\,\mathbf{d},\quad 0 < \omega(t^2) < 1$ | From an interior anchor $\mathbf{p}$, always returns a strictly interior output, even for exterior candidates. |
 | **Ray and scale** | $\mathbf{z}_L = \mathbf{p} + \alpha R\,\mathbf{d},\quad 0 \le \alpha \le 1$ | Predicted fraction $\alpha$ selects a point on the bounded feasible segment ($R < \infty$). |
@@ -61,7 +65,7 @@ $$\Pi_Q(a, \mathbf{v}) = \begin{cases} (a, \mathbf{v}), & \rho \le a, \\ (0, \ma
 | --- | --- | --- |
 | **RAYEN & SOC-Net** | $\mathbf{y}_L = \mathbf{u} / \max\{1, \sqrt{q(\mathbf{u})}\}$ (center $\mathbf{0}$ for RAYEN; lift $\mathbf{y} \mapsto (1, H^{1/2}\mathbf{y})$ for SOC-Net) | $(0.447, 0.447)$ — preserves ray direction from the origin. |
 | **DFWLayer** | $\mathbf{a}_j = -H^{-1}\mathbf{g}_j / \sqrt{\mathbf{g}_j^\top H^{-1}\mathbf{g}_j},\ \mathbf{g}_j = \mathbf{s}_j - \mathbf{u}$;<br>$\mathbf{s}_{j+1} = \mathbf{s}_j + \eta_j(\mathbf{a}_j - \mathbf{s}_j)$ | $(0.894, 0.224)$ after one feasible Frank–Wolfe step with exact line search $\eta_0 = 1$. |
-| **Polynomial safety layer** | $\mathbf{s}_{j+1} = \mathbf{s}_j - \gamma_j[\mathbf{g}_j + 2m\,q(\mathbf{s}_j)^{k_j - 1} H\mathbf{s}_j]$ (adds $(m/k_j)q(\mathbf{s})^{k_j}$ to $\frac{1}{2}\|\mathbf{s}-\mathbf{u}\|_2^2$; at $k_j=1$, penalty gradient is $2mH\mathbf{s}$ including at $\mathbf{0}$) | $(0.111, 0.111)$ after one feasible interior step with $m = k_0 = 1,\ \gamma_0 = 1/9$. |
+| **Polynomial safety layer** | $\mathbf{s}_{j+1} = \mathbf{s}_j - \gamma_j[\mathbf{g}_j + 2m\,q(\mathbf{s}_j)^{k_j - 1} H\mathbf{s}_j]$ (adds $(m/k_j)q(\mathbf{s})^{k_j}$ to $\frac{1}{2}\lVert\mathbf{s}-\mathbf{u}\rVert_2^2$; at $k_j=1$, penalty gradient is $2mH\mathbf{s}$ including at $\mathbf{0}$) | $(0.111, 0.111)$ after one feasible interior step with $m = k_0 = 1,\ \gamma_0 = 1/9$. |
 | **Euclidean projection** | $\mathbf{y}_L = (I + \lambda H)^{-1}\mathbf{u},\ \lambda > 0,\ q(\mathbf{y}_L) = 1$ (for $q(\mathbf{u}) > 1$; leaves feasible $\mathbf{u}$ unchanged) | $(0.693, 0.361)$ — nearest-point reference; scales axis $i$ by $1/(1 + \lambda H_{ii})$. |
 
 For the polynomial safety layer starting at $\mathbf{s}_0 = \mathbf{0}$, every iterate stays feasible and satisfies $\|\mathbf{s}_J - \Pi_{\mathcal{K}}(\mathbf{u})\|_2^2 \le E_J$ under:
@@ -77,7 +81,7 @@ Set $\mathcal{C} = \{\mathbf{s} : A\mathbf{s} = \mathbf{b},\ 0 \le \mathbf{s} \l
 | Layer | Forward map or update | Returned output |
 | --- | --- | --- |
 | **OptNet** | $\mathbf{s}^\star = \arg\min_{\mathbf{s} \in \mathcal{C}} \bigl(\tfrac{1}{2}\mathbf{s}^\top Q \mathbf{s} + \mathbf{q}^\top \mathbf{s}\bigr),\quad Q \succ 0$ | Solves the QP specified by $(Q, \mathbf{q})$ to solver accuracy ($Q=I, \mathbf{q}=-\mathbf{u}$ gives Euclidean projection). |
-| **GLinSAT** | $\mathbf{s}^\star = \arg\min_{\mathbf{s} \in \mathcal{C}} \bigl(-\mathbf{c}^\top \mathbf{s} + \beta^{-1}\sum_i \phi(s_i / h_i)\bigr)$;<br>$\mathbf{a}_j = \mathbf{h} \odot \sigma(\beta\,\mathbf{h} \odot (\mathbf{c} + A^\top \boldsymbol{\lambda}_j))$ | Running average $\mathbf{s}_j = (1-\tau_j)\mathbf{s}_{j-1} + \tau_j\mathbf{a}_j$ stays box-bounded and stops when $\|A\mathbf{s}_j - \mathbf{b}\|_2 \le \varepsilon$. |
+| **GLinSAT** | $\mathbf{s}^\star = \arg\min_{\mathbf{s} \in \mathcal{C}} \bigl(-\mathbf{c}^\top \mathbf{s} + \beta^{-1}\sum_i \phi(s_i / h_i)\bigr)$;<br>$\mathbf{a}_j = \mathbf{h} \odot \sigma(\beta\,\mathbf{h} \odot (\mathbf{c} + A^\top \boldsymbol{\lambda}_j))$ | Running average $\mathbf{s}_j = (1-\tau_j)\mathbf{s}_{j-1} + \tau_j\mathbf{a}_j$ stays box-bounded and stops when $\lVert A\mathbf{s}_j - \mathbf{b}\rVert_2 \le \varepsilon$. |
 | **ProjectNet** | $\mathbf{a} = P_E(\mathbf{z} + \mathbf{p}),\ \mathbf{p}^+ = \mathbf{z} + \mathbf{p} - \mathbf{a}$;<br>$\mathbf{z}^+ = [\mathbf{a} + \mathbf{q}]_+,\ \mathbf{q}^+ = \mathbf{a} + \mathbf{q} - \mathbf{z}^+$ | Each Dykstra sweep on $\{A\mathbf{s}=\mathbf{b},\ \mathbf{s}\ge\mathbf{0}\}$ (with $P_E(\mathbf{t}) = \mathbf{t} - A^\dagger(A\mathbf{t}-\mathbf{b})$) ends nonnegative; the equality can keep a finite residual. |
 
 ---
@@ -109,6 +113,7 @@ For a condition $\mathbf{c}$, the sampler advances from $\mathbf{x}_0$ through s
 | **Manifold step** | $\mathbf{x}_{k+1} = \operatorname{Exp}_{\mathbf{x}_k}(\Delta t_k\,\mathbf{v}_k + \sigma_k\sqrt{\Delta t_k}\,\boldsymbol{\xi}_k)$, $\mathbf{v}_k, \boldsymbol{\xi}_k \in T_{\mathbf{x}_k}\mathcal{K}_{\mathbf{c}}$, $\Delta t_k = t_{k+1}-t_k$ | On a geodesically complete manifold, the exponential map keeps every iterate on $\mathcal{K}_{\mathbf{c}}$ ($\sigma_k = 0$ for deterministic steps). |
 | **Feasible coordinates** | $\mathbf{u}_T \sim q_\theta(\cdot\mid\mathbf{c})$ on $\mathcal{U}_{\mathbf{c}}$, $\mathbf{x}_T = \Psi_{\mathbf{c}}(\mathbf{u}_T)$, $\Psi_{\mathbf{c}}(\mathcal{U}_{\mathbf{c}}) \subseteq \mathcal{K}_{\mathbf{c}}$ | Samples in unconstrained reference coordinates and maps to $\mathcal{K}_{\mathbf{c}}$ (e.g., inverse mirror map $\Psi_{\mathbf{c}} = \nabla\varphi^*$). |
 | **Feasibility-preserving step (PolyFlow)** | $\mathbf{x}_{k+1} = (1 - \alpha_k)\mathbf{x}_k + \alpha_k \mathbf{b}_k$, $0 \le \alpha_k \le 1$, $\mathbf{x}_k, \mathbf{b}_k \in \mathcal{K}_{\mathbf{c}}$ | When $\mathcal{K}_{\mathbf{c}}$ is convex, every step remains feasible; PolyFlow finds $\mathbf{b}_k$ where a predicted ray hits the polytope boundary. |
+| **ActSafeGuard** | $\mathbf x_{k+1}=\mathbf x_k+\min\{L_k,R_k\}\mathbf d_k$ | From a feasible state in a polytope, clip the proposed length $L_k$ to the boundary distance $R_k$ along the unit direction $\mathbf d_k$. PolyFlow instead learns a fraction of that distance. |
 | **Gradient guidance** | $\mathbf{x}_{k+1} = \widetilde{\mathbf{x}}_{k+1} - \gamma_k J_k^\top \nabla V_{\mathbf{c}}(\widehat{\mathbf{x}}_{T\mid k})$ | Soft additive steer through $D_\theta$ using the terminal-estimate loss; does not guarantee hard feasibility by itself. |
 | **State projection** | $\mathbf{x}_{k+1} = \Pi_{\mathcal{K}_{\mathbf{c}}}(\widetilde{\mathbf{x}}_{k+1})$ | Exact Euclidean projection snaps each iterate into $\mathcal{K}_{\mathbf{c}}$; sampling continues from the projected state. |
 | **Terminal correction with interpolation (ECI)** | $\widehat{\mathbf{x}}_{T\mid k} = \mathbf{x}_k + (T - t_k)\mathbf{v}_k$, $\mathbf{x}_{T\mid k}^{\mathrm{corr}} = \Pi_{\mathcal{K}_{\mathbf{c}}}(\widehat{\mathbf{x}}_{T\mid k})$, $\mathbf{x}_{k+1} = (1-a)\mathbf{x}_0 + a\,\mathbf{x}_{T\mid k}^{\mathrm{corr}}$ ($a = t_{k+1}/T$) | With $\mathbf{v}_k = \mathbf{v}_\theta(\mathbf{x}_k, t_k, \mathbf{c})$, performs one Euler extrapolation to $T$, projects into $\mathcal{K}_{\mathbf{c}}$, and interpolates from $\mathbf{x}_0$. At $a=1$, returns the projected estimate. |
@@ -121,6 +126,8 @@ For a condition $\mathbf{c}$, the sampler advances from $\mathbf{x}_0$ through s
 In autoregressive decoding, a legality mask keeps tokens that admit a valid completion, while the globally conditioned next-token law weights each choice by its completion probability $H_i(\mathbf{x}_{\le i}, \mathbf{c}) = \Pr_{p_\theta}(\mathbf{X} \in \mathcal{K}_{\mathbf{c}} \mid \mathbf{X}_{\le i} = \mathbf{x}_{\le i}, \mathbf{c})$:
 
 $$p_\theta(x_i \mid \mathbf{x}_{<i}, \mathbf{c}, \mathbf{X} \in \mathcal{K}_{\mathbf{c}}) = p_\theta(x_i \mid \mathbf{x}_{<i}, \mathbf{c})\,\frac{H_i(\mathbf{x}_{\le i}, \mathbf{c})}{H_{i-1}(\mathbf{x}_{<i}, \mathbf{c})}.$$
+
+After a prefix, the base model and a hidden Markov proxy assign token $a$ probabilities $p_a$ and $r_a$. Let $H_a^{\rm LM}$ and $H_a^r$ denote their respective probabilities of a valid suffix after $a$. Exact conditioning gives relative weights $p_a H_a^{\rm LM}$. Ctrl-G uses $p_a H_a^r$. P-GCD proposes with $p_a^w(r_a H_a^r)^{1-w}$ for $0<w<1$, then applies [particle weights](https://emliang.github.io/Hard-Constrained-ML-Survey/formulas/#formula-p-gcd) to target the conditioned base model.
 
 For a masked-diffusion sampler with base transition $K_{k+1}(\mathbf{s}'\mid\mathbf{s})$, completed sequence $\mathbf{X}_N$ of length $n$ after $N$ steps, and current factorized proposal $r_k(\cdot\mid\mathbf{s},\mathbf{c})$, let $Z(\mathbf{s}';\mathbf{s})$ be the mass of valid completions of $\mathbf{s}'$ computed using the token probabilities at $\mathbf{s}$ for positions still masked in $\mathbf{s}'$ (so $Z_k(\mathbf{s},\mathbf{c}) = Z(\mathbf{s};\mathbf{s})$). Let $h_k(\mathbf{s}) = \Pr_\theta(\mathbf{X}_N \in \mathcal{K}_{\mathbf{c}} \mid \mathbf{X}_k = \mathbf{s})$ denote the base process's true probability of eventual validity.
 
